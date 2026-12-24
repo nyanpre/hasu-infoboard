@@ -10,7 +10,6 @@
    そのためシートを先に読むと実データ表示にならない。順序を変えないこと。
    ============================================================ */
 const DATA_URL = "data/events.json";
-const ICS_URL = "https://nyanpre.github.io/hasu-infoboard/calendar.ics";
 const SHEET_ID = "1EVjLpgw4OW1QHKTEQdKVcthcvMuYw7SxHooW5TbgFGk";
 const SHEET_NAME = "イベント一覧";
 
@@ -645,7 +644,7 @@ function itemDetailsText(item) {
   lines.push("蓮ノ空まとめ: https://nyanpre.github.io/hasu-infoboard/");
   return lines.join("\n");
 }
-/* 詳細アコーディオン内の「Googleカレンダーに追加」リンク群 */
+/* 詳細アコーディオン内、「元リンクを開く」の下の「カレンダーに追加」リンク群 */
 function googleCalLinksHtml(item) {
   const links = [];
   if (item.date) {
@@ -663,7 +662,7 @@ function googleCalLinksHtml(item) {
       dates = basicDate(item.date) + "/" + basicDate(end);
     }
     links.push('<a href="' + esc(googleCalUrl(item.name, dates, itemDetailsText(item), item.venue)) +
-      '" target="_blank" rel="noopener">Googleカレンダーに追加 ↗</a>');
+      '" target="_blank" rel="noopener">カレンダーに追加 ↗</a>');
   }
   const dl = displayDeadline(item);
   if (dl) {
@@ -673,7 +672,7 @@ function googleCalLinksHtml(item) {
     const text = "〆" + word + (dl.label ? "（" + dl.label + "）" : "") + " " + item.name;
     links.push('<a href="' + esc(googleCalUrl(text, basicDate(dl.date) + "/" + basicDate(end),
       itemDetailsText(item), item.venue)) +
-      '" target="_blank" rel="noopener">締切をGoogleカレンダーに追加 ↗</a>');
+      '" target="_blank" rel="noopener">締切をカレンダーに追加 ↗</a>');
   }
   return links.length ? '<p class="source gcal-links">' + links.join("") + "</p>" : "";
 }
@@ -1229,16 +1228,6 @@ function setTab(tab, scrollTop) {
   for (const name of ["list", "calendar", "bento", "favorites"]) {
     document.getElementById("view-" + name).hidden = name !== tab;
   }
-  document.getElementById("ics-copy").addEventListener("click", async () => {
-    const msg = document.getElementById("ics-copy-msg");
-    try {
-      await navigator.clipboard.writeText(ICS_URL);
-      msg.textContent = "コピーしました";
-    } catch (err) {
-      msg.textContent = ICS_URL;
-    }
-    setTimeout(() => { msg.textContent = ""; }, 3000);
-  });
   document.querySelectorAll(".tab-btn").forEach((b) => {
     const active = b.dataset.tab === tab;
     b.classList.toggle("active", active);

@@ -105,7 +105,6 @@ python3 -m http.server 8000
 Googleカレンダーに購読追加できます
 （`https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnyanpre.github.io%2Fhasu-infoboard%2Fcalendar.ics`）。
 ICSのURLは `https://nyanpre.github.io/hasu-infoboard/calendar.ics` で、
-ダウンロードとURLコピーもページ上部にあります。
 
 `calendar.ics` には開催/発売/放送日、申込開始、申込締切（〆付き）が
 別イベントとして入ります。時刻が分かるものは Asia/Tokyo の時刻付き
@@ -113,5 +112,5 @@ ICSのURLは `https://nyanpre.github.io/hasu-infoboard/calendar.ics` で、
 分からないものは終日です。購読側への反映は Google 側の都合で
 数時間〜1日程度遅れる場合があります。
 
-各カードの詳細には、項目ごとの「Googleカレンダーに追加」と
-「締切をGoogleカレンダーに追加」リンクもあります。
+各カードの詳細には「元リンクを開く」の下に、項目ごとの
+「カレンダーに追加」と「締切をカレンダーに追加」リンクもあります。
