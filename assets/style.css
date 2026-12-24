@@ -309,10 +309,11 @@ details.detail[open] summary::after{transform:rotate(180deg)}
 }
 .week-day.selected .week-num{font-weight:800;color:var(--accent-dark)}
 .week-day.today.selected .week-num{color:#fff}
-.week-items{list-style:none;margin:0;padding:5px;display:grid;gap:4px;align-content:start}
+.week-items{list-style:none;margin:0;padding:5px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start}
+.week-items li{min-width:0}
 /* 予定は1行の横書きチップ。種類は短いラベル、名前は省略してなるべく多く入れる */
 .week-item{
-  width:100%;text-align:left;cursor:pointer;border:1px solid var(--border);
+  width:100%;min-width:0;text-align:left;cursor:pointer;border:1px solid var(--border);
   border-radius:7px;background:var(--surface);
   padding:4px 6px;font-size:.72rem;line-height:1.35;min-height:26px;
   display:flex;align-items:center;gap:5px;white-space:nowrap;
@@ -336,25 +337,16 @@ details.detail[open] summary::after{transform:rotate(180deg)}
   .cal-week-grid{grid-template-columns:repeat(7,minmax(148px,1fr));min-width:1072px}
 }
 
-/* 選択日のパネル（グラス） */
-.cal-day{margin-top:12px;border-radius:var(--radius);padding:10px 14px 12px}
-.cal-day-title{margin:0 0 6px;font-size:.95rem}
-.cal-day-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.92rem}
-.cal-day-list li{display:flex;gap:8px;align-items:baseline}
-.cal-day-list .none{color:var(--muted)}
-.cal-day-item{
-  width:100%;display:flex;gap:8px;align-items:baseline;text-align:left;
-  background:none;border:0;border-radius:8px;padding:4px 6px;cursor:pointer;
-}
-.cal-day-item:hover{background:rgba(255,255,255,.65)}
-.kind{flex:none;font-size:.74rem;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px}
+/* 選択日のパネル（グラス）。項目はリストと同じカード（.list.cols-1 .card） */
+.cal-day{margin-top:12px;border-radius:var(--radius);padding:10px 14px 12px;min-width:0}
+.cal-day-title{margin:0;font-size:.95rem}
+.cal-day-list{margin-top:8px;min-width:0}
+.cal-day-none{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+.kind{flex:none;font-size:.74rem;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap}
 .kind-event{background:var(--c-event)}
 .kind-release{background:var(--c-release)}
 .kind-start{background:var(--c-start)}
 .kind-deadline{background:var(--c-deadline)}
-.cal-item-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cal-day-item{min-width:0}
-.cal-item-sub{flex:none;color:var(--muted);font-size:.85em;white-space:nowrap}
 
 /* ---------- まとめ（ベントー） ---------- */
 .bento-grid{
@@ -392,7 +384,7 @@ button.tile-link:hover{border-color:var(--accent)}
   cursor:pointer;padding:2px 4px;white-space:nowrap;
 }
 .tile-more:hover{text-decoration:underline}
-.tile-rows{list-style:none;margin:0;padding:0;display:grid;gap:1px;min-width:0}
+.tile-rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1px;min-width:0}
 .tile-rows li,.cat-rows li{min-width:0}
 .tile-row{
   width:100%;display:flex;gap:8px;align-items:baseline;text-align:left;min-width:0;
@@ -403,8 +395,11 @@ button.tile-link:hover{border-color:var(--accent)}
 .tile-row .row-date.urgent{color:var(--danger)}
 .tile-row .row-date.soon{color:var(--warn)}
 .tile-row .row-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile-row .row-sub{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:.8rem;white-space:nowrap}
-.cat-rows{list-style:none;margin:0;padding:0;display:grid;gap:3px;min-width:0}
+.tile-row .row-count{flex:none;color:var(--muted);font-size:.8rem;font-weight:600;white-space:nowrap}
+.tile-row .row-count.urgent{color:var(--danger);font-weight:700}
+.tile-row .row-count.soon{color:var(--warn);font-weight:700}
+.tile-row .row-sub{flex:none;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.cat-rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0}
 .cat-row{
   width:100%;display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:8px;align-items:center;min-width:0;
   background:none;border:0;border-radius:8px;padding:3px 6px;cursor:pointer;

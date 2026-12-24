@@ -24,6 +24,24 @@ const CATEGORIES = [
   "その他",
 ];
 
+/* まとめの行の右端に出す種別の短縮名（3文字まで）。
+   そのまま3文字切ると「配信・」「CD/」になるため、読みやすい短縮名を持つ。
+   グッズ予約はグッズ発売（グッズ）と区別できるよう「予約」にする。 */
+const CATEGORY_SHORT = {
+  "ライブ/イベント": "ライブ",
+  "配信・生放送": "配信",
+  "CD/Blu-ray発売": "円盤",
+  "グッズ予約": "予約",
+  "グッズ発売": "グッズ",
+  "コラボ": "コラボ",
+  "ゲーム内イベント": "ゲーム",
+  "その他": "その他",
+};
+function categoryShort(category) {
+  if (CATEGORY_SHORT[category]) return CATEGORY_SHORT[category];
+  return Array.from(String(category || "")).slice(0, 3).join("").replace(/[・/]$/, "");
+}
+
 /* ------------------------------------------------------------
    カテゴリ判定（判定ロジックはここに集約）
    優先順: カテゴリ列 > 区分列 > イベント名・備考のキーワード
@@ -662,6 +680,10 @@ function cardHtml(item, opts) {
     (isFavorite(item) ? " fav" : "") + '">' +
     '<div class="card-head">' +
     '<span class="cat" data-cat="' + esc(item.category) + '">' + esc(item.category) + "</span>" +
+    (opts && opts.contextLabel
+      ? '<span class="kind kind-' + esc(opts.contextKind || "") + '">' + esc(opts.contextLabel) + "</span>" +
+        (opts.contextSub ? '<span class="status">（' + esc(opts.contextSub) + "）</span>" : "")
+      : "") +
     (status ? '<span class="' + statusClass + '">' + esc(status) + "</span>" : "") +
     (badge ? '<span class="deadline-badge ' + dc + '">' + esc(badge) + "</span>" : "") +
     (opts && opts.hideFav ? "" : favButtonHtml(item)) +
@@ -893,22 +915,38 @@ function renderWeek(entries, today) {
   }
 }
 
+/* 選択日の項目はリストと同じカードで出す（長い名前でも折り返して収まる）。
+   その日の種類（開催/発売/申込開始/申込締切）はカード頭のチップで示す。 */
 function renderDayPanel(entries) {
   const sel = state.selected;
   document.getElementById("cal-day-title").textContent = fmtDate(sel);
   const dayList = entries.get(dateKey(sel)) || [];
-  document.getElementById("cal-day-list").innerHTML = dayList.length
-    ? dayList.map((e) =>
-        "<li>" +
-        '<button type="button" class="cal-day-item" data-idx="' + e.idx + '"' +
-        ' data-context="' + esc(fmtDate(sel) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
-        '<span class="kind kind-' + e.kind + '">' + KIND_LABEL[e.kind] + "</span>" +
-        (e.fav ? '<span class="fav-mark" aria-label="お気に入り">★</span>' : "") +
-        '<span class="cal-item-name">' + esc(e.name) +
-        (e.sub ? ' <span class="cal-item-sub">（' + esc(e.sub) + "）</span>" : "") +
-        "</span></button></li>"
-      ).join("")
-    : '<li class="none">この日の予定はありません。</li>';
+  const listEl = document.getElementById("cal-day-list");
+  /* 同じ日の再描画（お気に入り切替など）では開いている詳細を保つ */
+  const sameDay = listEl.dataset.dayKey === dateKey(sel);
+  const openIdx = new Set();
+  if (sameDay) {
+    listEl.querySelectorAll(".card").forEach((card, i) => {
+      const det = card.querySelector("details.detail");
+      if (det && det.open) openIdx.add(i);
+    });
+  }
+  listEl.dataset.dayKey = dateKey(sel);
+  listEl.innerHTML = dayList.length
+    ? dayList.map((e) => {
+        const item = state.items[e.idx];
+        return item
+          ? cardHtml(item, { contextKind: e.kind, contextLabel: KIND_LABEL[e.kind], contextSub: e.sub })
+          : "";
+      }).join("")
+    : '<p class="cal-day-none">この日の予定はありません。</p>';
+  if (openIdx.size) {
+    listEl.querySelectorAll(".card").forEach((card, i) => {
+      if (!openIdx.has(i)) return;
+      const det = card.querySelector("details.detail");
+      if (det) det.open = true;
+    });
+  }
 }
 
 function moveCalendar(delta) {
@@ -1013,7 +1051,10 @@ function renderBento() {
         ' data-context="' + esc("締切日 " + fmtDate(x.dl.date) + (x.dl.label ? "（" + x.dl.label + "）" : "")) + '">' +
         '<span class="row-date ' + cls + '">' + esc(fmtShort(x.dl.date)) + "</span>" +
         '<span class="row-name" title="' + esc(x.item.name) + '">' + favMarkHtml(x.item) + esc(x.item.name) + "</span>" +
-        '<span class="row-sub">' + esc(countdownText(x.dl.date)) + "</span>" +
+        (countdownText(x.dl.date)
+          ? '<span class="row-count ' + cls + '">' + esc(countdownText(x.dl.date)) + "</span>"
+          : "") +
+        '<span class="row-sub" title="' + esc(x.item.category) + '">' + esc(categoryShort(x.item.category)) + "</span>" +
         "</button></li>";
     }).join("") + "</ul>";
   } else {
@@ -1034,7 +1075,7 @@ function renderBento() {
       ' data-context="' + esc((/発売/.test(x.item.category) ? "発売日 " : "開催日 ") + fmtDate(x.item.date)) + '">' +
       '<span class="row-date">' + esc(fmtShort(x.item.date)) + "</span>" +
       '<span class="row-name" title="' + esc(x.item.name) + '">' + favMarkHtml(x.item) + esc(x.item.name) + "</span>" +
-      '<span class="row-sub">' + esc(x.item.category) + "</span>" +
+      '<span class="row-sub" title="' + esc(x.item.category) + '">' + esc(categoryShort(x.item.category)) + "</span>" +
       "</button></li>"
     ).join("") + "</ul>";
   } else {
@@ -1244,8 +1285,18 @@ async function init() {
     const btn = e.target.closest(".fav-btn");
     if (!btn) return;
     e.stopPropagation();
-    const item = state.items.find((i) => favKey(i) === btn.dataset.favKey);
+    const key = btn.dataset.favKey;
+    const container = e.currentTarget;
+    let keyboardFocus = false;
+    try { keyboardFocus = btn.matches(":focus-visible"); } catch (err) { /* 古い環境では無視 */ }
+    const item = state.items.find((i) => favKey(i) === key);
     toggleFavorite(item);
+    /* カレンダー・お気に入りは再描画されるため、星ボタンへフォーカスを戻す */
+    if (keyboardFocus && document.activeElement === document.body) {
+      container.querySelectorAll(".fav-btn").forEach((b) => {
+        if (b.dataset.favKey === key) b.focus({ preventScroll: true });
+      });
+    }
   };
   document.getElementById("list").addEventListener("click", onFavClick);
   document.getElementById("fav-list").addEventListener("click", onFavClick);
@@ -1262,7 +1313,8 @@ async function init() {
     updateModalFav();
   });
   document.getElementById("cal-week-grid").addEventListener("click", onItemClick);
-  document.getElementById("cal-day-list").addEventListener("click", onItemClick);
+  document.getElementById("cal-day-list").addEventListener("click", onCardClick);
+  document.getElementById("cal-day-list").addEventListener("click", onFavClick);
   document.getElementById("modal-close").addEventListener("click", closeModal);
   document.getElementById("modal-backdrop").addEventListener("click", closeModal);
   document.addEventListener("keydown", (e) => {
