@@ -735,10 +735,25 @@ const KIND_ORDER = { deadline: 0, start: 1, event: 2, release: 2 };
 function chipClass(e) {
   if (e.kind === "deadline") return "chip-deadline";
   const c = e.category || "";
+  if (/ライブ|イベント/.test(c) && !/ゲーム/.test(c)) return "chip-live";
   if (/配信|生放送/.test(c)) return "chip-stream";
-  if (/グッズ|コラボ/.test(c)) return "chip-goods";
+  if (/CD|Blu-ray/.test(c)) return "chip-disc";
+  if (/グッズ予約/.test(c)) return "chip-goods-reserve";
+  if (/グッズ発売/.test(c)) return "chip-goods";
+  if (/コラボ/.test(c)) return "chip-collab";
   if (/ゲーム/.test(c)) return "chip-game";
-  return "chip-event"; /* ライブ/イベント・CD/Blu-ray発売など */
+  return "chip-disc";
+}
+
+/* チップ表示名: シリーズ接頭辞を除いて識別部分を先に（スペース側 shortName と同じ） */
+function shortName(name) {
+  return String(name || "")
+    .replace(/ラブライブ！蓮ノ空女学院スクールアイドルクラブ/g, "")
+    .replace(/蓮ノ空女学院スクールアイドルクラブ/g, "")
+    .replace(/Link Live Dream/g, "")
+    .replace(/LoveLive! Series 15th Anniversary/g, "")
+    .replace(/^\s*～/, "")
+    .trim();
 }
 
 function dateKey(d) {
@@ -795,14 +810,7 @@ function selectDate(d) {
 function weekTitle() {
   const s = state.weekStart;
   const e = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 6);
-  if (s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth()) {
-    return s.getFullYear() + "年" + (s.getMonth() + 1) + "月" + s.getDate() + "日〜" + e.getDate() + "日";
-  }
-  if (s.getFullYear() === e.getFullYear()) {
-    return s.getFullYear() + "年" + (s.getMonth() + 1) + "月" + s.getDate() + "日〜" +
-      (e.getMonth() + 1) + "月" + e.getDate() + "日";
-  }
-  return fmtDate(s) + "〜" + fmtDate(e);
+  return (s.getMonth() + 1) + "/" + s.getDate() + " 〜 " + (e.getMonth() + 1) + "/" + e.getDate();
 }
 
 function renderCalendar() {
@@ -843,6 +851,8 @@ function renderMonth(entries, today) {
     if (d.getTime() === state.selected.getTime()) btn.classList.add("selected");
     if (d.getDay() === 0) btn.classList.add("sun");
     if (d.getDay() === 6) btn.classList.add("sat");
+    if (list.length) btn.classList.add("has-entries");
+    btn.setAttribute("aria-pressed", String(d.getTime() === state.selected.getTime()));
     const hasFav = list.some((e) => e.fav);
     if (hasFav) btn.classList.add("has-fav");
     btn.dataset.date = dateKey(d);
@@ -855,7 +865,7 @@ function renderMonth(entries, today) {
       '<span class="cal-chip ' + chipClass(e) + '" title="' +
       esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '">' +
       (e.kind === "deadline" ? '<span class="chip-mark" aria-hidden="true">〆</span>' : "") +
-      '<span class="cal-chip-name">' + esc(e.name) + "</span></span>"
+      '<span class="cal-chip-name">' + esc(shortName(e.name)) + "</span></span>"
     ).join("");
     const more = list.length > MAX_CHIPS
       ? '<span class="cal-more">他' + (list.length - MAX_CHIPS) + "件</span>" : "";
@@ -885,6 +895,7 @@ function renderWeek(entries, today) {
     if (d.getTime() === state.selected.getTime()) col.classList.add("selected");
     if (d.getDay() === 0) col.classList.add("sun");
     if (d.getDay() === 6) col.classList.add("sat");
+    if (list.length) col.classList.add("has-entries");
     col.dataset.date = dateKey(d);
     const hasFav = list.some((e) => e.fav);
     if (hasFav) col.classList.add("has-fav");
@@ -914,7 +925,7 @@ function renderWeek(entries, today) {
         ' data-context="' + esc(fmtDate(d) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
         (e.kind === "deadline" ? '<span class="chip-mark" aria-hidden="true">〆</span>' : "") +
         (e.fav ? '<span class="fav-mark" aria-hidden="true">★</span>' : "") +
-        '<span class="week-name">' + esc(e.name) + "</span>" +
+        '<span class="week-name">' + esc(shortName(e.name)) + "</span>" +
         "</button></li>"
       ).join("");
     }
@@ -936,10 +947,12 @@ function renderWeek(entries, today) {
    その日の種類（開催/発売/申込開始/申込締切）はカード頭のチップで示す。 */
 function renderDayPanel(entries) {
   const sel = state.selected;
-  document.getElementById("cal-day-title").textContent = fmtDate(sel);
+  document.getElementById("cal-day-title").textContent =
+    sel.getFullYear() + "/" + (sel.getMonth() + 1) + "/" + sel.getDate() + "(" + WEEK[sel.getDay()] + ")";
   const dayList = entries.get(dateKey(sel)) || [];
   const listEl = document.getElementById("cal-day-list");
-  /* 同じ日の再描画（お気に入り切替など）では開いている詳細を保つ */
+  /* 同じ日の再描画（お気に入り切替など）では開いている詳細を保つ。
+     日付タップで日が変われば展開は閉じる（スペース仕様） */
   const sameDay = listEl.dataset.dayKey === dateKey(sel);
   const openIdx = new Set();
   if (sameDay) {
@@ -968,8 +981,7 @@ function renderDayPanel(entries) {
 
 function moveCalendar(delta) {
   if (state.calMode === "week") {
-    const d = new Date(state.selected.getFullYear(), state.selected.getMonth(), state.selected.getDate() + delta * 7);
-    selectDate(d);
+    state.weekStart = new Date(state.weekStart.getFullYear(), state.weekStart.getMonth(), state.weekStart.getDate() + delta * 7);
   } else {
     const d = new Date(state.calYear, state.calMonth + delta, 1);
     state.calYear = d.getFullYear();
@@ -1256,10 +1268,7 @@ async function init() {
     b.addEventListener("click", () => {
       state.calMode = b.dataset.mode === "week" ? "week" : "month";
       savePref("hasu-cal-mode", state.calMode);
-      if (state.calMode === "week") {
-        state.weekStart = startOfWeek(state.selected);
-        state.weekScrollPending = true;
-      }
+      if (state.calMode === "week") state.weekScrollPending = true;
       renderCalendar();
     });
   });

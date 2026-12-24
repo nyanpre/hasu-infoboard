@@ -203,149 +203,134 @@ details.detail[open] summary::after{transform:rotate(180deg)}
 .loading,.empty{color:var(--muted);text-align:center;padding:26px 0}
 
 /* ---------- カレンダー（スペース「蓮ノ空まとめ」と同じ仕様・UI） ---------- */
-.calendar{padding:14px 14px 12px;border-radius:20px}
+.calendar{padding:16px;border-radius:24px}
 .cal-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.cal-title{margin:0;font-size:1.18rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.cal-title{margin:0;font-size:1rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cal-nav{
-  width:38px;height:38px;padding:0;border-radius:50%;flex:none;
+  width:36px;height:36px;padding:0;border-radius:50%;flex:none;
   font-size:1.15rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;
 }
-#cal-today{border-radius:999px;padding:7px 16px;font-weight:600}
+#cal-today{border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:600;min-height:36px}
 /* 月/週トグル: ピル型、選択中は黒丸 */
 .calendar .seg{
   margin-left:auto;border:1px solid var(--border-strong);border-radius:999px;
   padding:3px;gap:2px;background:var(--surface);
 }
-.calendar .seg-btn{border-radius:999px;padding:5px 18px;font-size:.92rem;font-weight:600;color:var(--muted)}
-.calendar .seg-btn.active{background:#1d2733;color:#fff;font-weight:700}
+.calendar .seg-btn{border-radius:999px;padding:4px 14px;min-height:32px;font-size:.82rem;font-weight:500;color:var(--muted)}
+.calendar .seg-btn.active{background:#1c2530;color:#fff;font-weight:700}
 
 /* 凡例はカレンダー下部 */
 .legend{
-  display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;
-  margin:14px 2px 0;padding:0;font-size:.84rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;
+  margin:8px 2px 0;padding:0;font-size:.7rem;color:var(--muted);
 }
 .legend li{display:flex;align-items:center;gap:6px}
-.legend-chip{display:inline-block;width:22px;height:13px;border-radius:4px;flex:none}
+.legend-chip{display:inline-block;width:16px;height:10px;border-radius:3px;flex:none}
 .legend-event{background:#2f6fb2}
-.legend-deadline{background:#c62828}
+.legend-deadline{background:#b3261e}
 .legend-fav{
-  display:inline-block;width:20px;height:13px;border-radius:4px;flex:none;
-  border:1px solid #e8b400;background:#fff8dd;
+  display:inline-block;width:16px;height:10px;border-radius:3px;flex:none;
+  border:1px solid #e3a008;background:transparent;
 }
-.cal-hint{margin:6px 2px 0;font-size:.82rem;color:var(--muted)}
+.cal-hint{display:inline;margin:0;font-size:.7rem;color:var(--muted)}
 
 /* 月表示: マスは枠線なし・白地、日付数字のみ */
 .cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
-.cal-week{margin-bottom:2px;text-align:center;font-size:.82rem;color:var(--muted);font-weight:600}
-.cal-week span{padding:2px 0}
+.cal-week{margin-bottom:0;text-align:center;font-size:.7rem;color:var(--muted);font-weight:600}
+.cal-week span{padding:4px 0}
 .cal-week .sun{color:var(--danger)}
 .cal-week .sat{color:#2f6fb2}
 .cal-day-cell{
-  position:relative;border:1px solid transparent;background:transparent;border-radius:12px;
-  min-height:96px;padding:4px 3px 5px;text-align:left;cursor:pointer;min-width:0;
+  position:relative;border:0;background:transparent;border-radius:8px;
+  min-height:96px;padding:4px 2px;text-align:left;cursor:pointer;min-width:0;
   display:flex;flex-direction:column;gap:3px;align-items:stretch;
 }
 .cal-day-cell:hover{background:#f7fafc}
 .cal-num{
-  align-self:center;font-size:.95rem;line-height:1.5;min-width:1.7em;height:1.7em;
+  align-self:center;font-size:.78rem;line-height:1;width:20px;height:20px;font-variant-numeric:tabular-nums;
   display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
 }
 .cal-day-cell.sun .cal-num{color:var(--danger)}
 .cal-day-cell.sat .cal-num{color:#2f6fb2}
-.cal-day-cell.other .cal-num{color:#a7b6c0}
-.cal-day-cell.other .cal-chips{opacity:.45}
-.cal-day-cell.other .cal-more{opacity:.6}
-/* 今日/選択日: 青い枠＋日付が青丸白文字 */
-.cal-day-cell.today,.cal-day-cell.selected{
-  background:#eaf2fa;border-color:#2f6fb2;
-}
-.cal-day-cell.today .cal-num,.cal-day-cell.selected .cal-num{
-  background:#2f6fb2;color:#fff;font-weight:800;
-}
+.cal-day-cell.other{opacity:.45}
+/* 今日: 日付が青丸白文字。選択日: 薄青背景＋青2px内側枠 */
+.cal-day-cell.today .cal-num{background:#2f6fb2;color:#fff;font-weight:700}
+.cal-day-cell.selected{background:rgba(47,111,178,.12);box-shadow:inset 0 0 0 2px #2f6fb2}
+.cal-day-cell.has-entries .cal-num{font-weight:700}
 /* お気に入り項目がある日は細い黄色枠＋星 */
-.cal-day-cell.has-fav{border-color:#e8b400;box-shadow:inset 0 0 0 1px #f5c518}
-.cal-day-cell.has-fav.selected,.cal-day-cell.has-fav.today{
-  background:#fdf6da;border-color:#2f6fb2;
-  box-shadow:inset 0 0 0 1px #f5c518;
-}
+.cal-day-cell.has-fav{box-shadow:inset 0 0 0 1px #e3a008}
+.cal-day-cell.has-fav.selected{box-shadow:inset 0 0 0 2px #2f6fb2}
 .cal-fav-star{
   position:absolute;top:3px;right:5px;color:#e8a800;
   font-size:.72rem;line-height:1;
 }
 /* 予定チップ: 色付き・白文字・横書き1行省略。締切は赤＋〆 */
-.cal-chips{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal-chips{display:flex;flex-direction:column;gap:1px;min-width:0;margin-top:2px}
 .cal-chip{
-  display:flex;align-items:center;gap:1px;min-width:0;
-  border-radius:5px;padding:2px 4px;
-  font-size:.64rem;line-height:1.4;font-weight:600;color:#fff;
+  display:flex;align-items:center;gap:0;min-width:0;text-align:left;
+  border-radius:4px;padding:1px 2px;
+  font-size:9px;line-height:1.3;letter-spacing:-.02em;font-weight:500;color:#fff;
 }
 .cal-chip-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip-mark{flex:none;font-weight:800}
-.chip-event{background:#2f6fb2}
-.chip-stream{background:#7b4bb7}
+.chip-live{background:#c24d73}
+.chip-stream{background:#7a57b8}
+.chip-disc{background:#2f6fb2}
+.chip-goods-reserve{background:#c96a1e}
 .chip-goods{background:#2e7d4f}
-.chip-game{background:#c65f14}
-.chip-deadline{background:#c62828}
-.cal-more{font-size:.66rem;color:var(--muted);line-height:1.4;padding-left:3px}
+.chip-collab{background:#9a7200}
+.chip-game{background:#1f8296}
+.chip-deadline{background:#b3261e}
+.cal-more{font-size:.64rem;color:var(--muted);line-height:1.4;padding-left:2px;text-align:left}
 @media (max-width:760px){
-  .calendar{padding:12px 8px 10px}
-  .cal-title{font-size:1.08rem}
-  .cal-nav{width:34px;height:34px}
-  #cal-today{padding:6px 13px}
-  .calendar .seg-btn{padding:4px 15px}
-  .cal-day-cell{min-height:88px;padding:3px 2px 4px;border-radius:10px}
-  .cal-num{font-size:.88rem}
-  .cal-chip{font-size:.6rem;padding:2px 3px}
+  .calendar{padding:8px}
+  .cal-title{font-size:1rem}
+  .cal-day-cell{min-height:76px}
 }
 
-/* 週表示: スペース側に合わせ、日ごとの列に色付きチップ（名前は折り返す） */
-.cal-week-wrap{
-  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;
-  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
-  scrollbar-width:thin;padding-bottom:6px;
-}
-.cal-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
+/* 週表示: 7列固定（横スクロールなし）、列内に曜日と日付円、チップは全件・最大3行折り返し */
+.cal-week-wrap{padding-bottom:2px}
+.cal-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;min-width:0}
 .week-day{
-  border:1px solid transparent;border-radius:12px;background:transparent;
-  min-height:150px;display:flex;flex-direction:column;overflow:hidden;
-  scroll-snap-align:start;
+  position:relative;border:0;border-radius:8px;background:transparent;
+  min-height:208px;display:flex;flex-direction:column;overflow:hidden;
 }
-.week-day.today,.week-day.selected{background:#eaf2fa;border-color:#2f6fb2}
+.week-day.selected{background:rgba(47,111,178,.12);box-shadow:inset 0 0 0 2px #2f6fb2}
 .week-day-head{
-  position:relative;border:0;background:none;cursor:pointer;padding:5px 4px 3px;
-  display:flex;flex-direction:column;align-items:center;gap:1px;
+  position:relative;border:0;background:none;cursor:pointer;padding:6px 2px 2px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
 }
-.week-dow{font-size:.76rem;color:var(--muted);font-weight:700}
+.week-dow{font-size:.7rem;color:var(--muted);font-weight:600}
 .week-day.sun .week-dow{color:var(--danger)}
 .week-day.sat .week-dow{color:#2f6fb2}
 .week-num{
-  font-size:.96rem;line-height:1.5;min-width:1.7em;height:1.7em;
+  font-size:.88rem;line-height:1;width:24px;height:24px;font-variant-numeric:tabular-nums;
   display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
 }
-.week-day.today .week-num,.week-day.selected .week-num{
-  background:#2f6fb2;color:#fff;font-weight:800;
-}
-.week-day.has-fav{border-color:#e8b400;box-shadow:inset 0 0 0 1px #f5c518}
-.week-day.has-fav.selected,.week-day.has-fav.today{
-  background:#fdf6da;border-color:#2f6fb2;box-shadow:inset 0 0 0 1px #f5c518;
-}
+.week-day.today .week-num{background:#2f6fb2;color:#fff;font-weight:700}
+.week-day.has-entries .week-num{font-weight:700}
+.week-day.has-fav{box-shadow:inset 0 0 0 1px #e3a008}
+.week-day.has-fav.selected{box-shadow:inset 0 0 0 2px #2f6fb2}
 .week-fav-star{
-  position:absolute;top:5px;right:6px;color:#e8a800;
-  font-size:.76rem;line-height:1;
+  position:absolute;top:5px;right:4px;color:#e3a008;
+  font-size:.7rem;line-height:1;
 }
-.week-items{list-style:none;margin:0;padding:4px 3px;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-content:start}
+.week-items{list-style:none;margin:2px 0 0;padding:0 2px 4px;display:grid;grid-template-columns:minmax(0,1fr);gap:1px;align-content:start}
 .week-items li{min-width:0}
 .week-item{
   width:100%;min-width:0;text-align:left;cursor:pointer;border:0;
-  border-radius:6px;padding:4px 6px;
-  font-size:.72rem;line-height:1.4;font-weight:600;color:#fff;
-  display:flex;align-items:flex-start;gap:2px;
+  border-radius:4px;padding:2px 3px;
+  font-size:10px;line-height:1.35;font-weight:500;color:#fff;
+  display:flex;align-items:flex-start;gap:0;
 }
-.week-item .fav-mark{flex:none;color:#ffe082;font-size:.66rem;line-height:1.5}
-.week-item .week-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.week-item .fav-mark{flex:none;color:#ffe082;font-size:9px;line-height:1.4}
+.week-item .week-name{
+  flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-all;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
 .week-none{color:var(--muted);font-size:.78rem;text-align:center;padding:8px 0}
-@media (max-width:760px){
-  .cal-week-grid{grid-template-columns:repeat(7,minmax(132px,1fr));min-width:952px}
+@media (max-width:640px){
+  .week-day{min-height:176px}
 }
 
 /* 選択日のパネル。項目はリストと同じカード（.list.cols-1 .card） */
