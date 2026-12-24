@@ -272,7 +272,18 @@ function sampleItems() {
 }
 
 /* ---------------- 表示 ---------------- */
-const state = { items: [], filter: "すべて", query: "", sort: "date", showPast: false };
+const state = {
+  items: [],
+  filter: "すべて",
+  query: "",
+  sort: "date",
+  showPast: false,
+  cols: 1,
+  calOpen: true,
+  calYear: todayStart().getFullYear(),
+  calMonth: todayStart().getMonth(),
+  selected: todayStart(),
+};
 
 function isPast(item) {
   const t = todayStart();
@@ -285,13 +296,26 @@ function isPast(item) {
   return false;
 }
 
-/* 締切強調は申込締切と各フェーズ締切のうち、直近の未来のものを見る */
+/* 締切の候補（本体の申込締切＋各フェーズ締切）。ラベル付きで持つ */
+function deadlineCandidates(item) {
+  const list = [];
+  for (const ph of item.phases || []) {
+    if (ph.deadline) list.push({ date: ph.deadline, label: ph.label || "" });
+  }
+  if (item.deadline) list.push({ date: item.deadline, label: "" });
+  return list;
+}
+/* カードの「締切日」項目に出すもの: 直近の未来の締切。無ければ直近の過去の締切 */
+function displayDeadline(item) {
+  const list = deadlineCandidates(item);
+  if (!list.length) return null;
+  const future = list.filter((c) => daysUntil(c.date) >= 0).sort((a, b) => a.date - b.date);
+  if (future.length) return future[0];
+  return list.slice().sort((a, b) => b.date - a.date)[0];
+}
 function nearestDeadline(item) {
-  const ds = [];
-  if (item.deadline) ds.push(item.deadline);
-  for (const ph of item.phases || []) if (ph.deadline) ds.push(ph.deadline);
-  const future = ds.filter((d) => daysUntil(d) >= 0).sort((a, b) => a - b);
-  return future[0] || item.deadline || null;
+  const c = displayDeadline(item);
+  return c ? c.date : null;
 }
 function deadlineClass(item) {
   const dl = nearestDeadline(item);
@@ -340,9 +364,9 @@ function renderFilters() {
   }
 }
 
-function visibleItems() {
+/* カテゴリ・検索の絞り込み（カレンダーと一覧で共通） */
+function filteredItems() {
   let items = state.items.slice();
-  if (!state.showPast) items = items.filter((i) => !isPast(i));
   if (state.filter !== "すべて") items = items.filter((i) => i.category === state.filter);
   if (state.query) {
     const q = state.query.toLowerCase();
@@ -351,6 +375,12 @@ function visibleItems() {
         .concat((i.phases || []).map((ph) => ph.label))
         .join(" ").toLowerCase().includes(q));
   }
+  return items;
+}
+
+function visibleItems() {
+  let items = filteredItems();
+  if (!state.showPast) items = items.filter((i) => !isPast(i));
   const far = new Date(8640000000000000);
   items.sort((a, b) => {
     if (state.sort === "deadline") {
@@ -367,26 +397,48 @@ function visibleItems() {
   return items;
 }
 
+/* ---------------- カード ---------------- */
 function cardHtml(item) {
   const dc = deadlineClass(item);
   const badge = deadlineBadge(item);
   const status = effectiveStatus(item);
   const statusClass = dc === "urgent" ? "status urgent" : /受付中|開催中|予約/.test(status) ? "status open" : "status";
-  const dateLabel = /発売/.test(item.category) ? "発売日" : "開催日";
+  const isRelease = /発売/.test(item.category);
+  const dateLabel = isRelease ? "発売日" : "開催日";
   const periodLabel = item.category === "グッズ予約" || /予約/.test(status) ? "予約期間" : "申込期間";
-  let meta = "";
+
+  /* 常時表示: 開催/発売日と締切日（独立した項目として） */
+  let key = "";
   let dateText = item.date ? fmtDate(item.date) : item.dateText;
   if (item.date && item.endDate && item.endDate.getTime() !== item.date.getTime()) {
     dateText += " 〜 " + fmtDate(item.endDate);
   }
-  if (dateText) meta += "<dt>" + dateLabel + "</dt><dd>" + esc(dateText) + (item.time ? " " + esc(item.time) : "") + "</dd>";
-  else if (item.time) meta += "<dt>時間</dt><dd>" + esc(item.time) + "</dd>";
+  if (dateText) key += "<dt>" + dateLabel + "</dt><dd>" + esc(dateText) + (item.time ? " " + esc(item.time) : "") + "</dd>";
+  else if (item.time) key += "<dt>時間</dt><dd>" + esc(item.time) + "</dd>";
+
+  const dl = displayDeadline(item);
+  if (dl) {
+    const d = daysUntil(dl.date);
+    const sub = [];
+    if (dl.label) sub.push(dl.label);
+    if (d === 0) sub.push("本日");
+    else if (d > 0) sub.push("あと" + d + "日");
+    key +=
+      "<dt>締切日</dt>" +
+      '<dd class="deadline ' + dc + '">' + esc(fmtDate(dl.date)) +
+      (sub.length ? ' <span class="sub">（' + esc(sub.join("・")) + "）</span>" : "") +
+      "</dd>";
+  }
+
+  /* アコーディオン内: 会場・申込期間・フェーズ・備考・元リンク */
+  let meta = "";
   if (item.venue) meta += "<dt>会場</dt><dd>" + esc(item.venue) + "</dd>";
   if (item.start || item.deadline) {
     const period = (item.start ? fmtDate(item.start) : "") + " 〜 " + (item.deadline ? fmtDate(item.deadline) : "");
-    meta += "<dt>" + periodLabel + '</dt><dd class="deadline ' + dc + '">' + esc(period) + "</dd>";
+    meta += "<dt>" + periodLabel + "</dt><dd>" + esc(period) + "</dd>";
   }
   if (item.type) meta += "<dt>区分</dt><dd>" + esc(item.type) + "</dd>";
+
   let phasesHtml = "";
   if (item.phases && item.phases.length) {
     phasesHtml =
@@ -394,7 +446,8 @@ function cardHtml(item) {
       item.phases.map((ph) => {
         const d = ph.deadline ? daysUntil(ph.deadline) : null;
         const cls = d === null || d < 0 ? "" : d <= 3 ? "urgent" : d <= 7 ? "soon" : "";
-        const period = (ph.start ? fmtDate(ph.start) : "") + " 〜 " + (ph.deadline ? fmtDate(ph.deadline) : "");
+        const period = (ph.start ? fmtDate(ph.start) + " 〜 " : "") +
+          (ph.deadline ? "締切日 " + fmtDate(ph.deadline) : "");
         const phBadge = d === 0 ? "（本日締切）" : d !== null && d > 0 && d <= 7 ? "（締切まであと" + d + "日）" : "";
         return (
           '<li class="' + cls + '"><span class="phase-label">' +
@@ -404,6 +457,13 @@ function cardHtml(item) {
       }).join("") +
       "</ul>";
   }
+
+  const detailInner =
+    (meta ? '<dl class="meta">' + meta + "</dl>" : "") +
+    phasesHtml +
+    (item.note ? '<p class="note">' + esc(item.note) + "</p>" : "") +
+    (item.url ? '<p class="source"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">元リンクを開く ↗</a></p>' : "");
+
   return (
     '<article class="card ' + dc + (isPast(item) ? " past" : "") + '">' +
     '<div class="card-head">' +
@@ -412,16 +472,163 @@ function cardHtml(item) {
     (badge ? '<span class="deadline-badge ' + dc + '">' + esc(badge) + "</span>" : "") +
     "</div>" +
     "<h2>" + esc(item.name) + "</h2>" +
-    (meta ? '<dl class="meta">' + meta + "</dl>" : "") +
-    phasesHtml +
-    (item.note ? '<p class="note">' + esc(item.note) + "</p>" : "") +
-    (item.url ? '<p class="source"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">元リンクを開く ↗</a></p>' : "") +
+    (key ? '<dl class="keyrows">' + key + "</dl>" : "") +
+    (detailInner
+      ? '<details class="detail"><summary>詳細</summary><div class="detail-body">' + detailInner + "</div></details>"
+      : "") +
     "</article>"
   );
 }
 
+/* ---------------- カレンダー ----------------
+   カテゴリ・検索の絞り込みと連動する（終了分の表示切替とは連動しない。
+   月の中の過去日もそのまま見えるようにするため） */
+const KIND_LABEL = { event: "開催", release: "発売", start: "申込開始", deadline: "申込締切" };
+const KIND_ORDER = { deadline: 0, start: 1, event: 2, release: 2 };
+
+function dateKey(d) {
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+
+/* 日付キー -> [{kind, name, sub}] 。本体とフェーズで同じ日・同じ種類が
+   重なる場合はフェーズ名のある方を残して1件にする */
+function calendarEntries() {
+  const map = new Map();
+  const add = (date, kind, item, sub) => {
+    if (!date) return;
+    const key = dateKey(date);
+    if (!map.has(key)) map.set(key, []);
+    const list = map.get(key);
+    const dup = list.find((e) => e.kind === kind && e.name === item.name);
+    if (dup) {
+      if (!dup.sub && sub) dup.sub = sub;
+      return;
+    }
+    list.push({ kind: kind, name: item.name, sub: sub || "" });
+  };
+  for (const item of filteredItems()) {
+    const isRelease = /発売/.test(item.category);
+    if (item.date) {
+      const end = item.endDate && item.endDate > item.date ? item.endDate : item.date;
+      const cur = new Date(item.date);
+      let guard = 0;
+      while (cur <= end && guard < 62) {
+        add(new Date(cur), isRelease ? "release" : "event", item, "");
+        cur.setDate(cur.getDate() + 1);
+        guard++;
+      }
+    }
+    for (const ph of item.phases || []) {
+      add(ph.start, "start", item, ph.label);
+      add(ph.deadline, "deadline", item, ph.label);
+    }
+    add(item.start, "start", item, "");
+    add(item.deadline, "deadline", item, "");
+  }
+  for (const list of map.values()) {
+    list.sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
+  }
+  return map;
+}
+
+function renderCalendar() {
+  const panel = document.getElementById("calendar");
+  panel.hidden = !state.calOpen;
+  document.getElementById("cal-toggle").setAttribute("aria-expanded", String(state.calOpen));
+  if (!state.calOpen) return;
+
+  document.getElementById("cal-title").textContent =
+    state.calYear + "年" + (state.calMonth + 1) + "月";
+
+  const entries = calendarEntries();
+  const first = new Date(state.calYear, state.calMonth, 1);
+  const startCell = new Date(state.calYear, state.calMonth, 1 - first.getDay());
+  const today = todayStart();
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = "";
+
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(startCell.getFullYear(), startCell.getMonth(), startCell.getDate() + i);
+    const list = entries.get(dateKey(d)) || [];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cal-day-cell";
+    if (d.getMonth() !== state.calMonth) btn.classList.add("other");
+    if (d.getTime() === today.getTime()) btn.classList.add("today");
+    if (d.getTime() === state.selected.getTime()) btn.classList.add("selected");
+    if (d.getDay() === 0) btn.classList.add("sun");
+    if (d.getDay() === 6) btn.classList.add("sat");
+    btn.dataset.date = dateKey(d);
+    btn.setAttribute(
+      "aria-label",
+      fmtDate(d) + (list.length ? "、" + list.length + "件" : "")
+    );
+    const dots = list.slice(0, 6)
+      .map((e) => '<span class="dot dot-' + e.kind + '"></span>').join("");
+    const more = list.length > 6 ? '<span class="cal-more">+' + (list.length - 6) + "</span>" : "";
+    btn.innerHTML =
+      '<span class="cal-num">' + d.getDate() + "</span>" +
+      (list.length ? '<span class="cal-dots">' + dots + more + "</span>" : "");
+    btn.addEventListener("click", () => {
+      state.selected = d;
+      if (d.getMonth() !== state.calMonth || d.getFullYear() !== state.calYear) {
+        state.calYear = d.getFullYear();
+        state.calMonth = d.getMonth();
+      }
+      renderCalendar();
+      const again = grid.querySelector('[data-date="' + dateKey(d) + '"]');
+      if (again) again.focus();
+    });
+    grid.appendChild(btn);
+  }
+
+  const sel = state.selected;
+  document.getElementById("cal-day-title").textContent = fmtDate(sel);
+  const dayList = entries.get(dateKey(sel)) || [];
+  document.getElementById("cal-day-list").innerHTML = dayList.length
+    ? dayList.map((e) =>
+        "<li>" +
+        '<span class="kind kind-' + e.kind + '">' + KIND_LABEL[e.kind] + "</span>" +
+        '<span class="cal-item-name">' + esc(e.name) +
+        (e.sub ? ' <span class="cal-item-sub">（' + esc(e.sub) + "）</span>" : "") +
+        "</span></li>"
+      ).join("")
+    : '<li class="none">この日の予定はありません。</li>';
+}
+
+function moveMonth(delta) {
+  const d = new Date(state.calYear, state.calMonth + delta, 1);
+  state.calYear = d.getFullYear();
+  state.calMonth = d.getMonth();
+  renderCalendar();
+}
+
+/* ---------------- 列数・カレンダー開閉（localStorageで保持） ---------------- */
+function applyCols() {
+  const list = document.getElementById("list");
+  list.classList.toggle("cols-2", state.cols === 2);
+  list.classList.toggle("cols-1", state.cols !== 2);
+  document.querySelectorAll(".seg-btn").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.cols) === state.cols);
+    b.setAttribute("aria-pressed", String(Number(b.dataset.cols) === state.cols));
+  });
+}
+function loadPrefs() {
+  try {
+    const cols = Number(localStorage.getItem("hasu-cols"));
+    if (cols === 1 || cols === 2) state.cols = cols;
+    const cal = localStorage.getItem("hasu-calendar-open");
+    if (cal === "0") state.calOpen = false;
+    if (cal === "1") state.calOpen = true;
+  } catch (e) { /* localStorageが使えない環境では既定値のまま */ }
+}
+function savePref(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) { /* 保存できなくても表示は続ける */ }
+}
+
 function render() {
   renderFilters();
+  renderCalendar();
   const items = visibleItems();
   const urgentCount = state.items.filter((i) => deadlineClass(i) === "urgent").length;
   document.getElementById("summary").innerHTML =
@@ -438,9 +645,33 @@ function showNotice(text) {
 }
 
 async function init() {
+  loadPrefs();
+  applyCols();
   document.getElementById("search").addEventListener("input", (e) => { state.query = e.target.value.trim(); render(); });
   document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
   document.getElementById("show-past").addEventListener("change", (e) => { state.showPast = e.target.checked; render(); });
+  document.querySelectorAll(".seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.cols = Number(b.dataset.cols) === 2 ? 2 : 1;
+      savePref("hasu-cols", String(state.cols));
+      applyCols();
+    });
+  });
+  document.getElementById("cal-toggle").addEventListener("click", () => {
+    state.calOpen = !state.calOpen;
+    savePref("hasu-calendar-open", state.calOpen ? "1" : "0");
+    renderCalendar();
+  });
+  document.getElementById("cal-prev").addEventListener("click", () => moveMonth(-1));
+  document.getElementById("cal-next").addEventListener("click", () => moveMonth(1));
+  document.getElementById("cal-today").addEventListener("click", () => {
+    const t = todayStart();
+    state.selected = t;
+    state.calYear = t.getFullYear();
+    state.calMonth = t.getMonth();
+    renderCalendar();
+  });
+  renderCalendar();
 
   // 1) リポジトリ内JSON（正）。実データ表示時はサンプル注記を出さない。
   try {
