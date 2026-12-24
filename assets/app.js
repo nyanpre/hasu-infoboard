@@ -10,6 +10,7 @@
    そのためシートを先に読むと実データ表示にならない。順序を変えないこと。
    ============================================================ */
 const DATA_URL = "data/events.json";
+const ICS_URL = "https://nyanpre.github.io/hasu-infoboard/calendar.ics";
 const SHEET_ID = "1EVjLpgw4OW1QHKTEQdKVcthcvMuYw7SxHooW5TbgFGk";
 const SHEET_NAME = "イベント一覧";
 
@@ -608,6 +609,75 @@ function visibleItems() {
   return items;
 }
 
+/* ---------------- Googleカレンダーに追加（項目ごと） ---------------- */
+function pad2(n) { return String(n).padStart(2, "0"); }
+function basicDate(d) {
+  return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+}
+function basicDateTime(d) {
+  return basicDate(d) + "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+}
+/* time文字列から開始時刻。開演表記があれば開演を優先（ICS生成側と同仕様） */
+function parseStartTime(text) {
+  const t = String(text || "");
+  let m = t.match(/(\d{1,2}):(\d{2})\s*開演/);
+  const curtain = !!m;
+  if (!m) m = t.match(/(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  const hour = Number(m[1]), minute = Number(m[2]);
+  if (hour > 23 || minute > 59) return null;
+  return { hour, minute, curtain };
+}
+function googleCalUrl(text, dates, details, location) {
+  const params = new URLSearchParams({ action: "TEMPLATE", text, dates });
+  if (details) params.set("details", details);
+  if (location) params.set("location", location);
+  params.set("ctz", "Asia/Tokyo");
+  return "https://calendar.google.com/calendar/render?" + params.toString();
+}
+function itemDetailsText(item) {
+  const lines = [];
+  if (item.category) lines.push("カテゴリ: " + item.category);
+  if (item.venue) lines.push("会場: " + item.venue);
+  if (item.time) lines.push("時間: " + item.time);
+  if (item.note) lines.push(item.note);
+  if (item.url) lines.push("元リンク: " + item.url);
+  lines.push("蓮ノ空まとめ: https://nyanpre.github.io/hasu-infoboard/");
+  return lines.join("\n");
+}
+/* 詳細アコーディオン内の「Googleカレンダーに追加」リンク群 */
+function googleCalLinksHtml(item) {
+  const links = [];
+  if (item.date) {
+    const st = parseStartTime(item.time);
+    let dates;
+    if (st) {
+      const start = new Date(item.date);
+      start.setHours(st.hour, st.minute, 0, 0);
+      const end = new Date(start.getTime() + (st.curtain ? 2 : 1) * 60 * 60 * 1000);
+      dates = basicDateTime(start) + "/" + basicDateTime(end);
+    } else {
+      const endDay = item.endDate && item.endDate > item.date ? item.endDate : item.date;
+      const end = new Date(endDay);
+      end.setDate(end.getDate() + 1);
+      dates = basicDate(item.date) + "/" + basicDate(end);
+    }
+    links.push('<a href="' + esc(googleCalUrl(item.name, dates, itemDetailsText(item), item.venue)) +
+      '" target="_blank" rel="noopener">Googleカレンダーに追加 ↗</a>');
+  }
+  const dl = displayDeadline(item);
+  if (dl) {
+    const end = new Date(dl.date);
+    end.setDate(end.getDate() + 1);
+    const word = /予約/.test(item.category) ? "予約締切" : "申込締切";
+    const text = "〆" + word + (dl.label ? "（" + dl.label + "）" : "") + " " + item.name;
+    links.push('<a href="' + esc(googleCalUrl(text, basicDate(dl.date) + "/" + basicDate(end),
+      itemDetailsText(item), item.venue)) +
+      '" target="_blank" rel="noopener">締切をGoogleカレンダーに追加 ↗</a>');
+  }
+  return links.length ? '<p class="source gcal-links">' + links.join("") + "</p>" : "";
+}
+
 /* ---------------- カード ---------------- */
 function cardHtml(item, opts) {
   const dc = deadlineClass(item);
@@ -673,7 +743,8 @@ function cardHtml(item, opts) {
     (meta ? '<dl class="meta">' + meta + "</dl>" : "") +
     phasesHtml +
     (item.note ? '<p class="note">' + esc(item.note) + "</p>" : "") +
-    (item.url ? '<p class="source"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">元リンクを開く ↗</a></p>' : "");
+    (item.url ? '<p class="source"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">元リンクを開く ↗</a></p>' : "") +
+    googleCalLinksHtml(item);
 
   return (
     '<article class="card ' + dc + (isPast(item) ? " past" : "") +
@@ -1158,6 +1229,16 @@ function setTab(tab, scrollTop) {
   for (const name of ["list", "calendar", "bento", "favorites"]) {
     document.getElementById("view-" + name).hidden = name !== tab;
   }
+  document.getElementById("ics-copy").addEventListener("click", async () => {
+    const msg = document.getElementById("ics-copy-msg");
+    try {
+      await navigator.clipboard.writeText(ICS_URL);
+      msg.textContent = "コピーしました";
+    } catch (err) {
+      msg.textContent = ICS_URL;
+    }
+    setTimeout(() => { msg.textContent = ""; }, 3000);
+  });
   document.querySelectorAll(".tab-btn").forEach((b) => {
     const active = b.dataset.tab === tab;
     b.classList.toggle("active", active);

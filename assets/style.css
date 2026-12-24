@@ -482,3 +482,22 @@ button.tile-link:hover{border-color:var(--accent)}
     padding:6px 10px;
   }
 }
+
+/* ---------- Googleカレンダー連携 ---------- */
+.cal-actions{
+  margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+}
+.gcal-btn{
+  display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+  font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--accent);
+}
+.gcal-btn:hover{background:var(--accent-dark)}
+.cal-sub-btn{
+  display:inline-block;background:var(--surface);color:var(--accent-dark);
+  text-decoration:none;font-size:.82rem;font-weight:600;padding:5px 10px;
+  border-radius:999px;border:1px solid var(--border-strong);cursor:pointer;
+}
+.cal-sub-btn:hover{border-color:var(--accent)}
+.ics-copy-msg{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.gcal-links{display:flex;flex-wrap:wrap;gap:4px 16px}

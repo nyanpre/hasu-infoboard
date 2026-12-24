@@ -14,7 +14,8 @@
 - `assets/style.css` — スタイル
 - `assets/app.js` — 表示ロジックと設定
 - `data/events.json` — 公開用イベントデータ（生成物。直接編集しない）
-- `tools/export_data.py` — 元データから `data/events.json` を生成（`--push` でcommit/pushまで）
+- `calendar.ics` — Googleカレンダー等への購読用ICSフィード（生成物。直接編集しない）
+- `tools/export_data.py` — 元データから `data/events.json` と `calendar.ics` を生成（`--push` でcommit/pushまで）
 - `.github/workflows/pages.yml` — GitHub Pages へのデプロイ（push で自動、失敗時は最大3回まで試行）
 
 ## データ連携（リポジトリ内JSONが正）
@@ -28,7 +29,7 @@
 ### 朝の更新（再生成してpush）
 
 元データ `hasu_events.json` を更新したら、次の1コマンドで
-`data/events.json` の再生成・commit・push まで行います。
+`data/events.json` と `calendar.ics` の再生成・commit・push まで行います。
 変更がなければ commit/push はしません。push 後は GitHub Pages へ自動デプロイされます。
 
 ```sh
@@ -97,3 +98,20 @@ python3 -m http.server 8000
 
 デザインはモダンフラット基調（薄い枠線と少しの影）で、グラスモーフィズムは
 ボトムバー・モーダル・選択日とその日のパネルなど効果的な所だけに使います。
+
+## Googleカレンダー連携（ICS購読）
+
+ページ上部の「Googleカレンダーに追加」ボタンから、誰でも自分の
+Googleカレンダーに購読追加できます
+（`https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnyanpre.github.io%2Fhasu-infoboard%2Fcalendar.ics`）。
+ICSのURLは `https://nyanpre.github.io/hasu-infoboard/calendar.ics` で、
+ダウンロードとURLコピーもページ上部にあります。
+
+`calendar.ics` には開催/発売/放送日、申込開始、申込締切（〆付き）が
+別イベントとして入ります。時刻が分かるものは Asia/Tokyo の時刻付き
+（終了時刻はデータに無いため開演は2時間・それ以外は1時間の枠）、
+分からないものは終日です。購読側への反映は Google 側の都合で
+数時間〜1日程度遅れる場合があります。
+
+各カードの詳細には、項目ごとの「Googleカレンダーに追加」と
+「締切をGoogleカレンダーに追加」リンクもあります。

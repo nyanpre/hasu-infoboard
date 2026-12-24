@@ -11,6 +11,7 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="text/calendar" title="蓮ノ空まとめ" href="calendar.ics">
 <meta property="og:type" content="website">
 <meta property="og:title" content="蓮ノ空まとめ">
 <meta property="og:description" content="蓮ノ空のイベント・発売・申込締切のまとめ">
@@ -23,6 +24,12 @@
   <header class="topbar">
     <h1>蓮ノ空まとめ</h1>
     <p id="summary" class="summary" aria-live="polite"></p>
+    <div class="cal-actions">
+      <a class="gcal-btn" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnyanpre.github.io%2Fhasu-infoboard%2Fcalendar.ics" target="_blank" rel="noopener" title="購読すると予定が自動で更新されます（反映に時間がかかる場合があります）">Googleカレンダーに追加</a>
+      <a class="cal-sub-btn" href="calendar.ics" download>ICSダウンロード</a>
+      <button type="button" id="ics-copy" class="cal-sub-btn">ICSのURLをコピー</button>
+      <span id="ics-copy-msg" class="ics-copy-msg" aria-live="polite"></span>
+    </div>
   </header>
 
   <div id="notice" class="notice" hidden></div>
