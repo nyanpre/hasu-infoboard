@@ -271,19 +271,40 @@ function sampleItems() {
   return raw.map((it) => Object.assign({ dateText: "" }, it));
 }
 
-/* ---------------- 表示 ---------------- */
+/* ---------------- 表示 ----------------
+   タブ: 一覧 / カレンダー / まとめ（ベントー）。ボトムバーで切替。
+   一覧の既定の並びは「締切が近い順」:
+     1) 未来の締切（本体・各フェーズのうち直近）があるものを締切日の昇順
+     2) 未来の締切がないものはその後ろに開催日・発売日の昇順
+   同日の場合は開催日・発売日、次に名前で並べる。
+   カレンダーは絞り込み（カテゴリ・検索）と連動し、まとめは常に全体を見る。 */
+function startOfWeek(d) {
+  const s = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  s.setDate(s.getDate() - s.getDay());
+  return s;
+}
+
 const state = {
   items: [],
+  tab: "list",
   filter: "すべて",
   query: "",
-  sort: "date",
+  sort: "deadline",
   showPast: false,
   cols: 1,
-  calOpen: true,
+  filterOpen: false,
+  calMode: "month",
   calYear: todayStart().getFullYear(),
   calMonth: todayStart().getMonth(),
   selected: todayStart(),
+  weekStart: startOfWeek(todayStart()),
+  weekScrollPending: false,
 };
+
+function setItems(items) {
+  state.items = items;
+  state.items.forEach((it, i) => { it._idx = i; });
+}
 
 function isPast(item) {
   const t = todayStart();
@@ -317,6 +338,11 @@ function nearestDeadline(item) {
   const c = displayDeadline(item);
   return c ? c.date : null;
 }
+/* 未来の締切だけ（並び順・まとめ用）。無ければ null */
+function futureDeadline(item) {
+  const c = displayDeadline(item);
+  return c && daysUntil(c.date) >= 0 ? c : null;
+}
 function deadlineClass(item) {
   const dl = nearestDeadline(item);
   if (!dl) return "";
@@ -347,7 +373,17 @@ function effectiveStatus(item) {
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
+function fmtShort(d) {
+  return (d.getMonth() + 1) + "/" + d.getDate() + "（" + WEEK[d.getDay()] + "）";
+}
+function countdownText(d) {
+  const n = daysUntil(d);
+  if (n === 0) return "本日";
+  if (n > 0) return "あと" + n + "日";
+  return "";
+}
 
+/* ---------------- 絞り込み ---------------- */
 function renderFilters() {
   const counts = { "すべて": state.items.length };
   for (const cat of CATEGORIES) counts[cat] = state.items.filter((i) => i.category === cat).length;
@@ -362,9 +398,32 @@ function renderFilters() {
     btn.addEventListener("click", () => { state.filter = cat; render(); });
     el.appendChild(btn);
   }
+  updateFilterSummary();
 }
 
-/* カテゴリ・検索の絞り込み（カレンダーと一覧で共通） */
+/* 閉じていても適用中が分かるよう、要約とバッジを出す */
+function activeFilterParts() {
+  const parts = [];
+  if (state.filter !== "すべて") parts.push(state.filter);
+  if (state.query) parts.push("「" + state.query + "」");
+  if (state.sort !== "deadline") parts.push("開催日・発売日順");
+  if (state.showPast) parts.push("終了分も表示");
+  return parts;
+}
+function updateFilterSummary() {
+  const parts = activeFilterParts();
+  document.getElementById("filter-summary").textContent =
+    parts.length ? parts.join(" ／ ") : "すべて表示中・締切が近い順";
+  const badge = document.getElementById("filter-badge");
+  badge.hidden = parts.length === 0;
+  badge.textContent = parts.length ? "適用中 " + parts.length : "";
+}
+function applyFilterOpen() {
+  document.getElementById("filter-body").hidden = !state.filterOpen;
+  document.getElementById("filter-toggle").setAttribute("aria-expanded", String(state.filterOpen));
+}
+
+/* カテゴリ・検索の絞り込み（一覧とカレンダーで共通） */
 function filteredItems() {
   let items = state.items.slice();
   if (state.filter !== "すべて") items = items.filter((i) => i.category === state.filter);
@@ -382,17 +441,17 @@ function visibleItems() {
   let items = filteredItems();
   if (!state.showPast) items = items.filter((i) => !isPast(i));
   const far = new Date(8640000000000000);
+  const eventTime = (i) => (i.date || i.deadline || far).getTime();
   items.sort((a, b) => {
     if (state.sort === "deadline") {
-      const na = nearestDeadline(a);
-      const nb = nearestDeadline(b);
-      const da = na && daysUntil(na) >= 0 ? na : far;
-      const db = nb && daysUntil(nb) >= 0 ? nb : far;
-      if (da.getTime() !== db.getTime()) return da.getTime() - db.getTime();
+      const fa = futureDeadline(a);
+      const fb = futureDeadline(b);
+      if (fa && fb && fa.date.getTime() !== fb.date.getTime()) return fa.date - fb.date;
+      if (fa && !fb) return -1;
+      if (!fa && fb) return 1;
     }
-    const da = a.date || a.deadline || far;
-    const db = b.date || b.deadline || far;
-    return da.getTime() - db.getTime();
+    if (eventTime(a) !== eventTime(b)) return eventTime(a) - eventTime(b);
+    return a.name.localeCompare(b.name, "ja");
   });
   return items;
 }
@@ -480,9 +539,33 @@ function cardHtml(item) {
   );
 }
 
+/* ---------------- 詳細モーダル ---------------- */
+let modalReturnFocus = null;
+function openModal(item, context) {
+  if (!item) return;
+  modalReturnFocus = document.activeElement;
+  const ctx = document.getElementById("modal-context");
+  ctx.textContent = context || "";
+  ctx.hidden = !context;
+  document.getElementById("modal-body").innerHTML = cardHtml(item);
+  document.getElementById("modal").hidden = false;
+  document.body.classList.add("modal-open");
+  document.getElementById("modal-close").focus();
+}
+function closeModal() {
+  document.getElementById("modal").hidden = true;
+  document.body.classList.remove("modal-open");
+  if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
+  modalReturnFocus = null;
+}
+function openModalByIdx(idx, context) {
+  const item = state.items[Number(idx)];
+  if (item) openModal(item, context);
+}
+
 /* ---------------- カレンダー ----------------
-   カテゴリ・検索の絞り込みと連動する（終了分の表示切替とは連動しない。
-   月の中の過去日もそのまま見えるようにするため） */
+   月表示と週表示。絞り込み（カテゴリ・検索）と連動する
+   （終了分の表示切替とは連動しない。過去日もそのまま見えるようにするため） */
 const KIND_LABEL = { event: "開催", release: "発売", start: "申込開始", deadline: "申込締切" };
 const KIND_ORDER = { deadline: 0, start: 1, event: 2, release: 2 };
 
@@ -490,23 +573,23 @@ function dateKey(d) {
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 }
 
-/* 日付キー -> [{kind, name, sub}] 。本体とフェーズで同じ日・同じ種類が
+/* 日付キー -> [{kind, name, sub, idx, date}]。本体とフェーズで同じ日・同じ種類が
    重なる場合はフェーズ名のある方を残して1件にする */
-function calendarEntries() {
+function calendarEntries(items) {
   const map = new Map();
   const add = (date, kind, item, sub) => {
     if (!date) return;
     const key = dateKey(date);
     if (!map.has(key)) map.set(key, []);
     const list = map.get(key);
-    const dup = list.find((e) => e.kind === kind && e.name === item.name);
+    const dup = list.find((e) => e.kind === kind && e.idx === item._idx);
     if (dup) {
       if (!dup.sub && sub) dup.sub = sub;
       return;
     }
-    list.push({ kind: kind, name: item.name, sub: sub || "" });
+    list.push({ kind: kind, name: item.name, sub: sub || "", idx: item._idx, date: date });
   };
-  for (const item of filteredItems()) {
+  for (const item of items || filteredItems()) {
     const isRelease = /発売/.test(item.category);
     if (item.date) {
       const end = item.endDate && item.endDate > item.date ? item.endDate : item.date;
@@ -531,19 +614,50 @@ function calendarEntries() {
   return map;
 }
 
-function renderCalendar() {
-  const panel = document.getElementById("calendar");
-  panel.hidden = !state.calOpen;
-  document.getElementById("cal-toggle").setAttribute("aria-expanded", String(state.calOpen));
-  if (!state.calOpen) return;
+function selectDate(d) {
+  state.selected = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  state.calYear = state.selected.getFullYear();
+  state.calMonth = state.selected.getMonth();
+  state.weekStart = startOfWeek(state.selected);
+}
 
+function weekTitle() {
+  const s = state.weekStart;
+  const e = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 6);
+  if (s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth()) {
+    return s.getFullYear() + "年" + (s.getMonth() + 1) + "月" + s.getDate() + "日〜" + e.getDate() + "日";
+  }
+  if (s.getFullYear() === e.getFullYear()) {
+    return s.getFullYear() + "年" + (s.getMonth() + 1) + "月" + s.getDate() + "日〜" +
+      (e.getMonth() + 1) + "月" + e.getDate() + "日";
+  }
+  return fmtDate(s) + "〜" + fmtDate(e);
+}
+
+function renderCalendar() {
+  const isWeek = state.calMode === "week";
+  document.getElementById("cal-month").hidden = isWeek;
+  document.getElementById("cal-week-wrap").hidden = !isWeek;
+  document.querySelectorAll(".cal-mode-btn").forEach((b) => {
+    const active = b.dataset.mode === state.calMode;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+  document.getElementById("cal-prev").setAttribute("aria-label", isWeek ? "前の週" : "前の月");
+  document.getElementById("cal-next").setAttribute("aria-label", isWeek ? "次の週" : "次の月");
   document.getElementById("cal-title").textContent =
-    state.calYear + "年" + (state.calMonth + 1) + "月";
+    isWeek ? weekTitle() : state.calYear + "年" + (state.calMonth + 1) + "月";
 
   const entries = calendarEntries();
+  const today = todayStart();
+  if (isWeek) renderWeek(entries, today);
+  else renderMonth(entries, today);
+  renderDayPanel(entries);
+}
+
+function renderMonth(entries, today) {
   const first = new Date(state.calYear, state.calMonth, 1);
   const startCell = new Date(state.calYear, state.calMonth, 1 - first.getDay());
-  const today = todayStart();
   const grid = document.getElementById("cal-grid");
   grid.innerHTML = "";
 
@@ -559,10 +673,7 @@ function renderCalendar() {
     if (d.getDay() === 0) btn.classList.add("sun");
     if (d.getDay() === 6) btn.classList.add("sat");
     btn.dataset.date = dateKey(d);
-    btn.setAttribute(
-      "aria-label",
-      fmtDate(d) + (list.length ? "、" + list.length + "件" : "")
-    );
+    btn.setAttribute("aria-label", fmtDate(d) + (list.length ? "、" + list.length + "件" : ""));
     const dots = list.slice(0, 6)
       .map((e) => '<span class="dot dot-' + e.kind + '"></span>').join("");
     const more = list.length > 6 ? '<span class="cal-more">+' + (list.length - 6) + "</span>" : "";
@@ -570,56 +681,271 @@ function renderCalendar() {
       '<span class="cal-num">' + d.getDate() + "</span>" +
       (list.length ? '<span class="cal-dots">' + dots + more + "</span>" : "");
     btn.addEventListener("click", () => {
-      state.selected = d;
-      if (d.getMonth() !== state.calMonth || d.getFullYear() !== state.calYear) {
-        state.calYear = d.getFullYear();
-        state.calMonth = d.getMonth();
-      }
+      selectDate(d);
       renderCalendar();
       const again = grid.querySelector('[data-date="' + dateKey(d) + '"]');
       if (again) again.focus();
     });
     grid.appendChild(btn);
   }
+}
 
+function renderWeek(entries, today) {
+  const grid = document.getElementById("cal-week-grid");
+  grid.innerHTML = "";
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(state.weekStart.getFullYear(), state.weekStart.getMonth(), state.weekStart.getDate() + i);
+    const list = entries.get(dateKey(d)) || [];
+    const col = document.createElement("div");
+    col.className = "week-day";
+    if (d.getTime() === today.getTime()) col.classList.add("today");
+    if (d.getTime() === state.selected.getTime()) col.classList.add("selected");
+    if (d.getDay() === 0) col.classList.add("sun");
+    if (d.getDay() === 6) col.classList.add("sat");
+    col.dataset.date = dateKey(d);
+
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "week-day-head";
+    head.setAttribute("aria-label", fmtDate(d) + (list.length ? "、" + list.length + "件" : ""));
+    head.innerHTML =
+      '<span class="week-dow">' + WEEK[d.getDay()] + "</span>" +
+      '<span class="week-num">' + d.getDate() + "</span>";
+    head.addEventListener("click", () => { selectDate(d); renderCalendar(); });
+    col.appendChild(head);
+
+    const ul = document.createElement("ul");
+    ul.className = "week-items";
+    if (!list.length) {
+      ul.innerHTML = '<li class="week-none">—</li>';
+    } else {
+      ul.innerHTML = list.map((e) =>
+        "<li>" +
+        '<button type="button" class="week-item kind-' + e.kind + '" data-idx="' + e.idx + '"' +
+        ' data-context="' + esc(fmtDate(d) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
+        '<span class="week-kind">' + KIND_LABEL[e.kind] + (e.sub ? "・" + esc(e.sub) : "") + "</span>" +
+        '<span class="week-name">' + esc(e.name) + "</span>" +
+        "</button></li>"
+      ).join("");
+    }
+    col.appendChild(ul);
+    grid.appendChild(col);
+  }
+  if (state.weekScrollPending) {
+    state.weekScrollPending = false;
+    const wrap = document.getElementById("cal-week-wrap");
+    const sel = grid.querySelector(".week-day.selected");
+    if (sel && wrap.scrollWidth > wrap.clientWidth) {
+      wrap.scrollLeft = Math.max(0, sel.offsetLeft - (wrap.clientWidth - sel.clientWidth) / 2);
+    }
+  }
+}
+
+function renderDayPanel(entries) {
   const sel = state.selected;
   document.getElementById("cal-day-title").textContent = fmtDate(sel);
   const dayList = entries.get(dateKey(sel)) || [];
   document.getElementById("cal-day-list").innerHTML = dayList.length
     ? dayList.map((e) =>
         "<li>" +
+        '<button type="button" class="cal-day-item" data-idx="' + e.idx + '"' +
+        ' data-context="' + esc(fmtDate(sel) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
         '<span class="kind kind-' + e.kind + '">' + KIND_LABEL[e.kind] + "</span>" +
         '<span class="cal-item-name">' + esc(e.name) +
         (e.sub ? ' <span class="cal-item-sub">（' + esc(e.sub) + "）</span>" : "") +
-        "</span></li>"
+        "</span></button></li>"
       ).join("")
     : '<li class="none">この日の予定はありません。</li>';
 }
 
-function moveMonth(delta) {
-  const d = new Date(state.calYear, state.calMonth + delta, 1);
-  state.calYear = d.getFullYear();
-  state.calMonth = d.getMonth();
+function moveCalendar(delta) {
+  if (state.calMode === "week") {
+    const d = new Date(state.selected.getFullYear(), state.selected.getMonth(), state.selected.getDate() + delta * 7);
+    selectDate(d);
+  } else {
+    const d = new Date(state.calYear, state.calMonth + delta, 1);
+    state.calYear = d.getFullYear();
+    state.calMonth = d.getMonth();
+  }
   renderCalendar();
 }
 
-/* ---------------- 列数・カレンダー開閉（localStorageで保持） ---------------- */
+/* ---------------- まとめ（ベントー） ----------------
+   一覧には置かず、ここにだけ置く。絞り込みには連動せず全体を見る。 */
+function renderBento() {
+  const grid = document.getElementById("bento-grid");
+  if (!state.items.length) return;
+  const future = state.items.filter((i) => !isPast(i));
+  const today = todayStart();
+
+  const deadlineList = future
+    .map((item) => ({ item: item, dl: futureDeadline(item) }))
+    .filter((x) => x.dl)
+    .sort((a, b) => a.dl.date - b.dl.date || (a.item.date || a.dl.date) - (b.item.date || b.dl.date) || a.item.name.localeCompare(b.item.name, "ja"));
+  const upcomingList = future
+    .filter((i) => i.date && (i.endDate || i.date) >= today)
+    .map((item) => ({ item: item, when: item.date >= today ? item.date : today }))
+    .sort((a, b) => a.when - b.when || a.item.name.localeCompare(b.item.name, "ja"));
+
+  const urgent3 = deadlineList.filter((x) => daysUntil(x.dl.date) <= 3).length;
+  const soon7 = deadlineList.filter((x) => daysUntil(x.dl.date) <= 7).length;
+  const entries = calendarEntries(state.items);
+  let weekCount = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    weekCount += (entries.get(dateKey(d)) || []).length;
+  }
+
+  let html = "";
+
+  /* 大タイル: いちばん近い締切 */
+  if (deadlineList.length) {
+    const top = deadlineList[0];
+    const n = daysUntil(top.dl.date);
+    html +=
+      '<button type="button" class="tile tile-hero tile-hero-deadline" data-idx="' + top.item._idx + '"' +
+      ' data-context="' + esc("締切日 " + fmtDate(top.dl.date) + (top.dl.label ? "（" + top.dl.label + "）" : "")) + '">' +
+      '<span class="tile-heading">いちばん近い締切</span>' +
+      '<span class="tile-countdown"><span class="num">' + (n === 0 ? "本日" : n) + "</span>" +
+      (n === 0 ? "" : '<span class="unit">日後が締切</span>') + "</span>" +
+      '<span class="tile-name">' + esc(top.item.name) + "</span>" +
+      '<span class="tile-sub">締切日 ' + esc(fmtDate(top.dl.date)) +
+      (top.dl.label ? "（" + esc(top.dl.label) + "）" : "") +
+      " ／ " + esc(top.item.category) + "</span>" +
+      "</button>";
+  } else {
+    html += '<section class="tile tile-hero tile-hero-deadline"><h2>いちばん近い締切</h2>' +
+      '<p class="tile-empty">今後の締切はありません。</p></section>';
+  }
+
+  html +=
+    '<section class="tile tile-stat"><span class="num' + (urgent3 ? " danger" : "") + '">' + urgent3 + "件</span>" +
+    '<span class="label">締切まで3日以内</span></section>' +
+    '<section class="tile tile-stat"><span class="num">' + weekCount + "件</span>" +
+    '<span class="label">今日から7日間の予定</span></section>';
+
+  /* 次の開催・発売 */
+  if (upcomingList.length) {
+    const nx = upcomingList[0];
+    const n = daysUntil(nx.when);
+    const isRelease = /発売/.test(nx.item.category);
+    html +=
+      '<button type="button" class="tile tile-span2 tile-hero-next" data-idx="' + nx.item._idx + '"' +
+      ' data-context="' + esc((isRelease ? "発売日 " : "開催日 ") + fmtDate(nx.item.date)) + '">' +
+      '<span class="tile-heading">次の' + (isRelease ? "発売" : "開催") + "</span>" +
+      '<span class="tile-countdown"><span class="num">' + (n === 0 ? "本日" : n) + "</span>" +
+      (n === 0 ? "" : '<span class="unit">日後・' + esc(fmtShort(nx.item.date)) + "</span>") + "</span>" +
+      '<span class="tile-name">' + esc(nx.item.name) + "</span>" +
+      '<span class="tile-sub">' + esc(fmtDate(nx.item.date)) +
+      (nx.item.time ? " " + esc(nx.item.time) : "") +
+      (nx.item.venue ? " ／ " + esc(nx.item.venue) : "") + "</span>" +
+      "</button>";
+  } else {
+    html += '<section class="tile tile-span2"><h2>次の開催・発売</h2>' +
+      '<p class="tile-empty">今後の開催・発売はありません。</p></section>';
+  }
+
+  /* 締切が近い順（上位5件） */
+  html += '<section class="tile tile-span2"><h2>締切が近い順</h2>';
+  if (deadlineList.length) {
+    html += '<ul class="tile-rows">' + deadlineList.slice(0, 5).map((x) => {
+      const n = daysUntil(x.dl.date);
+      const cls = n <= 3 ? "urgent" : n <= 7 ? "soon" : "";
+      return "<li>" +
+        '<button type="button" class="tile-row" data-idx="' + x.item._idx + '"' +
+        ' data-context="' + esc("締切日 " + fmtDate(x.dl.date) + (x.dl.label ? "（" + x.dl.label + "）" : "")) + '">' +
+        '<span class="row-date ' + cls + '">' + esc(fmtShort(x.dl.date)) + "</span>" +
+        '<span class="row-name">' + esc(x.item.name) + "</span>" +
+        '<span class="row-sub">' + esc(countdownText(x.dl.date)) + "</span>" +
+        "</button></li>";
+    }).join("") + "</ul>";
+  } else {
+    html += '<p class="tile-empty">今後の締切はありません。</p>';
+  }
+  html += "</section>";
+
+  /* 直近の開催・発売（上位5件） */
+  html += '<section class="tile tile-span2"><h2>直近の開催・発売</h2>';
+  if (upcomingList.length) {
+    html += '<ul class="tile-rows">' + upcomingList.slice(0, 5).map((x) =>
+      "<li>" +
+      '<button type="button" class="tile-row" data-idx="' + x.item._idx + '"' +
+      ' data-context="' + esc((/発売/.test(x.item.category) ? "発売日 " : "開催日 ") + fmtDate(x.item.date)) + '">' +
+      '<span class="row-date">' + esc(fmtShort(x.item.date)) + "</span>" +
+      '<span class="row-name">' + esc(x.item.name) + "</span>" +
+      '<span class="row-sub">' + esc(x.item.category) + "</span>" +
+      "</button></li>"
+    ).join("") + "</ul>";
+  } else {
+    html += '<p class="tile-empty">今後の開催・発売はありません。</p>';
+  }
+  html += "</section>";
+
+  /* カテゴリ別件数（今後の分）。押すとそのカテゴリで一覧へ */
+  const catCounts = CATEGORIES
+    .map((cat) => ({ cat: cat, n: future.filter((i) => i.category === cat).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n);
+  const maxCat = catCounts.length ? catCounts[0].n : 1;
+  html += '<section class="tile tile-span2"><h2>カテゴリ別（今後の分）</h2>';
+  if (catCounts.length) {
+    html += '<ul class="cat-rows">' + catCounts.map((x) =>
+      "<li>" +
+      '<button type="button" class="cat-row" data-cat-filter="' + esc(x.cat) + '">' +
+      "<span>" + esc(x.cat) + "</span>" +
+      '<span class="cat-bar"><i style="width:' + Math.round((x.n / maxCat) * 100) + '%"></i></span>' +
+      '<span class="cat-count">' + x.n + "件</span>" +
+      "</button></li>"
+    ).join("") + "</ul>";
+  } else {
+    html += '<p class="tile-empty">今後の情報はありません。</p>';
+  }
+  html += "</section>";
+
+  html +=
+    '<section class="tile tile-stat"><span class="num">' + future.length + "件</span>" +
+    '<span class="label">今後の情報（全' + state.items.length + "件中）</span></section>" +
+    '<section class="tile tile-stat"><span class="num' + (soon7 ? " warn" : "") + '">' + soon7 + "件</span>" +
+    '<span class="label">締切まで7日以内</span></section>';
+
+  grid.innerHTML = html;
+}
+
+/* ---------------- タブ・列数（localStorageで保持） ---------------- */
 function applyCols() {
   const list = document.getElementById("list");
   list.classList.toggle("cols-2", state.cols === 2);
   list.classList.toggle("cols-1", state.cols !== 2);
-  document.querySelectorAll(".seg-btn").forEach((b) => {
+  document.querySelectorAll("[data-cols]").forEach((b) => {
     b.classList.toggle("active", Number(b.dataset.cols) === state.cols);
     b.setAttribute("aria-pressed", String(Number(b.dataset.cols) === state.cols));
   });
+}
+function setTab(tab, scrollTop) {
+  if (!["list", "calendar", "bento"].includes(tab)) tab = "list";
+  state.tab = tab;
+  savePref("hasu-tab", tab);
+  for (const name of ["list", "calendar", "bento"]) {
+    document.getElementById("view-" + name).hidden = name !== tab;
+  }
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    const active = b.dataset.tab === tab;
+    b.classList.toggle("active", active);
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  if (tab === "calendar" && state.calMode === "week") state.weekScrollPending = true;
+  render();
+  if (scrollTop) window.scrollTo(0, 0);
 }
 function loadPrefs() {
   try {
     const cols = Number(localStorage.getItem("hasu-cols"));
     if (cols === 1 || cols === 2) state.cols = cols;
-    const cal = localStorage.getItem("hasu-calendar-open");
-    if (cal === "0") state.calOpen = false;
-    if (cal === "1") state.calOpen = true;
+    const tab = localStorage.getItem("hasu-tab");
+    if (["list", "calendar", "bento"].includes(tab)) state.tab = tab;
+    const mode = localStorage.getItem("hasu-cal-mode");
+    if (mode === "month" || mode === "week") state.calMode = mode;
   } catch (e) { /* localStorageが使えない環境では既定値のまま */ }
 }
 function savePref(key, value) {
@@ -629,11 +955,19 @@ function savePref(key, value) {
 function render() {
   renderFilters();
   renderCalendar();
+  renderBento();
   const items = visibleItems();
   const urgentCount = state.items.filter((i) => deadlineClass(i) === "urgent").length;
-  document.getElementById("summary").innerHTML =
-    items.length + "件を表示中" +
-    (urgentCount ? " ／ <strong>締切3日以内が" + urgentCount + "件</strong>" : "");
+  const urgentText = urgentCount ? " ／ <strong>締切3日以内が" + urgentCount + "件</strong>" : "";
+  let summary;
+  if (state.tab === "calendar") {
+    summary = (activeFilterParts().length ? "絞り込み連動中" : "全" + state.items.length + "件の予定") + urgentText;
+  } else if (state.tab === "bento") {
+    summary = "今後" + state.items.filter((i) => !isPast(i)).length + "件" + urgentText;
+  } else {
+    summary = items.length + "件を表示中" + urgentText;
+  }
+  document.getElementById("summary").innerHTML = summary;
   document.getElementById("list").innerHTML = items.map(cardHtml).join("");
   document.getElementById("empty").hidden = items.length > 0;
 }
@@ -647,35 +981,80 @@ function showNotice(text) {
 async function init() {
   loadPrefs();
   applyCols();
+  applyFilterOpen();
+  document.getElementById("sort").value = state.sort;
+
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.addEventListener("click", () => setTab(b.dataset.tab, true));
+  });
+  document.getElementById("filter-toggle").addEventListener("click", () => {
+    state.filterOpen = !state.filterOpen;
+    applyFilterOpen();
+  });
+  document.getElementById("filter-reset").addEventListener("click", () => {
+    state.filter = "すべて";
+    state.query = "";
+    state.sort = "deadline";
+    state.showPast = false;
+    document.getElementById("search").value = "";
+    document.getElementById("sort").value = "deadline";
+    document.getElementById("show-past").checked = false;
+    render();
+  });
   document.getElementById("search").addEventListener("input", (e) => { state.query = e.target.value.trim(); render(); });
   document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
   document.getElementById("show-past").addEventListener("change", (e) => { state.showPast = e.target.checked; render(); });
-  document.querySelectorAll(".seg-btn").forEach((b) => {
+  document.querySelectorAll("[data-cols]").forEach((b) => {
     b.addEventListener("click", () => {
       state.cols = Number(b.dataset.cols) === 2 ? 2 : 1;
       savePref("hasu-cols", String(state.cols));
       applyCols();
     });
   });
-  document.getElementById("cal-toggle").addEventListener("click", () => {
-    state.calOpen = !state.calOpen;
-    savePref("hasu-calendar-open", state.calOpen ? "1" : "0");
-    renderCalendar();
-  });
-  document.getElementById("cal-prev").addEventListener("click", () => moveMonth(-1));
-  document.getElementById("cal-next").addEventListener("click", () => moveMonth(1));
+  document.getElementById("cal-prev").addEventListener("click", () => moveCalendar(-1));
+  document.getElementById("cal-next").addEventListener("click", () => moveCalendar(1));
   document.getElementById("cal-today").addEventListener("click", () => {
-    const t = todayStart();
-    state.selected = t;
-    state.calYear = t.getFullYear();
-    state.calMonth = t.getMonth();
+    selectDate(todayStart());
+    state.weekScrollPending = true;
     renderCalendar();
   });
-  renderCalendar();
+  document.querySelectorAll(".cal-mode-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.calMode = b.dataset.mode === "week" ? "week" : "month";
+      savePref("hasu-cal-mode", state.calMode);
+      if (state.calMode === "week") {
+        state.weekStart = startOfWeek(state.selected);
+        state.weekScrollPending = true;
+      }
+      renderCalendar();
+    });
+  });
+
+  /* 詳細モーダル: まとめのタイル / 週表示の項目 / 選択日の項目から開く */
+  const onItemClick = (e) => {
+    const catBtn = e.target.closest("[data-cat-filter]");
+    if (catBtn) {
+      state.filter = catBtn.dataset.catFilter;
+      setTab("list", true);
+      return;
+    }
+    const btn = e.target.closest("[data-idx]");
+    if (btn) openModalByIdx(btn.dataset.idx, btn.dataset.context || "");
+  };
+  document.getElementById("bento-grid").addEventListener("click", onItemClick);
+  document.getElementById("cal-week-grid").addEventListener("click", onItemClick);
+  document.getElementById("cal-day-list").addEventListener("click", onItemClick);
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("modal-backdrop").addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !document.getElementById("modal").hidden) closeModal();
+  });
+
+  setTab(state.tab, false);
 
   // 1) リポジトリ内JSON（正）。実データ表示時はサンプル注記を出さない。
   try {
-    state.items = await loadFromJson();
+    setItems(await loadFromJson());
     showNotice("");
     render();
     return;
@@ -685,14 +1064,14 @@ async function init() {
     try {
       const items = await loadFromSheet();
       if (!items.length) throw new Error("empty");
-      state.items = items;
+      setItems(items);
       showNotice("");
       render();
       return;
     } catch (e) { /* サンプルへ */ }
   }
   // 3) どちらも失敗した時だけサンプル + 注記
-  state.items = sampleItems();
+  setItems(sampleItems());
   showNotice("データの取得に失敗したため、サンプルデータを表示しています。時間をおいて再読み込みしてください。");
   render();
 }

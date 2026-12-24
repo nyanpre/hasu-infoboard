@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>蓮ノ空まとめ</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23bfe3f2'/%3E%3Cpath d='M50 22c8 10 8 22 0 32-8-10-8-22 0-32z' fill='%23f2a7c3'/%3E%3Cpath d='M28 38c12 2 20 10 22 22-12-2-20-10-22-22zM72 38c-12 2-20 10-22 22 12-2 20-10 22-22z' fill='%237fc8a9'/%3E%3C/svg%3E">
@@ -16,61 +16,120 @@
 
   <div id="notice" class="notice" hidden></div>
 
-  <section class="panel controls" aria-label="絞り込み">
-    <div id="filters" class="filters" role="group" aria-label="カテゴリ"></div>
-    <div class="control-row">
-      <label class="search">
-        <span class="sr-only">キーワード検索</span>
-        <input id="search" type="search" placeholder="キーワードで探す">
-      </label>
-      <label class="sort">
-        <span class="sr-only">並び順</span>
-        <select id="sort" aria-label="並び順">
-          <option value="date">開催日・発売日順</option>
-          <option value="deadline">締切が近い順</option>
-        </select>
-      </label>
-      <label class="past-toggle">
-        <input id="show-past" type="checkbox"> 終了分も表示
-      </label>
-      <div class="seg" role="group" aria-label="列数">
-        <button type="button" class="seg-btn" data-cols="1">1列</button>
-        <button type="button" class="seg-btn" data-cols="2">2列</button>
-      </div>
-      <button type="button" id="cal-toggle" class="ghost-btn" aria-expanded="true" aria-controls="calendar">カレンダー</button>
-    </div>
-  </section>
-
-  <section id="calendar" class="panel calendar" aria-label="カレンダー">
-    <div class="cal-head">
-      <button type="button" id="cal-prev" class="ghost-btn cal-nav" aria-label="前の月">‹</button>
-      <h2 id="cal-title" class="cal-title"></h2>
-      <button type="button" id="cal-next" class="ghost-btn cal-nav" aria-label="次の月">›</button>
-      <button type="button" id="cal-today" class="ghost-btn">今日</button>
-      <ul class="legend" aria-label="凡例">
-        <li><span class="dot dot-event"></span>開催</li>
-        <li><span class="dot dot-release"></span>発売</li>
-        <li><span class="dot dot-start"></span>申込開始</li>
-        <li><span class="dot dot-deadline"></span>申込締切</li>
-      </ul>
-    </div>
-    <div class="cal-week" aria-hidden="true">
-      <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
-    </div>
-    <div id="cal-grid" class="cal-grid"></div>
-    <div class="cal-day">
-      <h3 id="cal-day-title" class="cal-day-title"></h3>
-      <ul id="cal-day-list" class="cal-day-list"></ul>
-    </div>
-  </section>
-
   <main>
-    <section id="list" class="list cols-1" aria-live="polite">
-      <p class="loading">読み込み中…</p>
+    <!-- ===== 一覧 ===== -->
+    <section id="view-list" class="view" aria-label="一覧">
+      <section class="panel filter-panel" aria-label="絞り込み">
+        <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-body">
+          <span class="filter-toggle-label">絞り込み・並び替え</span>
+          <span id="filter-summary" class="filter-summary"></span>
+          <span id="filter-badge" class="filter-badge" hidden></span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="filter-body" class="filter-body" hidden>
+          <div id="filters" class="filters" role="group" aria-label="カテゴリ"></div>
+          <div class="control-row">
+            <label class="search">
+              <span class="sr-only">キーワード検索</span>
+              <input id="search" type="search" placeholder="キーワードで探す">
+            </label>
+            <label class="sort">
+              <span class="sr-only">並び順</span>
+              <select id="sort" aria-label="並び順">
+                <option value="deadline" selected>締切が近い順</option>
+                <option value="date">開催日・発売日順</option>
+              </select>
+            </label>
+            <label class="past-toggle">
+              <input id="show-past" type="checkbox"> 終了分も表示
+            </label>
+            <div class="seg" role="group" aria-label="列数">
+              <button type="button" class="seg-btn" data-cols="1">1列</button>
+              <button type="button" class="seg-btn" data-cols="2">2列</button>
+            </div>
+            <button type="button" id="filter-reset" class="ghost-btn">リセット</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="list" class="list cols-1" aria-live="polite">
+        <p class="loading">読み込み中…</p>
+      </section>
+      <p id="empty" class="empty" hidden>該当する情報がありません。</p>
     </section>
-    <p id="empty" class="empty" hidden>該当する情報がありません。</p>
+
+    <!-- ===== カレンダー ===== -->
+    <section id="view-calendar" class="view" aria-label="カレンダー" hidden>
+      <section class="panel calendar">
+        <div class="cal-head">
+          <button type="button" id="cal-prev" class="ghost-btn cal-nav" aria-label="前へ">‹</button>
+          <h2 id="cal-title" class="cal-title"></h2>
+          <button type="button" id="cal-next" class="ghost-btn cal-nav" aria-label="次へ">›</button>
+          <button type="button" id="cal-today" class="ghost-btn">今日</button>
+          <div class="seg" role="group" aria-label="月表示と週表示の切替">
+            <button type="button" class="seg-btn cal-mode-btn" data-mode="month">月</button>
+            <button type="button" class="seg-btn cal-mode-btn" data-mode="week">週</button>
+          </div>
+          <ul class="legend" aria-label="凡例">
+            <li><span class="dot dot-event"></span>開催</li>
+            <li><span class="dot dot-release"></span>発売</li>
+            <li><span class="dot dot-start"></span>申込開始</li>
+            <li><span class="dot dot-deadline"></span>申込締切</li>
+          </ul>
+        </div>
+
+        <div id="cal-month">
+          <div class="cal-week" aria-hidden="true">
+            <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
+          </div>
+          <div id="cal-grid" class="cal-grid"></div>
+        </div>
+
+        <div id="cal-week-wrap" class="cal-week-wrap" hidden>
+          <div id="cal-week-grid" class="cal-week-grid"></div>
+        </div>
+
+        <div class="cal-day glass-panel">
+          <h3 id="cal-day-title" class="cal-day-title"></h3>
+          <ul id="cal-day-list" class="cal-day-list"></ul>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== まとめ（ベントー） ===== -->
+    <section id="view-bento" class="view" aria-label="まとめ" hidden>
+      <div id="bento-grid" class="bento-grid">
+        <p class="loading">読み込み中…</p>
+      </div>
+    </section>
   </main>
 </div>
+
+<!-- 詳細モーダル -->
+<div id="modal" class="modal" hidden>
+  <div id="modal-backdrop" class="modal-backdrop"></div>
+  <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-label="詳細">
+    <button type="button" id="modal-close" class="modal-close" aria-label="閉じる">✕</button>
+    <p id="modal-context" class="modal-context" hidden></p>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- ボトムバー -->
+<nav class="bottombar" aria-label="表示切替">
+  <button type="button" class="tab-btn" data-tab="list" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+    <span>一覧</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="calendar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <span>カレンダー</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="bento">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+    <span>まとめ</span>
+  </button>
+</nav>
 
 <script src="assets/app.js"></script>
 </body>
