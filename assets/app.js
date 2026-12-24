@@ -839,13 +839,21 @@ function renderMonth(entries, today) {
     btn.dataset.date = dateKey(d);
     btn.setAttribute("aria-label", fmtDate(d) + (list.length ? "、" + list.length + "件" : "") +
       (hasFav ? "、お気に入りあり" : ""));
-    const dots = list.slice(0, 6)
-      .map((e) => '<span class="dot dot-' + e.kind + '"></span>').join("");
-    const more = list.length > 6 ? '<span class="cal-more">+' + (list.length - 6) + "</span>" : "";
+    /* マスの中に予定名の横書きチップ（Googleカレンダー風）。色で種類を示し、
+       名前は省略して何文字か見えるようにする。多い日は +N でまとめる */
+    const MAX_CHIPS = 3;
+    const chips = list.slice(0, MAX_CHIPS).map((e) =>
+      '<span class="cal-chip kind-' + e.kind + '" title="' +
+      esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '">' +
+      (e.fav ? '<span class="fav-mark" aria-hidden="true">★</span>' : "") +
+      '<span class="cal-chip-name">' + esc(e.name) + "</span></span>"
+    ).join("");
+    const more = list.length > MAX_CHIPS
+      ? '<span class="cal-more">他' + (list.length - MAX_CHIPS) + "件</span>" : "";
     btn.innerHTML =
       '<span class="cal-num">' + d.getDate() + "</span>" +
       (hasFav ? '<span class="cal-fav-star" aria-hidden="true">★</span>' : "") +
-      (list.length ? '<span class="cal-dots">' + dots + more + "</span>" : "");
+      (list.length ? '<span class="cal-chips">' + chips + more + "</span>" : "");
     btn.addEventListener("click", () => {
       selectDate(d);
       renderCalendar();

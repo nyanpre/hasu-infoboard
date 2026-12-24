@@ -216,7 +216,7 @@ details.detail[open] summary::after{transform:rotate(180deg)}
 .dot-deadline{background:var(--c-deadline)}
 .legend-fav{
   display:inline-block;width:13px;height:13px;border-radius:4px;flex:none;
-  border:2px solid #e8b400;background:#fff8dd;
+  border:1px solid #e8b400;background:#fff8dd;
 }
 
 .cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -225,8 +225,8 @@ details.detail[open] summary::after{transform:rotate(180deg)}
 .cal-week .sat{color:var(--accent)}
 .cal-day-cell{
   border:1px solid var(--border);background:var(--surface);border-radius:10px;
-  min-height:54px;padding:4px 6px;text-align:left;cursor:pointer;
-  display:flex;flex-direction:column;gap:3px;align-items:flex-start;
+  min-height:86px;padding:3px 4px;text-align:left;cursor:pointer;min-width:0;
+  display:flex;flex-direction:column;gap:2px;align-items:stretch;
 }
 .cal-day-cell:hover{border-color:var(--border-strong);background:#f7fafc}
 .cal-day-cell.other{opacity:.42}
@@ -248,19 +248,38 @@ details.detail[open] summary::after{transform:rotate(180deg)}
 .cal-day-cell{position:relative}
 .cal-day-cell.has-fav{
   border-color:#e8b400;background:#fffdf2;
-  box-shadow:inset 0 0 0 2px #f5c518;
+  box-shadow:inset 0 0 0 1px #f5c518;
 }
 .cal-day-cell.has-fav.selected{
   background:#fdf3d0;
-  box-shadow:inset 0 0 0 2px #f5c518,0 6px 18px rgba(22,104,160,.18);
+  box-shadow:inset 0 0 0 1px #f5c518,0 6px 18px rgba(22,104,160,.18);
 }
 .cal-fav-star{
   position:absolute;top:2px;right:5px;color:#e8a800;
   font-size:.78rem;line-height:1;
 }
 .cal-day-cell.today.selected .cal-num{background:var(--accent);color:#fff}
-.cal-dots{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
-.cal-more{font-size:.68rem;color:var(--muted);line-height:1}
+/* 月表示マス内の予定チップ（Googleカレンダー風・横書き1行省略） */
+.cal-chips{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cal-chip{
+  display:flex;align-items:center;gap:2px;min-width:0;
+  border:1px solid var(--border);border-radius:5px;background:var(--surface);
+  padding:1px 4px;font-size:.64rem;line-height:1.45;font-weight:600;
+}
+.cal-chip-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-chip .fav-mark{font-size:.6rem;flex:none}
+.cal-chip.kind-event{border-color:#f0d3b8;background:#fdf3ea;color:#7a3c0d}
+.cal-chip.kind-release{border-color:#d5cff2;background:#f0eefb;color:#443a8f}
+.cal-chip.kind-start{border-color:#bfe0cd;background:#eaf5ef;color:#14532f}
+.cal-chip.kind-deadline{border-color:#f0c4c0;background:#fbeeed;color:#8a1f1f}
+.cal-more{font-size:.64rem;color:var(--muted);line-height:1.4;padding-left:2px}
+@media (max-width:760px){
+  .calendar{padding:10px 8px}
+  .cal-week,.cal-grid{gap:3px}
+  .cal-day-cell{min-height:78px;padding:3px 3px;border-radius:8px}
+  .cal-num{font-size:.82rem}
+  .cal-chip{font-size:.6rem;padding:1px 3px}
+}
 
 /* 週表示: 7日分の列。狭い画面では横スクロールで崩さない */
 .cal-week-wrap{
@@ -296,11 +315,11 @@ details.detail[open] summary::after{transform:rotate(180deg)}
 /* お気に入り項目がある日は黄色枠 */
 .week-day.has-fav{
   border-color:#e8b400;background:#fffdf2;
-  box-shadow:inset 0 0 0 2px #f5c518;
+  box-shadow:inset 0 0 0 1px #f5c518;
 }
 .week-day.has-fav.selected{
   background:#fdf3d0;
-  box-shadow:inset 0 0 0 2px #f5c518,0 6px 18px rgba(22,104,160,.16);
+  box-shadow:inset 0 0 0 1px #f5c518,0 6px 18px rgba(22,104,160,.16);
 }
 .week-day-head{position:relative}
 .week-fav-star{
