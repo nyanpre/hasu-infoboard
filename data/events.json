@@ -14,7 +14,7 @@
   },
   {
     "name": "SOUND ONLY #With蓮ノ空 第8回「花帆のミュージックボックス」",
-    "category": "生放送",
+    "category": "配信・生放送",
     "event_date": "2026-12-27",
     "event_end": null,
     "time": "20:30〜",
@@ -40,7 +40,7 @@
   },
   {
     "name": "映画『ラブライブ！蓮ノ空女学院スクールアイドルクラブ Bloom Garden Party』地上波初放送・無料配信",
-    "category": "生放送",
+    "category": "配信・生放送",
     "event_date": "2027-01-02",
     "event_end": null,
     "time": "19:00〜",
@@ -52,17 +52,30 @@
     "body": "2027年1月2日19:00〜TOKYO MX地上波初放送。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
   },
   {
-    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』放送開始（全7話）",
-    "category": "生放送",
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第1話",
+    "category": "配信・生放送",
     "event_date": "2027-01-10",
     "event_end": null,
-    "time": "毎週日曜22:30〜",
+    "time": "22:30〜",
     "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
     "apply_start": null,
     "apply_deadline": null,
     "status": "不明",
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
-    "body": "2027年1月10日より毎週日曜22:30〜TOKYO MXほか。全7話（106期4月〜6月）。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+    "body": "第1話。2027年1月10日（日）22:30〜TOKYO MXほかで放送開始。公式発表は2027年1月10日より毎週日曜22:30〜、全7話（106期4月〜6月）。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。第2話以降の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。"
+  },
+  {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第2話",
+    "category": "配信・生放送",
+    "event_date": "2027-01-17",
+    "event_end": null,
+    "time": "22:30〜",
+    "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "第2話。2027年1月17日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第2話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
   },
   {
     "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Link Live Dream ～106期新入生入部記念公演～",
@@ -143,6 +156,19 @@
     ]
   },
   {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第3話",
+    "category": "配信・生放送",
+    "event_date": "2027-01-24",
+    "event_end": null,
+    "time": "22:30〜",
+    "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "第3話。2027年1月24日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第3話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
     "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Link Live Dream ～103期卒業公演～ Day.2",
     "category": "ライブ/イベント",
     "event_date": "2027-01-24",
@@ -214,6 +240,32 @@
     "body": "2027年1月30日、池袋サンシャインシティ 噴水広場。出演：蓮ノ空女学院スクールアイドルクラブ。ミニライブ＋お見送り会（お見送り会は抽選、参加方法・詳細は後日発表）。公式URL未確認のためEventernoteを元URLとした。"
   },
   {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第4話",
+    "category": "配信・生放送",
+    "event_date": "2027-01-31",
+    "event_end": null,
+    "time": "22:30〜",
+    "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "第4話。2027年1月31日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第4話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第5話",
+    "category": "配信・生放送",
+    "event_date": "2027-02-07",
+    "event_end": null,
+    "time": "22:30〜",
+    "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "第5話。2027年2月7日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第5話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
     "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル③④「タイトル未定」発売",
     "category": "CD/Blu-ray発売",
     "event_date": "2027-02-10",
@@ -279,6 +331,32 @@
         "apply_deadline": "2026-12-20"
       }
     ]
+  },
+  {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第6話",
+    "category": "配信・生放送",
+    "event_date": "2027-02-14",
+    "event_end": null,
+    "time": "22:30〜",
+    "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "第6話。2027年2月14日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第6話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第7話",
+    "category": "配信・生放送",
+    "event_date": "2027-02-21",
+    "event_end": null,
+    "time": "22:30〜",
+    "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "第7話。2027年2月21日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第7話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
   },
   {
     "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル⑤⑥⑦「タイトル未定」発売",
