@@ -79,6 +79,7 @@
             <li><span class="dot dot-release"></span>発売</li>
             <li><span class="dot dot-start"></span>申込開始</li>
             <li><span class="dot dot-deadline"></span>申込締切</li>
+            <li><span class="legend-fav" aria-hidden="true"></span>お気に入り</li>
           </ul>
         </div>
 
@@ -100,6 +101,12 @@
       </section>
     </section>
 
+    <!-- ===== お気に入り ===== -->
+    <section id="view-favorites" class="view" aria-label="お気に入り" hidden>
+      <section id="fav-list" class="list cols-1" aria-live="polite"></section>
+      <p id="fav-empty" class="empty" hidden>お気に入りはまだありません。リストや詳細の右上の星マークから登録できます。</p>
+    </section>
+
     <!-- ===== まとめ（ベントー） ===== -->
     <section id="view-bento" class="view" aria-label="まとめ">
       <div id="bento-grid" class="bento-grid">
@@ -113,6 +120,7 @@
 <div id="modal" class="modal" hidden>
   <div id="modal-backdrop" class="modal-backdrop"></div>
   <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-label="詳細">
+    <button type="button" id="modal-fav" class="modal-fav fav-btn" aria-pressed="false" aria-label="お気に入りに登録" title="お気に入りに登録">☆</button>
     <button type="button" id="modal-close" class="modal-close" aria-label="閉じる">✕</button>
     <p id="modal-context" class="modal-context" hidden></p>
     <div id="modal-body" class="modal-body"></div>
@@ -132,6 +140,10 @@
   <button type="button" class="tab-btn" data-tab="calendar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     <span>カレンダー</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="favorites">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
+    <span>お気に入り</span>
   </button>
 </nav>
 

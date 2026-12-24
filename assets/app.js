@@ -15,7 +15,7 @@ const SHEET_NAME = "イベント一覧";
 
 const CATEGORIES = [
   "ライブ/イベント",
-  "生放送",
+  "配信・生放送",
   "CD/Blu-ray発売",
   "グッズ予約",
   "グッズ発売",
@@ -32,7 +32,7 @@ function normalizeCategory(text) {
   const t = String(text || "").trim();
   if (!t) return "";
   if (CATEGORIES.includes(t)) return t;
-  if (/生放送|生配信|配信番組|With×MEETS|Fes×LIVE/i.test(t)) return "生放送";
+  if (/配信・生放送|生放送|生配信|配信番組|With×MEETS|Fes×LIVE/i.test(t)) return "配信・生放送";
   if (/ゲーム内|リンクラ|Link！Like|Link!Like|スクフェス/i.test(t)) return "ゲーム内イベント";
   if (/CD|Blu-?ray|ブルーレイ|シングル|アルバム|円盤/i.test(t)) return "CD/Blu-ray発売";
   if (/グッズ/.test(t) && /予約/.test(t)) return "グッズ予約";
@@ -50,7 +50,7 @@ function detectCategory(item) {
   const hay = [item.name, item.note, item.venue].join(" ");
   // 名前・備考からの推定は誤判定を避けるため、はっきりした語だけ使う
   if (/ゲーム内|リンクラ|Link！Like|Link!Like/i.test(hay)) return "ゲーム内イベント";
-  if (/生放送|生配信/.test(hay)) return "生放送";
+  if (/生放送|生配信/.test(hay)) return "配信・生放送";
   if (/(CD|Blu-?ray|ブルーレイ|シングル|アルバム).{0,12}(発売|リリース)/i.test(hay)) return "CD/Blu-ray発売";
   if (/グッズ/.test(hay) && /予約/.test(hay)) return "グッズ予約";
   if (/グッズ/.test(hay) && /(発売|販売)/.test(hay)) return "グッズ発売";
@@ -260,7 +260,7 @@ function offsetDate(days) {
 function sampleItems() {
   const raw = [
     { name: "【サンプル】蓮ノ空 ライブ公演 Day.1", type: "先行抽選", date: offsetDate(30), time: "17:00開演", venue: "サンプル会場", start: offsetDate(-5), deadline: offsetDate(2), status: "受付中", url: "https://www.lovelive-anime.jp/hasunosora/", note: "表示確認用のサンプルです。", category: "ライブ/イベント" },
-    { name: "【サンプル】With×MEETS 生放送", type: "", date: offsetDate(3), time: "21:00〜", venue: "アプリ内", start: null, deadline: null, status: "", url: "", note: "", category: "生放送" },
+    { name: "【サンプル】With×MEETS 生放送", type: "", date: offsetDate(3), time: "21:00〜", venue: "アプリ内", start: null, deadline: null, status: "", url: "", note: "", category: "配信・生放送" },
     { name: "【サンプル】新シングルCD発売", type: "", date: offsetDate(14), time: "", venue: "", start: offsetDate(-10), deadline: offsetDate(6), status: "予約受付中", url: "", note: "店舗特典あり（サンプル）", category: "CD/Blu-ray発売" },
     { name: "【サンプル】ライブグッズ事前予約", type: "", date: offsetDate(25), time: "", venue: "通販", start: offsetDate(-2), deadline: offsetDate(9), status: "受付中", url: "", note: "", category: "グッズ予約" },
     { name: "【サンプル】新グッズ発売", type: "", date: offsetDate(7), time: "", venue: "店舗・通販", start: null, deadline: null, status: "", url: "", note: "", category: "グッズ発売" },
@@ -272,7 +272,7 @@ function sampleItems() {
 }
 
 /* ---------------- 表示 ----------------
-   タブ: まとめ（ベントー）/ リスト / カレンダー。ボトムバーで切替。
+   タブ: まとめ（ベントー）/ リスト / カレンダー / お気に入り。ボトムバーで切替。
    初期表示は常にまとめ（タブの選択は保持しない）。
    一覧の既定の並びは「締切が近い順」:
      1) 未来の締切（本体・各フェーズのうち直近）があるものを締切日の昇順
@@ -301,11 +301,102 @@ const state = {
   selected: todayStart(),
   weekStart: startOfWeek(todayStart()),
   weekScrollPending: false,
+  favorites: new Set(),
 };
 
 function setItems(items) {
   state.items = items;
   state.items.forEach((it, i) => { it._idx = i; });
+}
+
+/* ---------------- お気に入り ----------------
+   星マークで登録/解除し、localStorage に保持する。
+   キーは「名前|開催日(yyyy-mm-dd)」で、Day.1/Day.2・第◯話などの
+   分割項目も区別できる。日付が無い項目は名前のみで持つ。 */
+const FAV_STORAGE_KEY = "hasu-favorites-v1";
+let modalItem = null;
+function favKey(item) {
+  let d = "";
+  if (item.date) {
+    d = item.date.getFullYear() + "-" +
+      String(item.date.getMonth() + 1).padStart(2, "0") + "-" +
+      String(item.date.getDate()).padStart(2, "0");
+  } else if (item.dateText) {
+    d = String(item.dateText);
+  }
+  return item.name + "|" + d;
+}
+function isFavorite(item) {
+  return state.favorites.has(favKey(item));
+}
+function favButtonHtml(item) {
+  const fav = isFavorite(item);
+  return '<button type="button" class="fav-btn' + (fav ? " active" : "") + '"' +
+    ' data-fav-key="' + esc(favKey(item)) + '"' +
+    ' aria-pressed="' + fav + '"' +
+    ' aria-label="' + (fav ? "お気に入りを解除" : "お気に入りに登録") + '"' +
+    ' title="' + (fav ? "お気に入りを解除" : "お気に入りに登録") + '">' +
+    (fav ? "★" : "☆") + "</button>";
+}
+function favMarkHtml(item) {
+  return isFavorite(item)
+    ? '<span class="fav-mark" title="お気に入り" aria-label="お気に入り">★</span> '
+    : "";
+}
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(state.favorites)));
+  } catch (e) { /* 保存できなくても表示は続ける */ }
+}
+function favoriteItems() {
+  const far = new Date(8640000000000000);
+  return state.items.filter(isFavorite).sort((a, b) => {
+    const pa = isPast(a), pb = isPast(b);
+    if (pa !== pb) return pa ? 1 : -1; /* 終了分は後ろ */
+    const ta = (a.date || far).getTime(), tb = (b.date || far).getTime();
+    if (ta !== tb) return pa ? tb - ta : ta - tb;
+    return a.name.localeCompare(b.name, "ja");
+  });
+}
+function renderFavorites() {
+  const items = favoriteItems();
+  document.getElementById("fav-list").innerHTML =
+    items.map((i) => cardHtml(i)).join("");
+  document.getElementById("fav-empty").hidden = items.length > 0;
+}
+function updateModalFav() {
+  const btn = document.getElementById("modal-fav");
+  if (!btn) return;
+  const fav = !!modalItem && isFavorite(modalItem);
+  btn.classList.toggle("active", fav);
+  btn.textContent = fav ? "★" : "☆";
+  btn.setAttribute("aria-pressed", String(fav));
+  btn.setAttribute("aria-label", fav ? "お気に入りを解除" : "お気に入りに登録");
+  btn.title = fav ? "お気に入りを解除" : "お気に入りに登録";
+}
+function toggleFavorite(item) {
+  if (!item) return;
+  const key = favKey(item);
+  if (state.favorites.has(key)) state.favorites.delete(key);
+  else state.favorites.add(key);
+  saveFavorites();
+  /* リスト側の星はその場で更新し、カードの開閉状態を保つ */
+  document.querySelectorAll(".fav-btn").forEach((b) => {
+    if (b.dataset.favKey !== key) return;
+    const fav = state.favorites.has(key);
+    b.classList.toggle("active", fav);
+    b.textContent = fav ? "★" : "☆";
+    b.setAttribute("aria-pressed", String(fav));
+    b.setAttribute("aria-label", fav ? "お気に入りを解除" : "お気に入りに登録");
+    b.title = fav ? "お気に入りを解除" : "お気に入りに登録";
+    const card = b.closest(".card");
+    if (card) card.classList.toggle("fav", fav);
+  });
+  renderFavorites();
+  renderCalendar();
+  renderBento();
+  updateModalFav();
+  updateSummary(visibleItems().length);
 }
 
 function isPast(item) {
@@ -500,7 +591,7 @@ function visibleItems() {
 }
 
 /* ---------------- カード ---------------- */
-function cardHtml(item) {
+function cardHtml(item, opts) {
   const dc = deadlineClass(item);
   const badge = deadlineBadge(item);
   const status = effectiveStatus(item);
@@ -567,11 +658,13 @@ function cardHtml(item) {
     (item.url ? '<p class="source"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">元リンクを開く ↗</a></p>' : "");
 
   return (
-    '<article class="card ' + dc + (isPast(item) ? " past" : "") + '">' +
+    '<article class="card ' + dc + (isPast(item) ? " past" : "") +
+    (isFavorite(item) ? " fav" : "") + '">' +
     '<div class="card-head">' +
     '<span class="cat" data-cat="' + esc(item.category) + '">' + esc(item.category) + "</span>" +
     (status ? '<span class="' + statusClass + '">' + esc(status) + "</span>" : "") +
     (badge ? '<span class="deadline-badge ' + dc + '">' + esc(badge) + "</span>" : "") +
+    (opts && opts.hideFav ? "" : favButtonHtml(item)) +
     "</div>" +
     "<h2>" + esc(item.name) + "</h2>" +
     (key ? '<dl class="keyrows">' + key + "</dl>" : "") +
@@ -590,12 +683,15 @@ function openModal(item, context) {
   const ctx = document.getElementById("modal-context");
   ctx.textContent = context || "";
   ctx.hidden = !context;
-  document.getElementById("modal-body").innerHTML = cardHtml(item);
+  modalItem = item;
+  document.getElementById("modal-body").innerHTML = cardHtml(item, { hideFav: true });
+  updateModalFav();
   document.getElementById("modal").hidden = false;
   document.body.classList.add("modal-open");
   document.getElementById("modal-close").focus();
 }
 function closeModal() {
+  modalItem = null;
   document.getElementById("modal").hidden = true;
   document.body.classList.remove("modal-open");
   if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
@@ -631,7 +727,7 @@ function calendarEntries(items) {
       if (!dup.sub && sub) dup.sub = sub;
       return;
     }
-    list.push({ kind: kind, name: item.name, sub: sub || "", idx: item._idx, date: date });
+    list.push({ kind: kind, name: item.name, sub: sub || "", idx: item._idx, date: date, fav: isFavorite(item) });
   };
   for (const item of items || filteredItems()) {
     const isRelease = /発売/.test(item.category);
@@ -716,13 +812,17 @@ function renderMonth(entries, today) {
     if (d.getTime() === state.selected.getTime()) btn.classList.add("selected");
     if (d.getDay() === 0) btn.classList.add("sun");
     if (d.getDay() === 6) btn.classList.add("sat");
+    const hasFav = list.some((e) => e.fav);
+    if (hasFav) btn.classList.add("has-fav");
     btn.dataset.date = dateKey(d);
-    btn.setAttribute("aria-label", fmtDate(d) + (list.length ? "、" + list.length + "件" : ""));
+    btn.setAttribute("aria-label", fmtDate(d) + (list.length ? "、" + list.length + "件" : "") +
+      (hasFav ? "、お気に入りあり" : ""));
     const dots = list.slice(0, 6)
       .map((e) => '<span class="dot dot-' + e.kind + '"></span>').join("");
     const more = list.length > 6 ? '<span class="cal-more">+' + (list.length - 6) + "</span>" : "";
     btn.innerHTML =
       '<span class="cal-num">' + d.getDate() + "</span>" +
+      (hasFav ? '<span class="cal-fav-star" aria-hidden="true">★</span>' : "") +
       (list.length ? '<span class="cal-dots">' + dots + more + "</span>" : "");
     btn.addEventListener("click", () => {
       selectDate(d);
@@ -747,14 +847,18 @@ function renderWeek(entries, today) {
     if (d.getDay() === 0) col.classList.add("sun");
     if (d.getDay() === 6) col.classList.add("sat");
     col.dataset.date = dateKey(d);
+    const hasFav = list.some((e) => e.fav);
+    if (hasFav) col.classList.add("has-fav");
 
     const head = document.createElement("button");
     head.type = "button";
     head.className = "week-day-head";
-    head.setAttribute("aria-label", fmtDate(d) + (list.length ? "、" + list.length + "件" : ""));
+    head.setAttribute("aria-label", fmtDate(d) + (list.length ? "、" + list.length + "件" : "") +
+      (hasFav ? "、お気に入りあり" : ""));
     head.innerHTML =
       '<span class="week-dow">' + WEEK[d.getDay()] + "</span>" +
-      '<span class="week-num">' + d.getDate() + "</span>";
+      '<span class="week-num">' + d.getDate() + "</span>" +
+      (hasFav ? '<span class="week-fav-star" aria-hidden="true">★</span>' : "");
     head.addEventListener("click", () => { selectDate(d); renderCalendar(); });
     col.appendChild(head);
 
@@ -770,6 +874,7 @@ function renderWeek(entries, today) {
         ' aria-label="' + esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '"' +
         ' data-context="' + esc(fmtDate(d) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
         '<span class="week-kind">' + KIND_SHORT[e.kind] + "</span>" +
+        (e.fav ? '<span class="fav-mark" aria-hidden="true">★</span>' : "") +
         '<span class="week-name">' + esc(e.name) + "</span>" +
         "</button></li>"
       ).join("");
@@ -798,6 +903,7 @@ function renderDayPanel(entries) {
         '<button type="button" class="cal-day-item" data-idx="' + e.idx + '"' +
         ' data-context="' + esc(fmtDate(sel) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
         '<span class="kind kind-' + e.kind + '">' + KIND_LABEL[e.kind] + "</span>" +
+        (e.fav ? '<span class="fav-mark" aria-label="お気に入り">★</span>' : "") +
         '<span class="cal-item-name">' + esc(e.name) +
         (e.sub ? ' <span class="cal-item-sub">（' + esc(e.sub) + "）</span>" : "") +
         "</span></button></li>"
@@ -851,7 +957,7 @@ function renderBento() {
       '<span class="tile-heading">いちばん近い締切</span>' +
       '<span class="tile-countdown"><span class="num">' + (n === 0 ? "本日" : n) + "</span>" +
       (n === 0 ? "" : '<span class="unit">日後が締切</span>') + "</span>" +
-      '<span class="tile-name" title="' + esc(top.item.name) + '">' + esc(top.item.name) + "</span>" +
+      '<span class="tile-name" title="' + esc(top.item.name) + '">' + favMarkHtml(top.item) + esc(top.item.name) + "</span>" +
       '<span class="tile-sub">締切日 ' + esc(fmtDate(top.dl.date)) +
       (top.dl.label ? "（" + esc(top.dl.label) + "）" : "") +
       " ／ " + esc(top.item.category) + "</span>" +
@@ -882,7 +988,7 @@ function renderBento() {
       '<span class="tile-heading">次の' + (isRelease ? "発売" : "開催") + "</span>" +
       '<span class="tile-countdown"><span class="num">' + (n === 0 ? "本日" : n) + "</span>" +
       (n === 0 ? "" : '<span class="unit">日後・' + esc(fmtShort(nx.item.date)) + "</span>") + "</span>" +
-      '<span class="tile-name" title="' + esc(nx.item.name) + '">' + esc(nx.item.name) + "</span>" +
+      '<span class="tile-name" title="' + esc(nx.item.name) + '">' + favMarkHtml(nx.item) + esc(nx.item.name) + "</span>" +
       '<span class="tile-sub">' + esc(fmtDate(nx.item.date)) +
       (nx.item.time ? " " + esc(nx.item.time) : "") +
       (nx.item.venue ? " ／ " + esc(nx.item.venue) : "") + "</span>" +
@@ -906,7 +1012,7 @@ function renderBento() {
         '<button type="button" class="tile-row" data-idx="' + x.item._idx + '"' +
         ' data-context="' + esc("締切日 " + fmtDate(x.dl.date) + (x.dl.label ? "（" + x.dl.label + "）" : "")) + '">' +
         '<span class="row-date ' + cls + '">' + esc(fmtShort(x.dl.date)) + "</span>" +
-        '<span class="row-name" title="' + esc(x.item.name) + '">' + esc(x.item.name) + "</span>" +
+        '<span class="row-name" title="' + esc(x.item.name) + '">' + favMarkHtml(x.item) + esc(x.item.name) + "</span>" +
         '<span class="row-sub">' + esc(countdownText(x.dl.date)) + "</span>" +
         "</button></li>";
     }).join("") + "</ul>";
@@ -927,7 +1033,7 @@ function renderBento() {
       '<button type="button" class="tile-row" data-idx="' + x.item._idx + '"' +
       ' data-context="' + esc((/発売/.test(x.item.category) ? "発売日 " : "開催日 ") + fmtDate(x.item.date)) + '">' +
       '<span class="row-date">' + esc(fmtShort(x.item.date)) + "</span>" +
-      '<span class="row-name" title="' + esc(x.item.name) + '">' + esc(x.item.name) + "</span>" +
+      '<span class="row-name" title="' + esc(x.item.name) + '">' + favMarkHtml(x.item) + esc(x.item.name) + "</span>" +
       '<span class="row-sub">' + esc(x.item.category) + "</span>" +
       "</button></li>"
     ).join("") + "</ul>";
@@ -966,18 +1072,20 @@ function renderBento() {
 
 /* ---------------- タブ・列数（列数とカレンダーの月/週だけ保持） ---------------- */
 function applyCols() {
-  const list = document.getElementById("list");
-  list.classList.toggle("cols-2", state.cols === 2);
-  list.classList.toggle("cols-1", state.cols !== 2);
+  for (const id of ["list", "fav-list"]) {
+    const list = document.getElementById(id);
+    list.classList.toggle("cols-2", state.cols === 2);
+    list.classList.toggle("cols-1", state.cols !== 2);
+  }
   document.querySelectorAll("[data-cols]").forEach((b) => {
     b.classList.toggle("active", Number(b.dataset.cols) === state.cols);
     b.setAttribute("aria-pressed", String(Number(b.dataset.cols) === state.cols));
   });
 }
 function setTab(tab, scrollTop) {
-  if (!["list", "calendar", "bento"].includes(tab)) tab = "bento";
+  if (!["list", "calendar", "bento", "favorites"].includes(tab)) tab = "bento";
   state.tab = tab;
-  for (const name of ["list", "calendar", "bento"]) {
+  for (const name of ["list", "calendar", "bento", "favorites"]) {
     document.getElementById("view-" + name).hidden = name !== tab;
   }
   document.querySelectorAll(".tab-btn").forEach((b) => {
@@ -996,6 +1104,10 @@ function loadPrefs() {
     if (cols === 1 || cols === 2) state.cols = cols;
     const mode = localStorage.getItem("hasu-cal-mode");
     if (mode === "month" || mode === "week") state.calMode = mode;
+    const favs = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
+    if (Array.isArray(favs)) {
+      state.favorites = new Set(favs.filter((k) => typeof k === "string"));
+    }
   } catch (e) { /* localStorageが使えない環境では既定値のまま */ }
 }
 function savePref(key, value) {
@@ -1011,7 +1123,14 @@ function render() {
   renderFilters();
   renderCalendar();
   renderBento();
+  renderFavorites();
   const items = visibleItems();
+  updateSummary(items.length);
+  document.getElementById("list").innerHTML = items.map((i) => cardHtml(i)).join("");
+  document.getElementById("empty").hidden = items.length > 0;
+}
+
+function updateSummary(listCount) {
   const urgentCount = state.items.filter((i) => deadlineClass(i) === "urgent").length;
   const urgentText = urgentCount ? " ／ <strong>締切3日以内が" + urgentCount + "件</strong>" : "";
   let summary;
@@ -1019,12 +1138,12 @@ function render() {
     summary = (activeFilterParts().length ? "絞り込み連動中" : "全" + state.items.length + "件の予定") + urgentText;
   } else if (state.tab === "bento") {
     summary = "今後" + state.items.filter((i) => !isPast(i)).length + "件" + urgentText;
+  } else if (state.tab === "favorites") {
+    summary = "お気に入り" + favoriteItems().length + "件" + urgentText;
   } else {
-    summary = items.length + "件を表示中" + urgentText;
+    summary = listCount + "件を表示中" + urgentText;
   }
   document.getElementById("summary").innerHTML = summary;
-  document.getElementById("list").innerHTML = items.map(cardHtml).join("");
-  document.getElementById("empty").hidden = items.length > 0;
 }
 
 function showNotice(text) {
@@ -1118,7 +1237,30 @@ async function init() {
     if (det) det.open = !det.open;
   };
   document.getElementById("list").addEventListener("click", onCardClick);
+  document.getElementById("fav-list").addEventListener("click", onCardClick);
   document.getElementById("modal-body").addEventListener("click", onCardClick);
+  /* 星マーク: カード開閉に伝播させず、お気に入りだけ切り替える */
+  const onFavClick = (e) => {
+    const btn = e.target.closest(".fav-btn");
+    if (!btn) return;
+    e.stopPropagation();
+    const item = state.items.find((i) => favKey(i) === btn.dataset.favKey);
+    toggleFavorite(item);
+  };
+  document.getElementById("list").addEventListener("click", onFavClick);
+  document.getElementById("fav-list").addEventListener("click", onFavClick);
+  document.getElementById("modal-fav").addEventListener("click", () => toggleFavorite(modalItem));
+  /* 別タブでお気に入りが変わったら追随する */
+  window.addEventListener("storage", (e) => {
+    if (e.key !== FAV_STORAGE_KEY) return;
+    try {
+      const favs = JSON.parse(e.newValue || "[]");
+      state.favorites = new Set(
+        (Array.isArray(favs) ? favs : []).filter((k) => typeof k === "string"));
+    } catch (err) { state.favorites = new Set(); }
+    render();
+    updateModalFav();
+  });
   document.getElementById("cal-week-grid").addEventListener("click", onItemClick);
   document.getElementById("cal-day-list").addEventListener("click", onItemClick);
   document.getElementById("modal-close").addEventListener("click", closeModal);
