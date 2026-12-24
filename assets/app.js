@@ -851,7 +851,7 @@ function renderBento() {
       '<span class="tile-heading">いちばん近い締切</span>' +
       '<span class="tile-countdown"><span class="num">' + (n === 0 ? "本日" : n) + "</span>" +
       (n === 0 ? "" : '<span class="unit">日後が締切</span>') + "</span>" +
-      '<span class="tile-name">' + esc(top.item.name) + "</span>" +
+      '<span class="tile-name" title="' + esc(top.item.name) + '">' + esc(top.item.name) + "</span>" +
       '<span class="tile-sub">締切日 ' + esc(fmtDate(top.dl.date)) +
       (top.dl.label ? "（" + esc(top.dl.label) + "）" : "") +
       " ／ " + esc(top.item.category) + "</span>" +
@@ -864,7 +864,7 @@ function renderBento() {
   const statTile = (preset, label, num, numCls, labelHtml) =>
     '<button type="button" class="tile tile-stat tile-link" data-preset="' + preset + '"' +
     ' data-preset-label="' + esc(label) + '" aria-label="' + esc(label) + 'をリストで見る">' +
-    '<span class="num' + numCls + '">' + num + "件</span>" +
+    '<span class="num' + numCls + '">' + num + '<span class="unit">件</span></span>' +
     '<span class="label">' + labelHtml + "</span>" +
     '<span class="tile-go">リストで見る ›</span></button>';
   html +=
@@ -882,7 +882,7 @@ function renderBento() {
       '<span class="tile-heading">次の' + (isRelease ? "発売" : "開催") + "</span>" +
       '<span class="tile-countdown"><span class="num">' + (n === 0 ? "本日" : n) + "</span>" +
       (n === 0 ? "" : '<span class="unit">日後・' + esc(fmtShort(nx.item.date)) + "</span>") + "</span>" +
-      '<span class="tile-name">' + esc(nx.item.name) + "</span>" +
+      '<span class="tile-name" title="' + esc(nx.item.name) + '">' + esc(nx.item.name) + "</span>" +
       '<span class="tile-sub">' + esc(fmtDate(nx.item.date)) +
       (nx.item.time ? " " + esc(nx.item.time) : "") +
       (nx.item.venue ? " ／ " + esc(nx.item.venue) : "") + "</span>" +
@@ -906,7 +906,7 @@ function renderBento() {
         '<button type="button" class="tile-row" data-idx="' + x.item._idx + '"' +
         ' data-context="' + esc("締切日 " + fmtDate(x.dl.date) + (x.dl.label ? "（" + x.dl.label + "）" : "")) + '">' +
         '<span class="row-date ' + cls + '">' + esc(fmtShort(x.dl.date)) + "</span>" +
-        '<span class="row-name">' + esc(x.item.name) + "</span>" +
+        '<span class="row-name" title="' + esc(x.item.name) + '">' + esc(x.item.name) + "</span>" +
         '<span class="row-sub">' + esc(countdownText(x.dl.date)) + "</span>" +
         "</button></li>";
     }).join("") + "</ul>";
@@ -927,7 +927,7 @@ function renderBento() {
       '<button type="button" class="tile-row" data-idx="' + x.item._idx + '"' +
       ' data-context="' + esc((/発売/.test(x.item.category) ? "発売日 " : "開催日 ") + fmtDate(x.item.date)) + '">' +
       '<span class="row-date">' + esc(fmtShort(x.item.date)) + "</span>" +
-      '<span class="row-name">' + esc(x.item.name) + "</span>" +
+      '<span class="row-name" title="' + esc(x.item.name) + '">' + esc(x.item.name) + "</span>" +
       '<span class="row-sub">' + esc(x.item.category) + "</span>" +
       "</button></li>"
     ).join("") + "</ul>";
@@ -947,7 +947,7 @@ function renderBento() {
     html += '<ul class="cat-rows">' + catCounts.map((x) =>
       "<li>" +
       '<button type="button" class="cat-row" data-cat-filter="' + esc(x.cat) + '">' +
-      "<span>" + esc(x.cat) + "</span>" +
+      '<span title="' + esc(x.cat) + '">' + esc(x.cat) + "</span>" +
       '<span class="cat-bar"><i style="width:' + Math.round((x.n / maxCat) * 100) + '%"></i></span>' +
       '<span class="cat-count">' + x.n + "件</span>" +
       "</button></li>"
@@ -1105,6 +1105,20 @@ async function init() {
     if (btn) openModalByIdx(btn.dataset.idx, btn.dataset.context || "");
   };
   document.getElementById("bento-grid").addEventListener("click", onItemClick);
+
+  /* カード全体タップで詳細を開閉する。リンク・ボタン・summary等の
+     内側要素は本来の動作を優先し、二重発火させない。キーボードでは
+     従来通り summary（詳細）にフォーカスして開閉できる。 */
+  const onCardClick = (e) => {
+    if (e.target.closest("a,button,input,select,textarea,label,summary")) return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).trim()) return; /* テキスト選択中は開閉しない */
+    const card = e.target.closest(".card");
+    const det = card && card.querySelector("details.detail");
+    if (det) det.open = !det.open;
+  };
+  document.getElementById("list").addEventListener("click", onCardClick);
+  document.getElementById("modal-body").addEventListener("click", onCardClick);
   document.getElementById("cal-week-grid").addEventListener("click", onItemClick);
   document.getElementById("cal-day-list").addEventListener("click", onItemClick);
   document.getElementById("modal-close").addEventListener("click", closeModal);
