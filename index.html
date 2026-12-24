@@ -17,8 +17,12 @@
   <div id="notice" class="notice" hidden></div>
 
   <main>
-    <!-- ===== 一覧 ===== -->
-    <section id="view-list" class="view" aria-label="一覧">
+    <!-- ===== リスト ===== -->
+    <section id="view-list" class="view" aria-label="リスト" hidden>
+      <div id="preset-bar" class="preset-bar" hidden>
+        <span id="preset-label"></span>
+        <button type="button" id="preset-clear" class="ghost-btn">解除</button>
+      </div>
       <section class="panel filter-panel" aria-label="絞り込み">
         <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-body">
           <span class="filter-toggle-label">絞り込み・並び替え</span>
@@ -97,7 +101,7 @@
     </section>
 
     <!-- ===== まとめ（ベントー） ===== -->
-    <section id="view-bento" class="view" aria-label="まとめ" hidden>
+    <section id="view-bento" class="view" aria-label="まとめ">
       <div id="bento-grid" class="bento-grid">
         <p class="loading">読み込み中…</p>
       </div>
@@ -117,17 +121,17 @@
 
 <!-- ボトムバー -->
 <nav class="bottombar" aria-label="表示切替">
-  <button type="button" class="tab-btn" data-tab="list" aria-current="page">
+  <button type="button" class="tab-btn active" data-tab="bento" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+    <span>まとめ</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="list">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
-    <span>一覧</span>
+    <span>リスト</span>
   </button>
   <button type="button" class="tab-btn" data-tab="calendar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     <span>カレンダー</span>
-  </button>
-  <button type="button" class="tab-btn" data-tab="bento">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
-    <span>まとめ</span>
   </button>
 </nav>
 

@@ -272,7 +272,8 @@ function sampleItems() {
 }
 
 /* ---------------- 表示 ----------------
-   タブ: 一覧 / カレンダー / まとめ（ベントー）。ボトムバーで切替。
+   タブ: まとめ（ベントー）/ リスト / カレンダー。ボトムバーで切替。
+   初期表示は常にまとめ（タブの選択は保持しない）。
    一覧の既定の並びは「締切が近い順」:
      1) 未来の締切（本体・各フェーズのうち直近）があるものを締切日の昇順
      2) 未来の締切がないものはその後ろに開催日・発売日の昇順
@@ -286,7 +287,8 @@ function startOfWeek(d) {
 
 const state = {
   items: [],
-  tab: "list",
+  tab: "bento",
+  preset: null,
   filter: "すべて",
   query: "",
   sort: "deadline",
@@ -395,7 +397,7 @@ function renderFilters() {
     btn.type = "button";
     btn.className = "chip" + (state.filter === cat ? " active" : "");
     btn.innerHTML = esc(cat) + '<span class="count">' + counts[cat] + "</span>";
-    btn.addEventListener("click", () => { state.filter = cat; render(); });
+    btn.addEventListener("click", () => { state.filter = cat; state.preset = null; render(); });
     el.appendChild(btn);
   }
   updateFilterSummary();
@@ -404,6 +406,7 @@ function renderFilters() {
 /* 閉じていても適用中が分かるよう、要約とバッジを出す */
 function activeFilterParts() {
   const parts = [];
+  if (state.preset) parts.push(state.preset.label);
   if (state.filter !== "すべて") parts.push(state.filter);
   if (state.query) parts.push("「" + state.query + "」");
   if (state.sort !== "deadline") parts.push("開催日・発売日順");
@@ -437,9 +440,49 @@ function filteredItems() {
   return items;
 }
 
+/* まとめタイルから来た時の条件（件数がタイルと一致するよう項目単位で数える） */
+function hasDateInRange(item, from, to) {
+  const inRange = (d) => d && d >= from && d <= to;
+  if (item.date && item.date <= to && (item.endDate || item.date) >= from) return true;
+  if (inRange(item.start) || inRange(item.deadline)) return true;
+  return (item.phases || []).some((ph) => inRange(ph.start) || inRange(ph.deadline));
+}
+function presetMatch(item) {
+  if (!state.preset) return true;
+  const type = state.preset.type;
+  if (type === "future") return !isPast(item);
+  if (type === "deadline3" || type === "deadline7") {
+    const fd = futureDeadline(item);
+    return !!fd && daysUntil(fd.date) <= (type === "deadline3" ? 3 : 7);
+  }
+  if (type === "deadlines") return !!futureDeadline(item);
+  if (type === "week7") {
+    const from = todayStart();
+    const to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 6);
+    return !isPast(item) && hasDateInRange(item, from, to);
+  }
+  if (type === "upcoming") {
+    return !isPast(item) && !!item.date && (item.endDate || item.date) >= todayStart();
+  }
+  return true;
+}
+/* まとめのタイルから、条件を付けたリストへ移動する */
+function goToPresetList(type, label, sort) {
+  state.preset = { type: type, label: label };
+  state.filter = "すべて";
+  state.query = "";
+  state.showPast = false;
+  state.sort = sort === "date" ? "date" : "deadline";
+  document.getElementById("search").value = "";
+  document.getElementById("sort").value = state.sort;
+  document.getElementById("show-past").checked = false;
+  setTab("list", true);
+}
+
 function visibleItems() {
   let items = filteredItems();
-  if (!state.showPast) items = items.filter((i) => !isPast(i));
+  if (state.preset) items = items.filter(presetMatch);
+  else if (!state.showPast) items = items.filter((i) => !isPast(i));
   const far = new Date(8640000000000000);
   const eventTime = (i) => (i.date || i.deadline || far).getTime();
   items.sort((a, b) => {
@@ -567,6 +610,7 @@ function openModalByIdx(idx, context) {
    月表示と週表示。絞り込み（カテゴリ・検索）と連動する
    （終了分の表示切替とは連動しない。過去日もそのまま見えるようにするため） */
 const KIND_LABEL = { event: "開催", release: "発売", start: "申込開始", deadline: "申込締切" };
+const KIND_SHORT = { event: "開催", release: "発売", start: "開始", deadline: "締切" };
 const KIND_ORDER = { deadline: 0, start: 1, event: 2, release: 2 };
 
 function dateKey(d) {
@@ -722,8 +766,10 @@ function renderWeek(entries, today) {
       ul.innerHTML = list.map((e) =>
         "<li>" +
         '<button type="button" class="week-item kind-' + e.kind + '" data-idx="' + e.idx + '"' +
+        ' title="' + esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '"' +
+        ' aria-label="' + esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '"' +
         ' data-context="' + esc(fmtDate(d) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
-        '<span class="week-kind">' + KIND_LABEL[e.kind] + (e.sub ? "・" + esc(e.sub) : "") + "</span>" +
+        '<span class="week-kind">' + KIND_SHORT[e.kind] + "</span>" +
         '<span class="week-name">' + esc(e.name) + "</span>" +
         "</button></li>"
       ).join("");
@@ -736,7 +782,8 @@ function renderWeek(entries, today) {
     const wrap = document.getElementById("cal-week-wrap");
     const sel = grid.querySelector(".week-day.selected");
     if (sel && wrap.scrollWidth > wrap.clientWidth) {
-      wrap.scrollLeft = Math.max(0, sel.offsetLeft - (wrap.clientWidth - sel.clientWidth) / 2);
+      const left = sel.getBoundingClientRect().left - wrap.getBoundingClientRect().left + wrap.scrollLeft;
+      wrap.scrollLeft = Math.max(0, left - (wrap.clientWidth - sel.clientWidth) / 2);
     }
   }
 }
@@ -789,12 +836,8 @@ function renderBento() {
 
   const urgent3 = deadlineList.filter((x) => daysUntil(x.dl.date) <= 3).length;
   const soon7 = deadlineList.filter((x) => daysUntil(x.dl.date) <= 7).length;
-  const entries = calendarEntries(state.items);
-  let weekCount = 0;
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-    weekCount += (entries.get(dateKey(d)) || []).length;
-  }
+  const weekTo = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 6);
+  const weekCount = future.filter((i) => hasDateInRange(i, today, weekTo)).length;
 
   let html = "";
 
@@ -818,11 +861,15 @@ function renderBento() {
       '<p class="tile-empty">今後の締切はありません。</p></section>';
   }
 
+  const statTile = (preset, label, num, numCls, labelHtml) =>
+    '<button type="button" class="tile tile-stat tile-link" data-preset="' + preset + '"' +
+    ' data-preset-label="' + esc(label) + '" aria-label="' + esc(label) + 'をリストで見る">' +
+    '<span class="num' + numCls + '">' + num + "件</span>" +
+    '<span class="label">' + labelHtml + "</span>" +
+    '<span class="tile-go">リストで見る ›</span></button>';
   html +=
-    '<section class="tile tile-stat"><span class="num' + (urgent3 ? " danger" : "") + '">' + urgent3 + "件</span>" +
-    '<span class="label">締切まで3日以内</span></section>' +
-    '<section class="tile tile-stat"><span class="num">' + weekCount + "件</span>" +
-    '<span class="label">今日から7日間の予定</span></section>';
+    statTile("deadline3", "締切まで3日以内", urgent3, urgent3 ? " danger" : "", "締切まで3日以内") +
+    statTile("week7", "今日から7日間の予定", weekCount, "", "今日から7日間の予定");
 
   /* 次の開催・発売 */
   if (upcomingList.length) {
@@ -846,7 +893,11 @@ function renderBento() {
   }
 
   /* 締切が近い順（上位5件） */
-  html += '<section class="tile tile-span2"><h2>締切が近い順</h2>';
+  html += '<section class="tile tile-span2"><div class="tile-head-row"><h2>締切が近い順</h2>' +
+    (deadlineList.length
+      ? '<button type="button" class="tile-more" data-preset="deadlines" data-preset-label="締切があるもの">すべて見る ›</button>'
+      : "") +
+    "</div>";
   if (deadlineList.length) {
     html += '<ul class="tile-rows">' + deadlineList.slice(0, 5).map((x) => {
       const n = daysUntil(x.dl.date);
@@ -865,7 +916,11 @@ function renderBento() {
   html += "</section>";
 
   /* 直近の開催・発売（上位5件） */
-  html += '<section class="tile tile-span2"><h2>直近の開催・発売</h2>';
+  html += '<section class="tile tile-span2"><div class="tile-head-row"><h2>直近の開催・発売</h2>' +
+    (upcomingList.length
+      ? '<button type="button" class="tile-more" data-preset="upcoming" data-preset-label="直近の開催・発売" data-preset-sort="date">すべて見る ›</button>'
+      : "") +
+    "</div>";
   if (upcomingList.length) {
     html += '<ul class="tile-rows">' + upcomingList.slice(0, 5).map((x) =>
       "<li>" +
@@ -881,7 +936,7 @@ function renderBento() {
   }
   html += "</section>";
 
-  /* カテゴリ別件数（今後の分）。押すとそのカテゴリで一覧へ */
+  /* カテゴリ別件数（今後の分）。押すとそのカテゴリでリストへ */
   const catCounts = CATEGORIES
     .map((cat) => ({ cat: cat, n: future.filter((i) => i.category === cat).length }))
     .filter((x) => x.n > 0)
@@ -903,15 +958,13 @@ function renderBento() {
   html += "</section>";
 
   html +=
-    '<section class="tile tile-stat"><span class="num">' + future.length + "件</span>" +
-    '<span class="label">今後の情報（全' + state.items.length + "件中）</span></section>" +
-    '<section class="tile tile-stat"><span class="num' + (soon7 ? " warn" : "") + '">' + soon7 + "件</span>" +
-    '<span class="label">締切まで7日以内</span></section>';
+    statTile("future", "今後の情報", future.length, "", "今後の情報（全" + state.items.length + "件中）") +
+    statTile("deadline7", "締切まで7日以内", soon7, soon7 ? " warn" : "", "締切まで7日以内");
 
   grid.innerHTML = html;
 }
 
-/* ---------------- タブ・列数（localStorageで保持） ---------------- */
+/* ---------------- タブ・列数（列数とカレンダーの月/週だけ保持） ---------------- */
 function applyCols() {
   const list = document.getElementById("list");
   list.classList.toggle("cols-2", state.cols === 2);
@@ -922,9 +975,8 @@ function applyCols() {
   });
 }
 function setTab(tab, scrollTop) {
-  if (!["list", "calendar", "bento"].includes(tab)) tab = "list";
+  if (!["list", "calendar", "bento"].includes(tab)) tab = "bento";
   state.tab = tab;
-  savePref("hasu-tab", tab);
   for (const name of ["list", "calendar", "bento"]) {
     document.getElementById("view-" + name).hidden = name !== tab;
   }
@@ -942,8 +994,6 @@ function loadPrefs() {
   try {
     const cols = Number(localStorage.getItem("hasu-cols"));
     if (cols === 1 || cols === 2) state.cols = cols;
-    const tab = localStorage.getItem("hasu-tab");
-    if (["list", "calendar", "bento"].includes(tab)) state.tab = tab;
     const mode = localStorage.getItem("hasu-cal-mode");
     if (mode === "month" || mode === "week") state.calMode = mode;
   } catch (e) { /* localStorageが使えない環境では既定値のまま */ }
@@ -953,6 +1003,11 @@ function savePref(key, value) {
 }
 
 function render() {
+  const presetBar = document.getElementById("preset-bar");
+  presetBar.hidden = !state.preset;
+  if (state.preset) {
+    document.getElementById("preset-label").textContent = state.preset.label + " を表示中";
+  }
   renderFilters();
   renderCalendar();
   renderBento();
@@ -992,6 +1047,7 @@ async function init() {
     applyFilterOpen();
   });
   document.getElementById("filter-reset").addEventListener("click", () => {
+    state.preset = null;
     state.filter = "すべて";
     state.query = "";
     state.sort = "deadline";
@@ -1001,9 +1057,10 @@ async function init() {
     document.getElementById("show-past").checked = false;
     render();
   });
-  document.getElementById("search").addEventListener("input", (e) => { state.query = e.target.value.trim(); render(); });
+  document.getElementById("preset-clear").addEventListener("click", () => { state.preset = null; render(); });
+  document.getElementById("search").addEventListener("input", (e) => { state.query = e.target.value.trim(); state.preset = null; render(); });
   document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
-  document.getElementById("show-past").addEventListener("change", (e) => { state.showPast = e.target.checked; render(); });
+  document.getElementById("show-past").addEventListener("change", (e) => { state.showPast = e.target.checked; state.preset = null; render(); });
   document.querySelectorAll("[data-cols]").forEach((b) => {
     b.addEventListener("click", () => {
       state.cols = Number(b.dataset.cols) === 2 ? 2 : 1;
@@ -1032,8 +1089,14 @@ async function init() {
 
   /* 詳細モーダル: まとめのタイル / 週表示の項目 / 選択日の項目から開く */
   const onItemClick = (e) => {
+    const presetBtn = e.target.closest("[data-preset]");
+    if (presetBtn) {
+      goToPresetList(presetBtn.dataset.preset, presetBtn.dataset.presetLabel || "", presetBtn.dataset.presetSort);
+      return;
+    }
     const catBtn = e.target.closest("[data-cat-filter]");
     if (catBtn) {
+      state.preset = null;
       state.filter = catBtn.dataset.catFilter;
       setTab("list", true);
       return;
