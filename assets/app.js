@@ -731,6 +731,16 @@ const KIND_LABEL = { event: "開催", release: "発売", start: "申込開始", 
 const KIND_SHORT = { event: "開催", release: "発売", start: "開始", deadline: "締切" };
 const KIND_ORDER = { deadline: 0, start: 1, event: 2, release: 2 };
 
+/* 予定チップの色はカテゴリで分ける（スペース側仕様）。締切は赤で統一 */
+function chipClass(e) {
+  if (e.kind === "deadline") return "chip-deadline";
+  const c = e.category || "";
+  if (/配信|生放送/.test(c)) return "chip-stream";
+  if (/グッズ|コラボ/.test(c)) return "chip-goods";
+  if (/ゲーム/.test(c)) return "chip-game";
+  return "chip-event"; /* ライブ/イベント・CD/Blu-ray発売など */
+}
+
 function dateKey(d) {
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 }
@@ -749,7 +759,7 @@ function calendarEntries(items) {
       if (!dup.sub && sub) dup.sub = sub;
       return;
     }
-    list.push({ kind: kind, name: item.name, sub: sub || "", idx: item._idx, date: date, fav: isFavorite(item) });
+    list.push({ kind: kind, name: item.name, sub: sub || "", idx: item._idx, date: date, fav: isFavorite(item), category: item.category || "" });
   };
   for (const item of items || filteredItems()) {
     const isRelease = /発売/.test(item.category);
@@ -763,11 +773,10 @@ function calendarEntries(items) {
         guard++;
       }
     }
+    /* スペース側仕様: カレンダーに出すのは開催・発売日と締切日だけ（申込開始は出さない） */
     for (const ph of item.phases || []) {
-      add(ph.start, "start", item, ph.label);
       add(ph.deadline, "deadline", item, ph.label);
     }
-    add(item.start, "start", item, "");
     add(item.deadline, "deadline", item, "");
   }
   for (const list of map.values()) {
@@ -843,9 +852,9 @@ function renderMonth(entries, today) {
        名前は省略して何文字か見えるようにする。多い日は +N でまとめる */
     const MAX_CHIPS = 3;
     const chips = list.slice(0, MAX_CHIPS).map((e) =>
-      '<span class="cal-chip kind-' + e.kind + '" title="' +
+      '<span class="cal-chip ' + chipClass(e) + '" title="' +
       esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '">' +
-      (e.fav ? '<span class="fav-mark" aria-hidden="true">★</span>' : "") +
+      (e.kind === "deadline" ? '<span class="chip-mark" aria-hidden="true">〆</span>' : "") +
       '<span class="cal-chip-name">' + esc(e.name) + "</span></span>"
     ).join("");
     const more = list.length > MAX_CHIPS
@@ -899,11 +908,11 @@ function renderWeek(entries, today) {
     } else {
       ul.innerHTML = list.map((e) =>
         "<li>" +
-        '<button type="button" class="week-item kind-' + e.kind + '" data-idx="' + e.idx + '"' +
+        '<button type="button" class="week-item ' + chipClass(e) + '" data-idx="' + e.idx + '"' +
         ' title="' + esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '"' +
         ' aria-label="' + esc(KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "") + " " + e.name) + '"' +
         ' data-context="' + esc(fmtDate(d) + " " + KIND_LABEL[e.kind] + (e.sub ? "（" + e.sub + "）" : "")) + '">' +
-        '<span class="week-kind">' + KIND_SHORT[e.kind] + "</span>" +
+        (e.kind === "deadline" ? '<span class="chip-mark" aria-hidden="true">〆</span>' : "") +
         (e.fav ? '<span class="fav-mark" aria-hidden="true">★</span>' : "") +
         '<span class="week-name">' + esc(e.name) + "</span>" +
         "</button></li>"

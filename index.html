@@ -85,13 +85,6 @@
             <button type="button" class="seg-btn cal-mode-btn" data-mode="month">月</button>
             <button type="button" class="seg-btn cal-mode-btn" data-mode="week">週</button>
           </div>
-          <ul class="legend" aria-label="凡例">
-            <li><span class="dot dot-event"></span>開催</li>
-            <li><span class="dot dot-release"></span>発売</li>
-            <li><span class="dot dot-start"></span>申込開始</li>
-            <li><span class="dot dot-deadline"></span>申込締切</li>
-            <li><span class="legend-fav" aria-hidden="true"></span>お気に入り</li>
-          </ul>
         </div>
 
         <div id="cal-month">
@@ -104,6 +97,13 @@
         <div id="cal-week-wrap" class="cal-week-wrap" hidden>
           <div id="cal-week-grid" class="cal-week-grid"></div>
         </div>
+
+        <ul class="legend" aria-label="凡例">
+          <li><span class="legend-chip legend-event" aria-hidden="true"></span>開催・発売日</li>
+          <li><span class="legend-chip legend-deadline" aria-hidden="true"></span>〆 締切日</li>
+          <li><span class="legend-fav" aria-hidden="true"></span>★ お気に入りの日</li>
+        </ul>
+        <p class="cal-hint">日付をタップすると下に詳細が出ます</p>
 
         <div class="cal-day glass-panel">
           <h3 id="cal-day-title" class="cal-day-title"></h3>
