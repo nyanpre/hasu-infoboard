@@ -1,0 +1,285 @@
+[
+  {
+    "name": "SOUND ONLY #With蓮ノ空 第8回「花帆のミュージックボックス」",
+    "category": "生放送",
+    "event_date": "2026-12-27",
+    "event_end": null,
+    "time": "20:30〜",
+    "venue": "YouTube（蓮ノ空公式チャンネル）",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.youtube.com/channel/UCxUgvwrVfqVpyak4cuKcevQ",
+    "body": "第8回（最終回）2026年12月27日20:30〜予定。出演：日野下花帆。音声のみコンテンツ。公式YouTubeチャンネルで配信予定。"
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ 106期デビューシングル「BRIGHTEN UP!」発売",
+    "category": "CD/Blu-ray発売",
+    "event_date": "2026-12-30",
+    "event_end": null,
+    "time": "",
+    "venue": "",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "発売前",
+    "url": "https://www.lovelive-anime.jp/hasunosora/music/cd/?p=01_6707",
+    "body": "2026年12月30日発売。初回生産特典：106th OPENING LIVE EVENT ～Bloom the Smile～ チケット最速先行抽選申込券（応募期間2026年12月30日12:00〜2027年1月31日23:59）。"
+  },
+  {
+    "name": "映画『ラブライブ！蓮ノ空女学院スクールアイドルクラブ Bloom Garden Party』地上波初放送・無料配信",
+    "category": "生放送",
+    "event_date": "2027-01-02",
+    "event_end": null,
+    "time": "19:00〜",
+    "venue": "TOKYO MX／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "2027年1月2日19:00〜TOKYO MX地上波初放送。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』放送開始（全7話）",
+    "category": "生放送",
+    "event_date": "2027-01-10",
+    "event_end": null,
+    "time": "毎週日曜22:30〜",
+    "venue": "TOKYO MXほか／YouTube・ABEMA・ニコニコ生放送",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
+    "body": "2027年1月10日より毎週日曜22:30〜TOKYO MXほか。全7話（106期4月〜6月）。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
+    "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Link Live Dream ～106期新入生入部記念公演～",
+    "category": "ライブ/イベント",
+    "event_date": "2027-01-22",
+    "event_end": null,
+    "time": "16:00開場/17:00開演",
+    "venue": "日本武道館",
+    "apply_start": "2026-12-19",
+    "apply_deadline": "2027-01-03",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=LLDream106",
+    "body": "2027年1月22日16:00開場/17:00開演、日本武道館。一般発売2次抽選は2026年12月19日〜2027年1月3日。",
+    "phases": [
+      {
+        "label": "最速先行抽選",
+        "kind": "抽選",
+        "apply_start": "2026-09-25",
+        "apply_deadline": "2026-11-08"
+      },
+      {
+        "label": "一般発売（1次抽選）",
+        "kind": "抽選",
+        "apply_start": "2026-11-21",
+        "apply_deadline": "2026-12-13"
+      },
+      {
+        "label": "一般発売（2次抽選）",
+        "kind": "抽選",
+        "apply_start": "2026-12-19",
+        "apply_deadline": "2027-01-03"
+      }
+    ]
+  },
+  {
+    "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Link Live Dream ～103期卒業公演～",
+    "category": "ライブ/イベント",
+    "event_date": "2027-01-23",
+    "event_end": "2027-01-24",
+    "time": "Day.1 17:00開演／Day.2 15:30開演",
+    "venue": "日本武道館",
+    "apply_start": "2026-12-19",
+    "apply_deadline": "2027-01-03",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=LLDream103",
+    "body": "Day.1 2027年1月23日16:00開場/17:00開演、Day.2 1月24日14:30開場/15:30開演、日本武道館。花宮初奈はDay.2のみ出演。一般発売2次抽選は2026年12月19日〜2027年1月3日。",
+    "phases": [
+      {
+        "label": "最速先行抽選（Day.1）",
+        "kind": "抽選",
+        "apply_start": "2026-10-14",
+        "apply_deadline": "2026-11-08"
+      },
+      {
+        "label": "最速先行抽選（Day.2）",
+        "kind": "抽選",
+        "apply_start": "2026-09-25",
+        "apply_deadline": "2026-11-08"
+      },
+      {
+        "label": "一般発売（1次抽選）",
+        "kind": "抽選",
+        "apply_start": "2026-11-21",
+        "apply_deadline": "2026-12-13"
+      },
+      {
+        "label": "一般発売（2次抽選）",
+        "kind": "抽選",
+        "apply_start": "2026-12-19",
+        "apply_deadline": "2027-01-03"
+      },
+      {
+        "label": "アップグレード受付（1次抽選）",
+        "kind": "抽選",
+        "apply_start": "2026-11-21",
+        "apply_deadline": "2026-11-29"
+      },
+      {
+        "label": "アップグレード受付（2次抽選）",
+        "kind": "抽選",
+        "apply_start": "2026-12-05",
+        "apply_deadline": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル①②「タイトル未定」発売",
+    "category": "CD/Blu-ray発売",
+    "event_date": "2027-01-27",
+    "event_end": null,
+    "time": "",
+    "venue": "",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "発売前",
+    "url": "https://www.lovelive-anime.jp/hasunosora/music/",
+    "body": "ニューシングル①②、2027年1月27日発売（公式MUSICページで確認。タイトル未定）。"
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（東京）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-01-30",
+    "event_end": null,
+    "time": "",
+    "venue": "池袋サンシャインシティ 噴水広場",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.eventernote.com/events/504839",
+    "body": "2027年1月30日、池袋サンシャインシティ 噴水広場。出演：蓮ノ空女学院スクールアイドルクラブ。ミニライブ＋お見送り会（お見送り会は抽選、参加方法・詳細は後日発表）。公式URL未確認のためEventernoteを元URLとした。"
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル③④「タイトル未定」発売",
+    "category": "CD/Blu-ray発売",
+    "event_date": "2027-02-10",
+    "event_end": null,
+    "time": "",
+    "venue": "",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "発売前",
+    "url": "https://www.lovelive-anime.jp/hasunosora/music/",
+    "body": "ニューシングル③④、2027年2月10日発売（公式MUSICページで確認。タイトル未定）。"
+  },
+  {
+    "name": "LoveLive! Series 15th Anniversary ラブライブ！フェス Encore in TOKYO DOME",
+    "category": "ライブ/イベント",
+    "event_date": "2027-02-13",
+    "event_end": "2027-02-14",
+    "time": "15:00開場/17:00開演",
+    "venue": "東京ドーム",
+    "apply_start": "2026-12-05",
+    "apply_deadline": "2026-12-20",
+    "status": "受付終了",
+    "url": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
+    "body": "2027年2月13日・14日、東京ドーム（両日15:00開場/17:00開演）。蓮ノ空女学院スクールアイドルクラブ出演（花宮初奈・佐々木琴子・月音こなはDay.2のみ）。",
+    "phases": [
+      {
+        "label": "最速先行抽選",
+        "kind": "抽選",
+        "apply_start": "2026-11-16",
+        "apply_deadline": "2026-11-29"
+      },
+      {
+        "label": "三井ショッピングパーク先行",
+        "kind": "抽選",
+        "apply_start": "2026-12-05",
+        "apply_deadline": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル⑤⑥⑦「タイトル未定」発売",
+    "category": "CD/Blu-ray発売",
+    "event_date": "2027-02-24",
+    "event_end": null,
+    "time": "",
+    "venue": "",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "発売前",
+    "url": "https://www.lovelive-anime.jp/hasunosora/music/",
+    "body": "ニューシングル⑤⑥⑦、2027年2月24日発売（公式MUSICページで確認。タイトル未定）。"
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（愛知）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-02-28",
+    "event_end": null,
+    "time": "",
+    "venue": "愛知某所",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.eventernote.com/events/504839",
+    "body": "2027年2月28日、愛知某所。出演：スリーズブーケ、誰ソ彼ノ燐光。ミニライブ＋お見送り会（お見送り会は抽選、詳細は後日発表）。公式URL未確認のためEventernoteを元URLとした。"
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（大阪）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-03-14",
+    "event_end": null,
+    "time": "",
+    "venue": "大阪某所",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.eventernote.com/events/504839",
+    "body": "2027年3月14日、大阪某所。出演：DOLLCHESTRA、みらくらぱーく！。ミニライブ＋お見送り会（お見送り会は抽選、詳細は後日発表）。公式URL未確認のためEventernoteを元URLとした。"
+  },
+  {
+    "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ 6th Live Dream ～Bloom Garden Party～ Blu-ray Memorial BOX発売",
+    "category": "CD/Blu-ray発売",
+    "event_date": "2027-03-24",
+    "event_end": null,
+    "time": "",
+    "venue": "",
+    "apply_start": null,
+    "apply_deadline": "2027-01-18",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6491",
+    "body": "2027年3月24日発売。早期予約特典（A3イラストボード）は2027年1月18日までに予約した方が対象。",
+    "phases": [
+      {
+        "label": "早期予約特典対象予約",
+        "kind": null,
+        "apply_start": null,
+        "apply_deadline": "2027-01-18"
+      }
+    ]
+  },
+  {
+    "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ 106th OPENING LIVE EVENT ～Bloom the Smile～",
+    "category": "ライブ/イベント",
+    "event_date": "2027-04-03",
+    "event_end": null,
+    "time": "昼14:30開演／夜18:00開演",
+    "venue": "横浜BUNTAI",
+    "apply_start": "2026-12-30",
+    "apply_deadline": "2027-01-31",
+    "status": "申込前",
+    "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=106OPL",
+    "body": "2027年4月3日、横浜BUNTAI。昼公演13:30開場/14:30開演、夜公演17:00開場/18:00開演。最速先行抽選は106期デビューシングル封入申込券で2026年12月30日12:00〜2027年1月31日23:59。",
+    "phases": [
+      {
+        "label": "最速先行抽選",
+        "kind": "抽選",
+        "apply_start": "2026-12-30",
+        "apply_deadline": "2027-01-31"
+      }
+    ]
+  }
+]

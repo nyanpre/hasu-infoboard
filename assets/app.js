@@ -1,12 +1,16 @@
 "use strict";
 /* ============================================================
    設定（差し替えはここだけ）
-   SHEET_ID: GoogleスプレッドシートのID。
-             "REPLACE_ME" の間はサンプルデータを表示する。
-             シートは「リンクを知っている全員が閲覧可」にすること。
-   SHEET_NAME: 読み込むシート名。見つからなければ先頭シートを試す。
+   データ取得の優先順: 1) リポジトリ内 data/events.json（正）
+                       2) Googleスプレッドシート gviz（フォールバック）
+                       3) サンプルデータ（上記2つとも失敗した時だけ）
+   data/events.json は tools/export_data.py で
+   ローカルの hasu_events.json から生成して push する。
+   シートはリンク共有できていないため gviz は現状401になる。
+   そのためシートを先に読むと実データ表示にならない。順序を変えないこと。
    ============================================================ */
-const SHEET_ID = "REPLACE_ME";
+const DATA_URL = "data/events.json";
+const SHEET_ID = "1EVjLpgw4OW1QHKTEQdKVcthcvMuYw7SxHooW5TbgFGk";
 const SHEET_NAME = "イベント一覧";
 
 const CATEGORIES = [
@@ -207,6 +211,46 @@ async function loadFromSheet() {
   }
 }
 
+/* ---------------- data/events.json 読み込み（正のデータ源） ---------------- */
+function jsonToItems(data) {
+  const list = Array.isArray(data) ? data : (data && data.events) || [];
+  return list
+    .filter((e) => e && e.name)
+    .map((e) => {
+      const item = {
+        name: String(e.name),
+        type: "",
+        date: parseDateStr(e.event_date),
+        dateText: e.event_date || "",
+        endDate: parseDateStr(e.event_end),
+        time: e.time || "",
+        venue: e.venue || "",
+        start: parseDateStr(e.apply_start),
+        deadline: parseDateStr(e.apply_deadline),
+        phases: (e.phases || []).map((ph) => ({
+          label: ph.label || "",
+          kind: ph.kind || "",
+          start: parseDateStr(ph.apply_start),
+          deadline: parseDateStr(ph.apply_deadline),
+        })),
+        status: e.status || "",
+        url: extractUrl(e.url || ""),
+        note: e.body || e.note || "",
+        category: e.category || "",
+      };
+      item.category = detectCategory(item);
+      return item;
+    });
+}
+
+async function loadFromJson() {
+  const res = await fetch(DATA_URL, { cache: "no-cache" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const items = jsonToItems(await res.json());
+  if (!items.length) throw new Error("empty");
+  return items;
+}
+
 /* ---------------- サンプルデータ（シート未設定/取得失敗時） ---------------- */
 function offsetDate(days) {
   const d = todayStart();
@@ -232,28 +276,43 @@ const state = { items: [], filter: "すべて", query: "", sort: "date", showPas
 
 function isPast(item) {
   const t = todayStart();
-  if (item.date) return item.date < t && (!item.deadline || item.deadline < t);
-  if (item.deadline) return item.deadline < t;
+  const end = item.endDate || item.date;
+  const hasFutureDeadline =
+    (item.deadline && item.deadline >= t) ||
+    (item.phases || []).some((ph) => ph.deadline && ph.deadline >= t);
+  if (end) return end < t && !hasFutureDeadline;
+  if (item.deadline) return item.deadline < t && !hasFutureDeadline;
   return false;
 }
+
+/* 締切強調は申込締切と各フェーズ締切のうち、直近の未来のものを見る */
+function nearestDeadline(item) {
+  const ds = [];
+  if (item.deadline) ds.push(item.deadline);
+  for (const ph of item.phases || []) if (ph.deadline) ds.push(ph.deadline);
+  const future = ds.filter((d) => daysUntil(d) >= 0).sort((a, b) => a - b);
+  return future[0] || item.deadline || null;
+}
 function deadlineClass(item) {
-  if (!item.deadline) return "";
-  const d = daysUntil(item.deadline);
+  const dl = nearestDeadline(item);
+  if (!dl) return "";
+  const d = daysUntil(dl);
   if (d < 0) return "";
   if (d <= 3) return "urgent";
   if (d <= 7) return "soon";
   return "";
 }
 function deadlineBadge(item) {
-  if (!item.deadline) return "";
-  const d = daysUntil(item.deadline);
+  const dl = nearestDeadline(item);
+  if (!dl) return "";
+  const d = daysUntil(dl);
   if (d < 0) return "";
   if (d === 0) return "本日締切";
   if (d <= 7) return "締切まであと" + d + "日";
   return "";
 }
 function effectiveStatus(item) {
-  if (item.status) return item.status;
+  if (item.status && item.status !== "不明") return item.status;
   const t = todayStart();
   if (item.date && item.date < t) return "終了";
   if (item.start && item.start > t) return "申込前";
@@ -287,13 +346,18 @@ function visibleItems() {
   if (state.filter !== "すべて") items = items.filter((i) => i.category === state.filter);
   if (state.query) {
     const q = state.query.toLowerCase();
-    items = items.filter((i) => [i.name, i.type, i.venue, i.note, i.category].join(" ").toLowerCase().includes(q));
+    items = items.filter((i) =>
+      [i.name, i.type, i.venue, i.note, i.category]
+        .concat((i.phases || []).map((ph) => ph.label))
+        .join(" ").toLowerCase().includes(q));
   }
   const far = new Date(8640000000000000);
   items.sort((a, b) => {
     if (state.sort === "deadline") {
-      const da = a.deadline && daysUntil(a.deadline) >= 0 ? a.deadline : far;
-      const db = b.deadline && daysUntil(b.deadline) >= 0 ? b.deadline : far;
+      const na = nearestDeadline(a);
+      const nb = nearestDeadline(b);
+      const da = na && daysUntil(na) >= 0 ? na : far;
+      const db = nb && daysUntil(nb) >= 0 ? nb : far;
       if (da.getTime() !== db.getTime()) return da.getTime() - db.getTime();
     }
     const da = a.date || a.deadline || far;
@@ -311,7 +375,10 @@ function cardHtml(item) {
   const dateLabel = /発売/.test(item.category) ? "発売日" : "開催日";
   const periodLabel = item.category === "グッズ予約" || /予約/.test(status) ? "予約期間" : "申込期間";
   let meta = "";
-  const dateText = item.date ? fmtDate(item.date) : item.dateText;
+  let dateText = item.date ? fmtDate(item.date) : item.dateText;
+  if (item.date && item.endDate && item.endDate.getTime() !== item.date.getTime()) {
+    dateText += " 〜 " + fmtDate(item.endDate);
+  }
   if (dateText) meta += "<dt>" + dateLabel + "</dt><dd>" + esc(dateText) + (item.time ? " " + esc(item.time) : "") + "</dd>";
   else if (item.time) meta += "<dt>時間</dt><dd>" + esc(item.time) + "</dd>";
   if (item.venue) meta += "<dt>会場</dt><dd>" + esc(item.venue) + "</dd>";
@@ -320,6 +387,23 @@ function cardHtml(item) {
     meta += "<dt>" + periodLabel + '</dt><dd class="deadline ' + dc + '">' + esc(period) + "</dd>";
   }
   if (item.type) meta += "<dt>区分</dt><dd>" + esc(item.type) + "</dd>";
+  let phasesHtml = "";
+  if (item.phases && item.phases.length) {
+    phasesHtml =
+      '<ul class="phases">' +
+      item.phases.map((ph) => {
+        const d = ph.deadline ? daysUntil(ph.deadline) : null;
+        const cls = d === null || d < 0 ? "" : d <= 3 ? "urgent" : d <= 7 ? "soon" : "";
+        const period = (ph.start ? fmtDate(ph.start) : "") + " 〜 " + (ph.deadline ? fmtDate(ph.deadline) : "");
+        const phBadge = d === 0 ? "（本日締切）" : d !== null && d > 0 && d <= 7 ? "（締切まであと" + d + "日）" : "";
+        return (
+          '<li class="' + cls + '"><span class="phase-label">' +
+          esc(ph.label) + (ph.kind ? "（" + esc(ph.kind) + "）" : "") +
+          "</span> " + esc(period) + esc(phBadge) + "</li>"
+        );
+      }).join("") +
+      "</ul>";
+  }
   return (
     '<article class="card ' + dc + (isPast(item) ? " past" : "") + '">' +
     '<div class="card-head">' +
@@ -329,6 +413,7 @@ function cardHtml(item) {
     "</div>" +
     "<h2>" + esc(item.name) + "</h2>" +
     (meta ? '<dl class="meta">' + meta + "</dl>" : "") +
+    phasesHtml +
     (item.note ? '<p class="note">' + esc(item.note) + "</p>" : "") +
     (item.url ? '<p class="source"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">元リンクを開く ↗</a></p>' : "") +
     "</article>"
@@ -357,21 +442,27 @@ async function init() {
   document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
   document.getElementById("show-past").addEventListener("change", (e) => { state.showPast = e.target.checked; render(); });
 
-  if (!SHEET_ID || SHEET_ID === "REPLACE_ME") {
-    state.items = sampleItems();
-    showNotice("現在は表示確認用のサンプルデータを表示しています（データ連携の準備中です）。");
+  // 1) リポジトリ内JSON（正）。実データ表示時はサンプル注記を出さない。
+  try {
+    state.items = await loadFromJson();
+    showNotice("");
     render();
     return;
+  } catch (e) { /* フォールバックへ */ }
+  // 2) シート gviz（現状401のため通常はここにも来ない想定）
+  if (SHEET_ID && SHEET_ID !== "REPLACE_ME") {
+    try {
+      const items = await loadFromSheet();
+      if (!items.length) throw new Error("empty");
+      state.items = items;
+      showNotice("");
+      render();
+      return;
+    } catch (e) { /* サンプルへ */ }
   }
-  try {
-    const items = await loadFromSheet();
-    if (!items.length) throw new Error("empty");
-    state.items = items;
-    showNotice("");
-  } catch (e) {
-    state.items = sampleItems();
-    showNotice("データの取得に失敗したため、サンプルデータを表示しています。時間をおいて再読み込みしてください。");
-  }
+  // 3) どちらも失敗した時だけサンプル + 注記
+  state.items = sampleItems();
+  showNotice("データの取得に失敗したため、サンプルデータを表示しています。時間をおいて再読み込みしてください。");
   render();
 }
 

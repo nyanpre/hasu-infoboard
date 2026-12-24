@@ -13,42 +13,55 @@
 - `index.html` — ページ本体
 - `assets/style.css` — スタイル
 - `assets/app.js` — 表示ロジックと設定
+- `data/events.json` — 公開用イベントデータ（生成物。直接編集しない）
+- `tools/export_data.py` — 元データから `data/events.json` を生成（`--push` でcommit/pushまで）
 - `.github/workflows/pages.yml` — GitHub Pages へのデプロイ（push で自動、失敗時は最大3回まで試行）
 
-## データ連携（Googleスプレッドシート）
+## データ連携（リポジトリ内JSONが正）
 
-データは Google スプレッドシートを gviz JSONP で読み込みます。
+ページはまずリポジトリ内の `data/events.json` を読みます。
+これはローカルの `~/workspace/x-discord-watcher/hasu_events.json` から
+`tools/export_data.py` で生成した公開用データです
+（表示に必要な項目だけをホワイトリストで含み、`series` / `account` 等の
+内部項目は含めません）。
 
-1. シートを「リンクを知っている全員が閲覧可」にする
-2. `assets/app.js` 冒頭の `SHEET_ID` をシートIDに差し替える（必要なら `SHEET_NAME` も）
-3. push すると反映される
+### 朝の更新（再生成してpush）
 
-`SHEET_ID` が `"REPLACE_ME"` の間、または取得に失敗した場合は
-表示確認用のサンプルデータを表示します（ページ上部にその旨を表示）。
+元データ `hasu_events.json` を更新したら、次の1コマンドで
+`data/events.json` の再生成・commit・push まで行います。
+変更がなければ commit/push はしません。push 後は GitHub Pages へ自動デプロイされます。
 
-### 想定する列構成
+```sh
+python3 ~/workspace/hasu-infoboard/tools/export_data.py --push
+```
 
-| 列 | 内容 |
-|---|---|
-| A | イベント名 |
-| B | 区分 |
-| C | 開催日（発売日） |
-| D | 時間 |
-| E | 会場 |
-| F | 申込開始日 |
-| G | 申込締切日 |
-| H | 申込状況 |
-| I | 元投稿URL |
-| J | 備考 |
-| K | カテゴリ（任意） |
+生成だけしたい場合は `--push` を外します。
+`--source` / `--output` で入出力を差し替えられます。
 
-- 1行目がヘッダーの場合はヘッダー名で列を対応付けます（列順が変わっても可）。
-  ヘッダーがなければ上記の位置で読みます。
-- カテゴリ列（K）があればそれを優先し、なければ区分・イベント名・備考から推定します。
-  判定ロジックは `assets/app.js` の `detectCategory` に集約しています。
-- カテゴリ: ライブ/イベント、生放送、CD/Blu-ray発売、グッズ予約、グッズ発売、
-  コラボ、ゲーム内イベント、その他
-- イベント名が空の行は直前のイベントの続き（区分違い）として扱います。
+### フォールバック（シートgviz・サンプル）
+
+取得順は `data/events.json` → Googleスプレッドシート gviz → サンプルデータ です。
+
+- シート「蓮ノ空まとめ」（IDは `assets/app.js` 冒頭の `SHEET_ID`）は
+  リンク共有設定ができておらず gviz が401になるため、現状は使えません。
+  そのためシートを先に読む順序にはしていません（実データ表示にならなくなるため）。
+  将来リンク共有できるようになっても、JSONが読める限りシートは読みません。
+- JSONもシートも読めなかった時だけ、表示確認用サンプルと注記を表示します。
+  実データ表示時にサンプル注記は出ません。
+
+シート側の想定列（フォールバック用）: Aイベント名 B区分 C開催日（発売日）
+D時間 E会場 F申込開始日 G申込締切日 H申込状況 I元投稿URL J備考 Kカテゴリ（任意）。
+1行目がヘッダーの場合はヘッダー名で列を対応付け、カテゴリ列がなければ
+区分・イベント名・備考から推定します（判定は `assets/app.js` の `detectCategory`）。
+カテゴリ: ライブ/イベント、生放送、CD/Blu-ray発売、グッズ予約、グッズ発売、
+コラボ、ゲーム内イベント、その他。
+
+`data/events.json` の各項目: `name` / `category` / `event_date` / `event_end` /
+`time` / `venue` / `apply_start` / `apply_deadline` / `phases`
+（`label` / `kind` / `apply_start` / `apply_deadline` の配列）/
+`status` / `url` / `body`（備考）。
+締切強調（3日以内=赤、7日以内=橙）は申込締切と各フェーズ締切のうち
+直近の未来のものを見ます。
 
 ## ローカル確認
 

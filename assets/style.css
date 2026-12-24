@@ -64,3 +64,8 @@ main.wrap{padding-top:18px;padding-bottom:8px}
   .meta dt{margin-top:6px}
   .card{padding:12px 14px}
 }
+.phases{margin:8px 0 0;padding:8px 12px;list-style:none;background:#f4fafc;border:1px solid var(--border);border-radius:10px;font-size:.88rem}
+.phases li{padding:2px 0}
+.phases li.urgent{color:var(--danger);font-weight:700}
+.phases li.soon{color:var(--warn);font-weight:700}
+.phase-label{font-weight:600}
