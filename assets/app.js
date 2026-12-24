@@ -1,0 +1,378 @@
+"use strict";
+/* ============================================================
+   設定（差し替えはここだけ）
+   SHEET_ID: GoogleスプレッドシートのID。
+             "REPLACE_ME" の間はサンプルデータを表示する。
+             シートは「リンクを知っている全員が閲覧可」にすること。
+   SHEET_NAME: 読み込むシート名。見つからなければ先頭シートを試す。
+   ============================================================ */
+const SHEET_ID = "REPLACE_ME";
+const SHEET_NAME = "イベント一覧";
+
+const CATEGORIES = [
+  "ライブ/イベント",
+  "生放送",
+  "CD/Blu-ray発売",
+  "グッズ予約",
+  "グッズ発売",
+  "コラボ",
+  "ゲーム内イベント",
+  "その他",
+];
+
+/* ------------------------------------------------------------
+   カテゴリ判定（判定ロジックはここに集約）
+   優先順: カテゴリ列 > 区分列 > イベント名・備考のキーワード
+   ------------------------------------------------------------ */
+function normalizeCategory(text) {
+  const t = String(text || "").trim();
+  if (!t) return "";
+  if (CATEGORIES.includes(t)) return t;
+  if (/生放送|生配信|配信番組|With×MEETS|Fes×LIVE/i.test(t)) return "生放送";
+  if (/ゲーム内|リンクラ|Link！Like|Link!Like|スクフェス/i.test(t)) return "ゲーム内イベント";
+  if (/CD|Blu-?ray|ブルーレイ|シングル|アルバム|円盤/i.test(t)) return "CD/Blu-ray発売";
+  if (/グッズ/.test(t) && /予約/.test(t)) return "グッズ予約";
+  if (/グッズ/.test(t)) return "グッズ発売";
+  if (/コラボ/.test(t)) return "コラボ";
+  if (/ライブ|イベント|公演|フェス|舞台|展示|物販/.test(t)) return "ライブ/イベント";
+  return "";
+}
+
+function detectCategory(item) {
+  const fromColumn = normalizeCategory(item.category);
+  if (fromColumn) return fromColumn;
+  const fromType = normalizeCategory(item.type);
+  if (fromType) return fromType;
+  const hay = [item.name, item.note, item.venue].join(" ");
+  // 名前・備考からの推定は誤判定を避けるため、はっきりした語だけ使う
+  if (/ゲーム内|リンクラ|Link！Like|Link!Like/i.test(hay)) return "ゲーム内イベント";
+  if (/生放送|生配信/.test(hay)) return "生放送";
+  if (/(CD|Blu-?ray|ブルーレイ|シングル|アルバム).{0,12}(発売|リリース)/i.test(hay)) return "CD/Blu-ray発売";
+  if (/グッズ/.test(hay) && /予約/.test(hay)) return "グッズ予約";
+  if (/グッズ/.test(hay) && /(発売|販売)/.test(hay)) return "グッズ発売";
+  if (/コラボ/.test(hay)) return "コラボ";
+  if (/ライブ|公演|フェス|イベント/.test(hay)) return "ライブ/イベント";
+  return "その他";
+}
+
+/* ---------------- 日付ユーティリティ ---------------- */
+const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
+function todayStart() {
+  const t = new Date();
+  return new Date(t.getFullYear(), t.getMonth(), t.getDate());
+}
+function daysUntil(d) {
+  return Math.round((d.getTime() - todayStart().getTime()) / 86400000);
+}
+function fmtDate(d) {
+  if (!d) return "";
+  return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + "（" + WEEK[d.getDay()] + "）";
+}
+function parseDateStr(s) {
+  if (!s) return null;
+  const m = String(s).match(/(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);
+  if (!m) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3]);
+}
+
+/* ---------------- gviz 読み込み ---------------- */
+function cellVal(row, i) {
+  const cell = (row.c || [])[i];
+  if (!cell) return "";
+  if (cell.f != null) return String(cell.f);
+  if (cell.v != null) return String(cell.v);
+  return "";
+}
+function cellDate(cell) {
+  if (!cell) return null;
+  const v = cell.v;
+  if (typeof v === "string") {
+    const m = v.match(/^Date\((\d+),(\d+),(\d+)/);
+    if (m) return new Date(+m[1], +m[2], +m[3]);
+  }
+  const s = cell.f != null ? String(cell.f) : typeof v === "string" ? v : "";
+  return parseDateStr(s);
+}
+function extractUrl(s) {
+  const m = String(s || "").match(/https?:\/\/[^\s"'<>）)]+/);
+  return m ? m[0] : "";
+}
+
+/* 列の対応付け: ヘッダー名があれば名前で、なければ位置（A〜K）で読む。
+   想定列: Aイベント名 B区分 C開催日 D時間 E会場 F申込開始日
+           G申込締切日 H申込状況 I元投稿URL J備考 Kカテゴリ(任意) */
+const FIELD_HEADERS = {
+  name: ["イベント名", "名称", "タイトル", "名前"],
+  type: ["区分", "種別", "フェーズ"],
+  date: ["開催日", "発売日", "日付", "実施日"],
+  time: ["時間", "時刻"],
+  venue: ["会場", "場所"],
+  start: ["申込開始日", "予約開始日", "受付開始日", "開始日"],
+  deadline: ["申込締切日", "予約締切日", "受付締切日", "締切日", "締切"],
+  status: ["申込状況", "状況", "ステータス"],
+  url: ["元投稿URL", "URL", "リンク", "元リンク"],
+  note: ["備考", "メモ", "詳細"],
+  category: ["カテゴリ", "カテゴリー", "分類"],
+};
+const FIELD_ORDER = ["name", "type", "date", "time", "venue", "start", "deadline", "status", "url", "note", "category"];
+
+function mapColumns(headerTexts) {
+  const map = {};
+  headerTexts.forEach((h, i) => {
+    const t = String(h || "").trim();
+    for (const field of Object.keys(FIELD_HEADERS)) {
+      if (map[field] === undefined && FIELD_HEADERS[field].includes(t)) map[field] = i;
+    }
+  });
+  // 名前列が取れなければ位置ベースにフォールバック
+  if (map.name === undefined) {
+    FIELD_ORDER.forEach((f, i) => { map[f] = i; });
+  }
+  return map;
+}
+function looksLikeHeader(texts) {
+  const joined = texts.join(" ");
+  return /イベント名|開催日|申込締切|区分/.test(joined);
+}
+
+function rowsToItems(table) {
+  const rows = (table && table.rows) || [];
+  const colLabels = ((table && table.cols) || []).map((c) => (c && c.label) || "");
+  let map;
+  let dataRows = rows;
+  if (looksLikeHeader(colLabels)) {
+    map = mapColumns(colLabels);
+  } else if (rows.length && looksLikeHeader((rows[0].c || []).map((_, i) => cellVal(rows[0], i)))) {
+    map = mapColumns((rows[0].c || []).map((_, i) => cellVal(rows[0], i)));
+    dataRows = rows.slice(1);
+  } else {
+    map = mapColumns([]);
+  }
+  const items = [];
+  let lastName = "";
+  for (const r of dataRows) {
+    const c = r.c || [];
+    const get = (f) => (map[f] === undefined ? "" : cellVal(r, map[f]).trim());
+    const getDate = (f) => (map[f] === undefined ? null : cellDate(c[map[f]]));
+    let name = get("name");
+    if (name) lastName = name;
+    else name = lastName; // 同名イベントの続き行（区分違い）を許容
+    if (!name) continue;
+    const item = {
+      name: name,
+      type: get("type"),
+      date: getDate("date"),
+      dateText: get("date"),
+      time: get("time"),
+      venue: get("venue"),
+      start: getDate("start"),
+      deadline: getDate("deadline"),
+      status: get("status"),
+      url: extractUrl(get("url")),
+      note: get("note"),
+      category: get("category"),
+    };
+    item.category = detectCategory(item);
+    items.push(item);
+  }
+  return items;
+}
+
+function loadSheetOnce(sheetName) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), 10000);
+    window.google = window.google || {};
+    window.google.visualization = window.google.visualization || {};
+    window.google.visualization.Query = window.google.visualization.Query || {};
+    window.google.visualization.Query.setResponse = (resp) => {
+      clearTimeout(timer);
+      if (resp && resp.table) resolve(resp.table);
+      else reject(new Error("no table"));
+    };
+    const sc = document.createElement("script");
+    let src = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json";
+    if (sheetName) src += "&sheet=" + encodeURIComponent(sheetName);
+    sc.src = src;
+    sc.onerror = () => { clearTimeout(timer); reject(new Error("load error")); };
+    document.head.appendChild(sc);
+  });
+}
+
+async function loadFromSheet() {
+  try {
+    return rowsToItems(await loadSheetOnce(SHEET_NAME));
+  } catch (e) {
+    // シート名が違う場合は先頭シートを試す
+    return rowsToItems(await loadSheetOnce(""));
+  }
+}
+
+/* ---------------- サンプルデータ（シート未設定/取得失敗時） ---------------- */
+function offsetDate(days) {
+  const d = todayStart();
+  d.setDate(d.getDate() + days);
+  return d;
+}
+function sampleItems() {
+  const raw = [
+    { name: "【サンプル】蓮ノ空 ライブ公演 Day.1", type: "先行抽選", date: offsetDate(30), time: "17:00開演", venue: "サンプル会場", start: offsetDate(-5), deadline: offsetDate(2), status: "受付中", url: "https://www.lovelive-anime.jp/hasunosora/", note: "表示確認用のサンプルです。", category: "ライブ/イベント" },
+    { name: "【サンプル】With×MEETS 生放送", type: "", date: offsetDate(3), time: "21:00〜", venue: "アプリ内", start: null, deadline: null, status: "", url: "", note: "", category: "生放送" },
+    { name: "【サンプル】新シングルCD発売", type: "", date: offsetDate(14), time: "", venue: "", start: offsetDate(-10), deadline: offsetDate(6), status: "予約受付中", url: "", note: "店舗特典あり（サンプル）", category: "CD/Blu-ray発売" },
+    { name: "【サンプル】ライブグッズ事前予約", type: "", date: offsetDate(25), time: "", venue: "通販", start: offsetDate(-2), deadline: offsetDate(9), status: "受付中", url: "", note: "", category: "グッズ予約" },
+    { name: "【サンプル】新グッズ発売", type: "", date: offsetDate(7), time: "", venue: "店舗・通販", start: null, deadline: null, status: "", url: "", note: "", category: "グッズ発売" },
+    { name: "【サンプル】コラボカフェ開催", type: "", date: offsetDate(10), time: "", venue: "サンプルカフェ", start: offsetDate(1), deadline: offsetDate(20), status: "申込前", url: "", note: "", category: "コラボ" },
+    { name: "【サンプル】ゲーム内イベント開催", type: "", date: offsetDate(1), time: "12:00〜", venue: "アプリ内", start: null, deadline: offsetDate(8), status: "開催中", url: "", note: "", category: "ゲーム内イベント" },
+    { name: "【サンプル】終了したイベント", type: "", date: offsetDate(-7), time: "", venue: "", start: null, deadline: offsetDate(-14), status: "開催終了", url: "", note: "「終了分も表示」で見えます。", category: "ライブ/イベント" },
+  ];
+  return raw.map((it) => Object.assign({ dateText: "" }, it));
+}
+
+/* ---------------- 表示 ---------------- */
+const state = { items: [], filter: "すべて", query: "", sort: "date", showPast: false };
+
+function isPast(item) {
+  const t = todayStart();
+  if (item.date) return item.date < t && (!item.deadline || item.deadline < t);
+  if (item.deadline) return item.deadline < t;
+  return false;
+}
+function deadlineClass(item) {
+  if (!item.deadline) return "";
+  const d = daysUntil(item.deadline);
+  if (d < 0) return "";
+  if (d <= 3) return "urgent";
+  if (d <= 7) return "soon";
+  return "";
+}
+function deadlineBadge(item) {
+  if (!item.deadline) return "";
+  const d = daysUntil(item.deadline);
+  if (d < 0) return "";
+  if (d === 0) return "本日締切";
+  if (d <= 7) return "締切まであと" + d + "日";
+  return "";
+}
+function effectiveStatus(item) {
+  if (item.status) return item.status;
+  const t = todayStart();
+  if (item.date && item.date < t) return "終了";
+  if (item.start && item.start > t) return "申込前";
+  if (item.deadline && item.deadline < t) return "受付終了";
+  if (item.start || item.deadline) return "受付中";
+  return "";
+}
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+function renderFilters() {
+  const counts = { "すべて": state.items.length };
+  for (const cat of CATEGORIES) counts[cat] = state.items.filter((i) => i.category === cat).length;
+  const el = document.getElementById("filters");
+  el.innerHTML = "";
+  for (const cat of ["すべて"].concat(CATEGORIES)) {
+    if (cat !== "すべて" && counts[cat] === 0) continue;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (state.filter === cat ? " active" : "");
+    btn.innerHTML = esc(cat) + '<span class="count">' + counts[cat] + "</span>";
+    btn.addEventListener("click", () => { state.filter = cat; render(); });
+    el.appendChild(btn);
+  }
+}
+
+function visibleItems() {
+  let items = state.items.slice();
+  if (!state.showPast) items = items.filter((i) => !isPast(i));
+  if (state.filter !== "すべて") items = items.filter((i) => i.category === state.filter);
+  if (state.query) {
+    const q = state.query.toLowerCase();
+    items = items.filter((i) => [i.name, i.type, i.venue, i.note, i.category].join(" ").toLowerCase().includes(q));
+  }
+  const far = new Date(8640000000000000);
+  items.sort((a, b) => {
+    if (state.sort === "deadline") {
+      const da = a.deadline && daysUntil(a.deadline) >= 0 ? a.deadline : far;
+      const db = b.deadline && daysUntil(b.deadline) >= 0 ? b.deadline : far;
+      if (da.getTime() !== db.getTime()) return da.getTime() - db.getTime();
+    }
+    const da = a.date || a.deadline || far;
+    const db = b.date || b.deadline || far;
+    return da.getTime() - db.getTime();
+  });
+  return items;
+}
+
+function cardHtml(item) {
+  const dc = deadlineClass(item);
+  const badge = deadlineBadge(item);
+  const status = effectiveStatus(item);
+  const statusClass = dc === "urgent" ? "status urgent" : /受付中|開催中|予約/.test(status) ? "status open" : "status";
+  const dateLabel = /発売/.test(item.category) ? "発売日" : "開催日";
+  const periodLabel = item.category === "グッズ予約" || /予約/.test(status) ? "予約期間" : "申込期間";
+  let meta = "";
+  const dateText = item.date ? fmtDate(item.date) : item.dateText;
+  if (dateText) meta += "<dt>" + dateLabel + "</dt><dd>" + esc(dateText) + (item.time ? " " + esc(item.time) : "") + "</dd>";
+  else if (item.time) meta += "<dt>時間</dt><dd>" + esc(item.time) + "</dd>";
+  if (item.venue) meta += "<dt>会場</dt><dd>" + esc(item.venue) + "</dd>";
+  if (item.start || item.deadline) {
+    const period = (item.start ? fmtDate(item.start) : "") + " 〜 " + (item.deadline ? fmtDate(item.deadline) : "");
+    meta += "<dt>" + periodLabel + '</dt><dd class="deadline ' + dc + '">' + esc(period) + "</dd>";
+  }
+  if (item.type) meta += "<dt>区分</dt><dd>" + esc(item.type) + "</dd>";
+  return (
+    '<article class="card ' + dc + (isPast(item) ? " past" : "") + '">' +
+    '<div class="card-head">' +
+    '<span class="cat" data-cat="' + esc(item.category) + '">' + esc(item.category) + "</span>" +
+    (status ? '<span class="' + statusClass + '">' + esc(status) + "</span>" : "") +
+    (badge ? '<span class="deadline-badge ' + dc + '">' + esc(badge) + "</span>" : "") +
+    "</div>" +
+    "<h2>" + esc(item.name) + "</h2>" +
+    (meta ? '<dl class="meta">' + meta + "</dl>" : "") +
+    (item.note ? '<p class="note">' + esc(item.note) + "</p>" : "") +
+    (item.url ? '<p class="source"><a href="' + esc(item.url) + '" target="_blank" rel="noopener">元リンクを開く ↗</a></p>' : "") +
+    "</article>"
+  );
+}
+
+function render() {
+  renderFilters();
+  const items = visibleItems();
+  const urgentCount = state.items.filter((i) => deadlineClass(i) === "urgent").length;
+  document.getElementById("summary").innerHTML =
+    items.length + "件を表示中" +
+    (urgentCount ? " ／ <strong>締切3日以内が" + urgentCount + "件</strong>" : "");
+  document.getElementById("list").innerHTML = items.map(cardHtml).join("");
+  document.getElementById("empty").hidden = items.length > 0;
+}
+
+function showNotice(text) {
+  const el = document.getElementById("notice");
+  el.textContent = text;
+  el.hidden = !text;
+}
+
+async function init() {
+  document.getElementById("search").addEventListener("input", (e) => { state.query = e.target.value.trim(); render(); });
+  document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  document.getElementById("show-past").addEventListener("change", (e) => { state.showPast = e.target.checked; render(); });
+
+  if (!SHEET_ID || SHEET_ID === "REPLACE_ME") {
+    state.items = sampleItems();
+    showNotice("現在は表示確認用のサンプルデータを表示しています（データ連携の準備中です）。");
+    render();
+    return;
+  }
+  try {
+    const items = await loadFromSheet();
+    if (!items.length) throw new Error("empty");
+    state.items = items;
+    showNotice("");
+  } catch (e) {
+    state.items = sampleItems();
+    showNotice("データの取得に失敗したため、サンプルデータを表示しています。時間をおいて再読み込みしてください。");
+  }
+  render();
+}
+
+document.addEventListener("DOMContentLoaded", init);

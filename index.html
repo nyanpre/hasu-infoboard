@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓮ノ空 情報まとめ（非公式ファンページ）</title>
+<meta name="description" content="蓮ノ空女学院スクールアイドルクラブのライブ・イベント・生放送・CD/Blu-ray・グッズ・コラボなどの情報をまとめた非公式ファンページです。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23bfe3f2'/%3E%3Cpath d='M50 22c8 10 8 22 0 32-8-10-8-22 0-32z' fill='%23f2a7c3'/%3E%3Cpath d='M28 38c12 2 20 10 22 22-12-2-20-10-22-22zM72 38c-12 2-20 10-22 22 12-2 20-10 22-22z' fill='%237fc8a9'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="unofficial-badge">非公式・ファンによる情報まとめ</p>
+    <h1>蓮ノ空 情報まとめ</h1>
+    <p class="lead">ライブ／イベント・生放送・CD/Blu-ray発売・グッズ予約／発売・コラボ・ゲーム内イベントを、日付と締切で見やすくまとめています。</p>
+    <p class="official-links">
+      公式情報はこちら：
+      <a href="https://www.lovelive-anime.jp/hasunosora/" target="_blank" rel="noopener">蓮ノ空 公式サイト</a>
+      <a href="https://x.com/hasunosora_SIC" target="_blank" rel="noopener">公式X</a>
+      <a href="https://www.youtube.com/@lovelive_hasu" target="_blank" rel="noopener">公式YouTube</a>
+    </p>
+    <p class="disclaimer">このページはファンが個人で運営する非公式まとめです。公式とは関係ありません。日程・申込方法などの正確な情報は、必ず各公式発表をご確認ください。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="notice" class="notice" hidden></div>
+
+  <section class="controls" aria-label="絞り込み">
+    <div id="filters" class="filters" role="group" aria-label="カテゴリ"></div>
+    <div class="control-row">
+      <label class="search">
+        <span class="sr-only">キーワード検索</span>
+        <input id="search" type="search" placeholder="キーワードで探す">
+      </label>
+      <label class="sort">
+        並び順
+        <select id="sort">
+          <option value="date">開催日・発売日順</option>
+          <option value="deadline">締切が近い順</option>
+        </select>
+      </label>
+      <label class="past-toggle">
+        <input id="show-past" type="checkbox"> 終了分も表示
+      </label>
+    </div>
+  </section>
+
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <section id="list" class="list" aria-live="polite">
+    <p class="loading">読み込み中…</p>
+  </section>
+  <p id="empty" class="empty" hidden>該当する情報がありません。</p>
+</main>
+
+<footer class="wrap footer">
+  <p>非公式ファンまとめページです。掲載内容の誤り・変更により生じた不利益について責任は負いかねます。申込・購入前に公式情報をご確認ください。</p>
+  <p><a href="https://www.lovelive-anime.jp/hasunosora/" target="_blank" rel="noopener">蓮ノ空女学院スクールアイドルクラブ 公式サイト</a> ／ <a href="https://www.lovelive-anime.jp/" target="_blank" rel="noopener">ラブライブ！シリーズ公式サイト</a></p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
