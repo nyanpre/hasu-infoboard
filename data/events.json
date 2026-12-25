@@ -99,9 +99,22 @@
     "venue": "",
     "apply_start": null,
     "apply_deadline": null,
-    "status": "発売前",
+    "status": "発売済",
     "url": "https://x.com/LoveLive_staff/status/2136265669629149387",
     "body": "2026年12月25日発売。2027年1月よりTVアニメ放送開始に合わせ、放送直前となる2月号では蓮ノ空女学院スクールアイドルクラブ大特集。ライブレポートやインタビュー等も掲載。購入先：https://t.co/GRjDuJiszu"
+  },
+  {
+    "name": "～いこうよ！石川～「ラブライブ！蓮ノ空女学院スクールアイドルクラブ」オフィシャルタイアップショップ金沢ゲーマーズ出張所（金沢会場）",
+    "category": "コラボ",
+    "event_date": "2026-12-26",
+    "event_end": "2027-01-25",
+    "time": "10:00〜21:00（最終日17:00まで）",
+    "venue": "金沢駅東もてなしドーム地下広場（金沢駅東口）",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6988",
+    "body": "2026年12月26日〜2027年1月25日、金沢駅東もてなしドーム地下広場（金沢駅東口）。営業時間10:00〜21:00（最終日のみ17:00まで）。グッズ販売・特典配布はゲーマーズ各店・オンラインショップでも実施。"
   },
   {
     "name": "SOUND ONLY #With蓮ノ空 第8回「花帆のミュージックボックス」",
@@ -193,6 +206,19 @@
     "status": "不明",
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
     "body": "第1話。2027年1月10日（日）22:30〜TOKYO MXほかで放送開始。公式発表は2027年1月10日より毎週日曜22:30〜、全7話（106期4月〜6月）。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。第2話以降の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。"
+  },
+  {
+    "name": "ラブライブ！シリーズ PremiumShop（POP Culture Style IKEBUKURO）",
+    "category": "コラボ",
+    "event_date": "2027-01-13",
+    "event_end": "2027-02-10",
+    "time": "10:00〜20:00",
+    "venue": "POP Culture Style IKEBUKURO",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6974",
+    "body": "2027年1月13日〜2月10日、POP Culture Style IKEBUKURO（東京都豊島区東池袋）にて『ラブライブ！シリーズ PremiumShop』開催。営業時間10:00〜20:00。"
   },
   {
     "name": "～いこうよ！石川～「ラブライブ！蓮ノ空女学院スクールアイドルクラブ」オフィシャルタイアップショップ金沢ゲーマーズ出張所",
@@ -357,6 +383,19 @@
     ]
   },
   {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（スリーズブーケ）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-01-24",
+    "event_end": null,
+    "time": "",
+    "venue": "都内某所",
+    "apply_start": "2026-12-19",
+    "apply_deadline": "2027-01-12",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6961",
+    "body": "2027年1月24日、都内某所。出演：スリーズブーケ。対象商品は2027年2月25日発売のニューシングル6タイトル。抽選応募期間2026年12月19日12:00〜2027年1月12日23:59。当落発表2027年1月16日13:00頃予定、入金締切2027年1月19日23:59。"
+  },
+  {
     "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル①②「タイトル未定」発売",
     "category": "CD/Blu-ray発売",
     "event_date": "2027-01-27",
@@ -407,6 +446,19 @@
     "status": "不明",
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
     "body": "第4話。2027年1月31日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第4話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（DOLLCHESTRA）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-02-01",
+    "event_end": null,
+    "time": "",
+    "venue": "都内某所",
+    "apply_start": "2026-12-19",
+    "apply_deadline": "2027-01-12",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6961",
+    "body": "2027年2月1日、都内某所。出演：DOLLCHESTRA。対象商品は2027年2月25日発売のニューシングル6タイトル。抽選応募期間2026年12月19日12:00〜2027年1月12日23:59。当落発表2027年1月16日13:00頃予定、入金締切2027年1月19日23:59。"
   },
   {
     "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第5話",
@@ -528,6 +580,19 @@
     "body": "第7話。2027年2月21日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第7話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
   },
   {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（みらくらぱーく！）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-02-21",
+    "event_end": null,
+    "time": "",
+    "venue": "都内某所",
+    "apply_start": "2026-12-19",
+    "apply_deadline": "2027-01-12",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6961",
+    "body": "2027年2月21日、都内某所。出演：みらくらぱーく！。対象商品は2027年2月25日発売のニューシングル6タイトル。抽選応募期間2026年12月19日12:00〜2027年1月12日23:59。当落発表2027年1月16日13:00頃予定、入金締切2027年1月19日23:59。"
+  },
+  {
     "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル⑤⑥⑦「タイトル未定」発売",
     "category": "CD/Blu-ray発売",
     "event_date": "2027-02-24",
@@ -552,6 +617,19 @@
     "status": "不明",
     "url": "https://www.eventernote.com/events/504839",
     "body": "2027年2月28日、愛知某所。出演：スリーズブーケ、誰ソ彼ノ燐光。ミニライブ＋お見送り会（お見送り会は抽選、詳細は後日発表）。公式URL未確認のためEventernoteを元URLとした。"
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（Edel Note）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-03-07",
+    "event_end": null,
+    "time": "",
+    "venue": "都内某所",
+    "apply_start": "2026-12-19",
+    "apply_deadline": "2027-01-12",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6961",
+    "body": "2027年3月7日、都内某所。出演：Edel Note。対象商品は2027年2月25日発売のニューシングル6タイトル。抽選応募期間2026年12月19日12:00〜2027年1月12日23:59。当落発表2027年1月16日13:00頃予定、入金締切2027年1月19日23:59。"
   },
   {
     "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（大阪）",
@@ -586,6 +664,19 @@
         "apply_deadline": "2027-01-18"
       }
     ]
+  },
+  {
+    "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（蓮ノ空女学院スクールアイドルクラブ）",
+    "category": "ライブ/イベント",
+    "event_date": "2027-03-27",
+    "event_end": null,
+    "time": "",
+    "venue": "都内某所",
+    "apply_start": "2026-12-19",
+    "apply_deadline": "2027-01-12",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6961",
+    "body": "2027年3月27日、都内某所。出演：蓮ノ空女学院スクールアイドルクラブ。対象商品は2027年2月25日発売のニューシングル6タイトル。抽選応募期間2026年12月19日12:00〜2027年1月12日23:59。当落発表2027年1月16日13:00頃予定、入金締切2027年1月19日23:59。"
   },
   {
     "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ 106th OPENING LIVE EVENT ～Bloom the Smile～（夜公演）",
