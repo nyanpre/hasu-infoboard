@@ -1,5 +1,83 @@
 [
   {
+    "name": "Photoism × LoveLive! Series 15th Anniversary ラブライブ！フェス コラボ",
+    "category": "コラボ",
+    "event_date": "2026-11-21",
+    "event_end": "2027-01-31",
+    "time": "",
+    "venue": "全国のPhotoism設置店舗",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6785",
+    "body": "2026年11月21日〜2027年1月31日、全国のPhotoism設置店舗。"
+  },
+  {
+    "name": "『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』POP UP SHOP in AMNIBUS STORE -white-",
+    "category": "グッズ発売",
+    "event_date": "2026-12-12",
+    "event_end": "2027-01-12",
+    "time": "",
+    "venue": "AMNIBUS STORE -white-",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "発売前",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6839",
+    "body": "2026年12月12日〜2027年1月12日、AMNIBUS STORE -white-（東京都豊島区東池袋）。描き下ろし スートテーマ衣装ver.商品などの通販も開始。"
+  },
+  {
+    "name": "『ラブライブ！シリーズ』×TAG-LIVE! CARD発売",
+    "category": "グッズ発売",
+    "event_date": "2026-12-18",
+    "event_end": "2027-01-31",
+    "time": "",
+    "venue": "設置場所は公式ページ参照",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "発売前",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6948",
+    "body": "販売開始2026年12月18日〜2027年1月31日。販売開始時間は設置場所により異なる。発売場所は公式ページ参照。"
+  },
+  {
+    "name": "ゲーマーズ金沢フォーラス20周年記念商品発売",
+    "category": "グッズ発売",
+    "event_date": "2026-12-19",
+    "event_end": null,
+    "time": "",
+    "venue": "ゲーマーズ金沢店",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "発売済",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6876",
+    "body": "2026年12月19日発売予定、ゲーマーズ金沢店。"
+  },
+  {
+    "name": "ラブライブ！シリーズ×GiGOコラボカフェ秋葉原3号館10周年 第2弾「蓮ノ空」",
+    "category": "コラボ",
+    "event_date": "2026-12-19",
+    "event_end": "2027-01-14",
+    "time": "",
+    "venue": "GiGOコラボカフェ秋葉原3号館ほか",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6907",
+    "body": "第2弾「蓮ノ空」は2026年12月19日〜2027年1月14日。オリジナルグッズは2026年12月19日発売予定、オンライン販売（GiGO MALL）は2026年12月21日12:00開始。"
+  },
+  {
+    "name": "THEキャラCAFÉ×ラブライブ！シリーズ 新メニュー（2026年12月21日〜）",
+    "category": "コラボ",
+    "event_date": "2026-12-21",
+    "event_end": "2027-01-11",
+    "time": "",
+    "venue": "THEキャラCAFÉ グランドスケープ池袋店",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6957",
+    "body": "2026年12月21日〜2027年1月11日、THEキャラCAFÉ グランドスケープ池袋店。"
+  },
+  {
     "name": "「ラブライブ！シリーズ」×「のび猫」コラボグッズ発売（蓮ノ空）",
     "category": "グッズ発売",
     "event_date": "2026-12-24",
@@ -8,7 +86,7 @@
     "venue": "",
     "apply_start": null,
     "apply_deadline": null,
-    "status": "発売前",
+    "status": "発売済",
     "url": "https://x.com/hasunosora_SIC/status/2135973993572364562",
     "body": "蓮ノ空メンバーが「のび猫」になって登場。発売開始日：2026年12月24日〜。のび猫アクリルキーホルダー各770円、のび猫すたんだっぷ各500円、のび猫シャカシャカアクリルキーホルダー各1,600円、のび猫アクリルメモスタンド各1,100円（いずれも税込）。購入先（蓮ノ空）：https://www.chara-fab.jp/categories/7901057 公式詳細：https://www.lovelive-anime.jp/news/01_6946.html"
   },
@@ -39,6 +117,19 @@
     "body": "2026年12月30日発売。初回生産特典：106th OPENING LIVE EVENT ～Bloom the Smile～ チケット最速先行抽選申込券（応募期間2026年12月30日12:00〜2027年1月31日23:59）。"
   },
   {
+    "name": "第10回 ももいろ歌合戦（蓮ノ空女学院スクールアイドルクラブ出演）",
+    "category": "ライブ/イベント",
+    "event_date": "2026-12-31",
+    "event_end": null,
+    "time": "15:00開場/17:00開演",
+    "venue": "日本武道館",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6896",
+    "body": "2026年12月31日、日本武道館。開場15:00／開演17:00／終演予定23:30。蓮ノ空女学院スクールアイドルクラブ出演。"
+  },
+  {
     "name": "映画『ラブライブ！蓮ノ空女学院スクールアイドルクラブ Bloom Garden Party』地上波初放送・無料配信",
     "category": "配信・生放送",
     "event_date": "2027-01-02",
@@ -50,6 +141,19 @@
     "status": "不明",
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
     "body": "2027年1月2日19:00〜TOKYO MX地上波初放送。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
+    "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』放送直前特番",
+    "category": "配信・生放送",
+    "event_date": "2027-01-09",
+    "event_end": null,
+    "time": "24:55〜",
+    "venue": "読売テレビ・BS日テレ",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6965",
+    "body": "2027年1月9日24:55〜読売テレビ・BS日テレにて放送。AT-Xは2027年1月13日24:00〜（リピート放送あり）。"
   },
   {
     "name": "TVアニメ『ラブライブ！蓮ノ空女学院スクールアイドルクラブ』第1話",
@@ -227,6 +331,19 @@
     "body": "ニューシングル①②、2027年1月27日発売（公式MUSICページで確認。タイトル未定）。"
   },
   {
+    "name": "蓮ノ空女学院スクールアイドルクラブ×豊島園 庭の湯 コラボ",
+    "category": "コラボ",
+    "event_date": "2027-01-29",
+    "event_end": "2027-02-28",
+    "time": "",
+    "venue": "豊島園 庭の湯",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6963",
+    "body": "2027年1月29日〜2月28日開催。詳細は公式ページ参照。"
+  },
+  {
     "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント（東京）",
     "category": "ライブ/イベント",
     "event_date": "2027-01-30",
@@ -264,6 +381,19 @@
     "status": "不明",
     "url": "https://www.lovelive-anime.jp/hasunosora/onair/",
     "body": "第5話。2027年2月7日（日）22:30〜TOKYO MXほか（想定）。公式発表は2027年1月10日より毎週日曜22:30〜、全7話。第5話の日付は毎週日曜放送の想定で、休止等によりずれる可能性がある。YouTube・ABEMA・ニコニコ生放送で地上波同時無料配信。"
+  },
+  {
+    "name": "ディッパーダン×ラブライブ！蓮ノ空女学院スクールアイドルクラブ コラボ",
+    "category": "コラボ",
+    "event_date": "2027-02-08",
+    "event_end": "2027-02-28",
+    "time": "",
+    "venue": "ディッパーダン",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6964",
+    "body": "2027年2月8日〜2月28日開催。詳細は公式ページ参照。"
   },
   {
     "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル③④「タイトル未定」発売",
@@ -459,5 +589,44 @@
         "apply_deadline": "2027-01-31"
       }
     ]
+  },
+  {
+    "name": "ツエーゲン金沢×ラブライブ！蓮ノ空女学院スクールアイドルクラブ コラボマッチ",
+    "category": "コラボ",
+    "event_date": "2027-04-04",
+    "event_end": null,
+    "time": "14:00キックオフ",
+    "venue": "金沢ゴーゴーカレースタジアム",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "不明",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6913",
+    "body": "2027年4月4日14:00キックオフ、金沢ゴーゴーカレースタジアム。2026/27 明治安田J2・J3百年構想リーグ 地域リーグラウンド 第9節 ツエーゲン金沢 vs ヴァンラーレ八戸。"
+  },
+  {
+    "name": "株式会社MENEGI 新商品予約（2026年12月14日予約開始分）",
+    "category": "グッズ予約",
+    "event_date": null,
+    "event_end": null,
+    "time": "",
+    "venue": "MENEGI STORE",
+    "apply_start": "2026-12-14",
+    "apply_deadline": "2027-01-06",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6934",
+    "body": "予約期間2026年12月14日〜2027年1月6日（全商品共通）。お届け予定は2027年3月中旬。販売場所：MENEGI STORE。"
+  },
+  {
+    "name": "株式会社MENEGI 新商品予約（2026年12月22日予約開始分）",
+    "category": "グッズ予約",
+    "event_date": null,
+    "event_end": null,
+    "time": "",
+    "venue": "MENEGI STORE",
+    "apply_start": "2026-12-22",
+    "apply_deadline": "2027-01-10",
+    "status": "受付中",
+    "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6979",
+    "body": "予約期間2026年12月22日〜2027年1月10日（全商品共通）。お届け予定は2027年3月中旬。販売場所：MENEGI STORE。"
   }
 ]
