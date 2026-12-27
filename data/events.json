@@ -138,7 +138,7 @@
     "venue": "YouTube（蓮ノ空公式チャンネル）",
     "apply_start": null,
     "apply_deadline": null,
-    "status": "不明",
+    "status": "開催終了",
     "url": "https://www.youtube.com/channel/UCxUgvwrVfqVpyak4cuKcevQ",
     "body": "第8回（最終回）2026年12月27日20:30〜予定。出演：日野下花帆。音声のみコンテンツ。公式YouTubeチャンネルで配信予定。"
   },
@@ -151,7 +151,7 @@
     "venue": "",
     "apply_start": null,
     "apply_deadline": null,
-    "status": "不明",
+    "status": "開催終了",
     "url": "https://x.com/hasunosora_SIC/status/2136453718115823848",
     "body": "Webラジオ情報。かんかん＆りんりん＆こなこなのみらくら補習室ラジオ THE FINAL 第FINALFINAL「生きがい」。2023年よりスタートしたみらくらラジオもいよいよ最終回。2026年12月27日（日）正午より配信。詳細：https://t.co/hF3LlFXAIw（2026-12-27の続報：プレミア公開ページ案内 https://t.co/9FqkAJxhAF 元投稿：https://x.com/hasunosora_SIC/status/2137005551301144813）"
   },
@@ -771,6 +771,19 @@
     "status": "不明",
     "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6913",
     "body": "2027年4月4日14:00キックオフ、金沢ゴーゴーカレースタジアム。2026/27 明治安田J2・J3百年構想リーグ 地域リーグラウンド 第9節 ツエーゲン金沢 vs ヴァンラーレ八戸。"
+  },
+  {
+    "name": "SOUND ONLY #With蓮ノ空 次回（2027年1月中旬予定）",
+    "category": "配信・生放送",
+    "event_date": null,
+    "event_end": null,
+    "time": "",
+    "venue": "",
+    "apply_start": null,
+    "apply_deadline": null,
+    "status": "日程未定",
+    "url": "https://x.com/hasunosora_SIC/status/2137159057048002563",
+    "body": "2026年12月27日配信分の終了報告で、TVアニメと連動した第2クールの展開決定と、次回は2027年1月中旬ごろを予定していることが案内された。正確な日付・時刻は未発表のため未登録（null）。"
   },
   {
     "name": "「LoveLive!Days 2027年2月号」通信販売商品 予約受付（蓮ノ空）",
