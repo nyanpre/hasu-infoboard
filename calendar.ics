@@ -18,7 +18,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:a8e590fa542e2071f5a03891@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20260925
 DTEND;VALUE=DATE:20260926
 SUMMARY:申込開始（最速先行抽選（Day.2））ラブライブ！
@@ -38,7 +38,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:4d1139ed845be11eb5312c52@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20260925
 DTEND;VALUE=DATE:20260926
 SUMMARY:申込開始（最速先行抽選）ラブライブ！蓮ノ空女
@@ -57,7 +57,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:b8bb29530f94d7354a4bb43c@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261014
 DTEND;VALUE=DATE:20261015
 SUMMARY:申込開始（最速先行抽選（Day.1））ラブライブ！
@@ -76,7 +76,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:c2614e66cef21a5d0d6bbee4@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261108
 DTEND;VALUE=DATE:20261109
 SUMMARY:〆申込締切（最速先行抽選（Day.1））ラブライブ
@@ -96,7 +96,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:64a85f16526fb4e6c01bd00d@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261108
 DTEND;VALUE=DATE:20261109
 SUMMARY:〆申込締切（最速先行抽選（Day.2））ラブライブ
@@ -117,7 +117,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:1dfd11bd1a0ef6194d20724b@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261108
 DTEND;VALUE=DATE:20261109
 SUMMARY:〆申込締切（最速先行抽選）ラブライブ！蓮ノ空
@@ -137,7 +137,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:432db0ce6aac6d2e47a532ea@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20270201
 SUMMARY:Photoism × LoveLive! Series 15th Anniversary ラブライブ！フ
@@ -153,7 +153,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6785
 END:VEVENT
 BEGIN:VEVENT
 UID:08e58a31e666f8ca18174aca@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:申込開始（最速先行抽選）LoveLive! Series 15th Anniversa
@@ -171,7 +171,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:0c6e6cc9be403cf4707b2b08@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:申込開始（最速先行抽選）LoveLive! Series 15th Anniversa
@@ -190,7 +190,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:32f6d04ed4d5af7cfaaf5d99@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:申込開始（アップグレード受付（1次抽選））ラブ
@@ -209,7 +209,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:e5a4a2d97590f97ba153859f@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:申込開始（アップグレード受付（1次抽選））ラブ
@@ -229,7 +229,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:126ff7ee5b40950b0b87a02a@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:申込開始（一般発売（1次抽選））ラブライブ！蓮
@@ -248,7 +248,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:52d878cf2d434562d384edcb@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:申込開始（一般発売（1次抽選））ラブライブ！蓮
@@ -268,7 +268,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:b65ef182605a7bbe7725b525@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:申込開始（一般発売（1次抽選））ラブライブ！蓮
@@ -287,7 +287,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:1b2ba33060ffd133be257432@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:〆申込締切（アップグレード受付（1次抽選））ラ
@@ -307,7 +307,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:93b3960cafd313c15abc441a@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:〆申込締切（アップグレード受付（1次抽選））ラ
@@ -328,7 +328,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:4f9f91cf06ebad9ac566fdb9@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:〆申込締切（最速先行抽選）LoveLive! Series 15th Annive
@@ -347,7 +347,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:7d2a7a9bbfe9c2c56b680aaa@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:〆申込締切（最速先行抽選）LoveLive! Series 15th Annive
@@ -367,7 +367,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:9a9463b20d4a1c126b7912ed@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:申込開始（アップグレード受付（2次抽選））ラブ
@@ -386,7 +386,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:0cd701c739e658ca70ac9bf8@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:申込開始（アップグレード受付（2次抽選））ラブ
@@ -406,7 +406,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:79e27115735781580d59d48e@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:申込開始（三井ショッピングパーク先行）LoveLive! 
@@ -425,7 +425,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:16b5140dc72737566d01bd5c@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:申込開始（三井ショッピングパーク先行）LoveLive! 
@@ -445,7 +445,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:ba2a0c495ab06136b22d0691@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:セガ ラッキーくじ ラブライブ！蓮ノ空女学院ス
@@ -464,7 +464,7 @@ URL:https://x.com/hasunosora_SIC/status/2136381432700526621
 END:VEVENT
 BEGIN:VEVENT
 UID:e85a577d5b6305df353d8dc7@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20270113
 SUMMARY:『ラブライブ！蓮ノ空女学院スクールアイドルク
@@ -481,7 +481,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6839
 END:VEVENT
 BEGIN:VEVENT
 UID:1d33f8c3309893384c09b758@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:〆申込締切（アップグレード受付（2次抽選））ラ
@@ -501,7 +501,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:bc9805f9d6d0a428b360cc03@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:〆申込締切（アップグレード受付（2次抽選））ラ
@@ -522,7 +522,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:1f26a5c65f6424d4a752749b@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:〆申込締切（一般発売（1次抽選））ラブライブ！
@@ -542,7 +542,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:53c10b1ea08409fa64bea094@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:〆申込締切（一般発売（1次抽選））ラブライブ！
@@ -563,7 +563,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:c6edf04f05f70507f66ee055@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:〆申込締切（一般発売（1次抽選））ラブライブ！
@@ -583,7 +583,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:27d0946cf6656007141f06a4@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:予約開始 株式会社MENEGI 新商品予約（2026年12月14日
@@ -599,7 +599,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6934
 END:VEVENT
 BEGIN:VEVENT
 UID:ae0cc9a323339e90c7cb5fa6@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20270201
 SUMMARY:『ラブライブ！シリーズ』×TAG-LIVE! CARD発売
@@ -615,7 +615,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6948
 END:VEVENT
 BEGIN:VEVENT
 UID:c4849e7668540c43674376b2@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20270115
 SUMMARY:ラブライブ！シリーズ×GiGOコラボカフェ秋葉原3号
@@ -632,7 +632,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6907
 END:VEVENT
 BEGIN:VEVENT
 UID:91028a51f904d19f797329aa@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:申込開始（一般発売（2次抽選））ラブライブ！蓮
@@ -651,7 +651,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:c3d1c8e02328f163ae61881c@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:申込開始（一般発売（2次抽選））ラブライブ！蓮
@@ -671,7 +671,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:57f2b269687ae25315d9b19b@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:申込開始（一般発売（2次抽選））ラブライブ！蓮
@@ -690,7 +690,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:f1965b295c5ba1de904f75ed@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:〆申込締切（三井ショッピングパーク先行）LoveLiv
@@ -710,7 +710,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:7af2ae11fdfeb8f8f1db5cd8@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:〆申込締切（三井ショッピングパーク先行）LoveLiv
@@ -731,7 +731,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:6e487fe40831a47f71c57477@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:申込開始（オフィシャル先行抽選）LoveLive! Series 15
@@ -749,7 +749,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:9458f102f633f06860f43e45@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:申込開始（オフィシャル先行抽選）LoveLive! Series 15
@@ -768,7 +768,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:94b9babcd799aa20cd121b85@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:ゲーマーズ金沢フォーラス20周年記念商品発売
@@ -783,7 +783,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6876
 END:VEVENT
 BEGIN:VEVENT
 UID:3f48d3cba85ac594aee57636@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:「ラブライブ！シリーズ」×「のび猫」コラボグ
@@ -802,7 +802,7 @@ URL:https://x.com/hasunosora_SIC/status/2135973993572364562
 END:VEVENT
 BEGIN:VEVENT
 UID:dd1165d6f17366ec886f5d4a@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20270112
 SUMMARY:THEキャラCAFÉ×ラブライブ！シリーズ 新メニュー
@@ -819,7 +819,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6957
 END:VEVENT
 BEGIN:VEVENT
 UID:82a6afe927f4de2bfc8dd8df@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20270101
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -838,7 +838,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6933
 END:VEVENT
 BEGIN:VEVENT
 UID:180fcd4b499eeca95832a2f0@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:「LoveLive!Days 2027年2月号」発売（蓮ノ空大特集）
@@ -854,7 +854,7 @@ URL:https://x.com/LoveLive_staff/status/2136265669629149387
 END:VEVENT
 BEGIN:VEVENT
 UID:c96fb0826dbfe9505e0de3fa@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:KADOKAWA 12月発売の新刊書籍（蓮ノ空・3点）発売
@@ -872,7 +872,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6894
 END:VEVENT
 BEGIN:VEVENT
 UID:d5f600d344076c41dd3cda95@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20261227T120000
 DTEND;TZID=Asia/Tokyo:20261227T130000
 SUMMARY:かんかん＆りんりん＆こなこなのみらくら補習室
@@ -891,7 +891,7 @@ URL:https://x.com/hasunosora_SIC/status/2136453718115823848
 END:VEVENT
 BEGIN:VEVENT
 UID:107b0fdd996af461fc657b44@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20261227T203000
 DTEND;TZID=Asia/Tokyo:20261227T213000
 SUMMARY:SOUND ONLY #With蓮ノ空 第8回「花帆のミュージックボ
@@ -908,7 +908,7 @@ URL:https://www.youtube.com/channel/UCxUgvwrVfqVpyak4cuKcevQ
 END:VEVENT
 BEGIN:VEVENT
 UID:49e8213ef01d5929f2223e95@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:「りんく！らいふ！ラブライブ！③」発売
@@ -923,7 +923,7 @@ URL:https://x.com/LoveLive_staff/status/2137352833225961675
 END:VEVENT
 BEGIN:VEVENT
 UID:fa4410a2bb565fe1ae10595d@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:映画『ラブライブ！蓮ノ空女学院スクールアイド
@@ -944,7 +944,7 @@ URL:https://x.com/hasunosora_SIC/status/2137352834018361520
 END:VEVENT
 BEGIN:VEVENT
 UID:57df33d6406c135ac2808dfc@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:蓮ノート C109 無料配布セット＆キャンペーン（千
@@ -962,7 +962,7 @@ URL:https://x.com/hasunosora_SIC/status/2136386718257598797
 END:VEVENT
 BEGIN:VEVENT
 UID:c941671ba0d47bcd8d27136e@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:申込開始（最速先行抽選）ラブライブ！蓮ノ空女
@@ -982,7 +982,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=1
 END:VEVENT
 BEGIN:VEVENT
 UID:669dbf749456c1982b945704@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:申込開始（最速先行抽選）ラブライブ！蓮ノ空女
@@ -1002,7 +1002,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=1
 END:VEVENT
 BEGIN:VEVENT
 UID:5a98c1787b36ac11f46b3a8c@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ 106期デビュ
@@ -1018,7 +1018,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/music/cd/?p=01_6707
 END:VEVENT
 BEGIN:VEVENT
 UID:eab9680f70a411b2a04fa733@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20261231T130000
 DTEND;TZID=Asia/Tokyo:20261231T150000
 SUMMARY:第10回 ももいろ歌合戦（蓮ノ空女学院スクールア
@@ -1039,8 +1039,29 @@ CATEGORIES:ライブ/イベント
 URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6896
 END:VEVENT
 BEGIN:VEVENT
+UID:f8118f85437e2235a5afb3ac@hasu-infoboard.nyanpre.github.io
+DTSTAMP:20261228T235925Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270201
+SUMMARY:ゲーマーズ30周年×「ラブライブ！シリーズ」マン
+ スリーフェア 第7弾 1月「ラブライブ！蓮ノ空女学院ス
+ クールアイドルクラブ」
+LOCATION:ゲーマーズ各店、ゲーマーズオンラインショップ
+DESCRIPTION:カテゴリ: コラボ\n会場: ゲーマーズ各店、ゲー
+ マーズオンラインショップ\nゲーマーズ30周年×「ラブ
+ ライブ！シリーズ」マンスリーフェア第7弾。2027年1月1
+ 日〜1月31日、ゲーマーズ各店・ゲーマーズオンライン
+ ショップで開催。106期メンバーのゲーマーズ30周年コラ
+ ボご挨拶カード（全8種）を配布。購入対象は「ラブラ
+ イブ！シリーズ」関連商品。\n元リンク: https://www.loveliv
+ e-anime.jp/hasunosora/news/detail.php?p=01_6990\n蓮ノ空まとめ: https
+ ://nyanpre.github.io/hasu-infoboard/
+CATEGORIES:コラボ
+URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6990
+END:VEVENT
+BEGIN:VEVENT
 UID:d9a80fdfdb437f6e229ee846@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1059,7 +1080,7 @@ URL:https://x.com/hasunosora_SIC/status/2136771913620082794
 END:VEVENT
 BEGIN:VEVENT
 UID:25f445ba65055f9c53fe61fb@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270102T190000
 DTEND;TZID=Asia/Tokyo:20270102T200000
 SUMMARY:映画『ラブライブ！蓮ノ空女学院スクールアイド
@@ -1076,7 +1097,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:12076f207c3b8d34fbe719b3@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:〆申込締切（オフィシャル先行抽選）LoveLive! Series
@@ -1095,7 +1116,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:27cd4d87871ff313f7b978b0@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:〆申込締切（オフィシャル先行抽選）LoveLive! Series
@@ -1115,7 +1136,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:69191168439155f1a658b66c@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:〆申込締切（一般発売（2次抽選））ラブライブ！
@@ -1135,7 +1156,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:c9b24d7c959213ea3736de56@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:〆申込締切（一般発売（2次抽選））ラブライブ！
@@ -1156,7 +1177,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:234d0a746d7c68cb6b7b4911@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:〆申込締切（一般発売（2次抽選））ラブライブ！
@@ -1176,7 +1197,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:da29758a17da8de8d3301fad@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:映画『ラブライブ！蓮ノ空女学院スクールアイド
@@ -1192,7 +1213,7 @@ URL:https://x.com/hasunosora_SIC/status/2136773971408298254
 END:VEVENT
 BEGIN:VEVENT
 UID:54531523e4ca34cd80dacd39@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270103T120000
 DTEND;TZID=Asia/Tokyo:20270103T130000
 SUMMARY:106期生！ようこそ！はすのそラジオ！TVアニメ放
@@ -1210,7 +1231,7 @@ URL:https://x.com/hasunosora_SIC/status/2137477792359149685
 END:VEVENT
 BEGIN:VEVENT
 UID:85db41a5c6b7bec815897796@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:〆予約締切 株式会社MENEGI 新商品予約（2026年12月14
@@ -1226,8 +1247,43 @@ CATEGORIES:グッズ予約
 URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6934
 END:VEVENT
 BEGIN:VEVENT
+UID:767492adc55539eafaedcc2e@hasu-infoboard.nyanpre.github.io
+DTSTAMP:20261228T235925Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270122
+SUMMARY:「虹ヶ咲学園キッチンカー」バースデー記念ドリ
+ ンクメニュー販売
+LOCATION:虹ヶ咲学園キッチンカー
+DESCRIPTION:カテゴリ: コラボ\n会場: 虹ヶ咲学園キッチンカ
+ ー\n「虹ヶ咲学園キッチンカー」バースデー記念ドリン
+ クメニュー販売。村野さやか（蓮ノ空）・小泉花陽が
+ 対象で、販売期間は2027年1月8日〜1月21日。具体的な出
+ 店場所・営業日時は公式NEWSに明記なし。\n元リンク: htt
+ ps://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6991\n蓮ノ空
+ まとめ: https://nyanpre.github.io/hasu-infoboard/
+CATEGORIES:コラボ
+URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6991
+END:VEVENT
+BEGIN:VEVENT
+UID:08293cc30a2042db1b6faea0@hasu-infoboard.nyanpre.github.io
+DTSTAMP:20261228T235925Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270210
+SUMMARY:THEキャラCAFÉ×ラブライブ！シリーズ 新メニュー
+ （2027年1月10日〜）
+LOCATION:THEキャラCAFÉ お台場デックス店
+DESCRIPTION:カテゴリ: コラボ\n会場: THEキャラCAFÉ お台場デ
+ ックス店\nTHEキャラCAFÉ お台場デックス店。グランドメ
+ ニュー・ドリンクメニューは2027年1月10日〜2月9日。蓮
+ ノ空女学院スクールアイドルクラブのメニューを含む
+ 。\n元リンク: https://www.lovelive-anime.jp/hasunosora/news/detail.ph
+ p?p=01_6992\n蓮ノ空まとめ: https://nyanpre.github.io/hasu-infoboard/
+CATEGORIES:コラボ
+URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6992
+END:VEVENT
+BEGIN:VEVENT
 UID:b7f258e5233a7be82465a36b@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:〆予約締切 株式会社MENEGI 新商品予約（2026年12月22
@@ -1244,7 +1300,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6979
 END:VEVENT
 BEGIN:VEVENT
 UID:4d70b7c9bbd587fdf7e4161f@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270110T223000
 DTEND;TZID=Asia/Tokyo:20270110T233000
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1264,7 +1320,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:842b3c7269778bb9b0ff51d6@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270211
 SUMMARY:ラブライブ！シリーズ PremiumShop（POP Culture Style IKEB
@@ -1283,7 +1339,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6974
 END:VEVENT
 BEGIN:VEVENT
 UID:906fffa8c24d9ca8ba51ab17@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270201
 SUMMARY:～いこうよ！石川～「ラブライブ！蓮ノ空女学院
@@ -1303,7 +1359,7 @@ URL:https://x.com/hasunosora_SIC/status/2136349975672246613
 END:VEVENT
 BEGIN:VEVENT
 UID:ac88a846049f3ad0b8546ff6@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270117T223000
 DTEND;TZID=Asia/Tokyo:20270117T233000
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1322,7 +1378,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:ff1517aed11415bcbbd31ed8@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:〆申込締切（早期予約特典対象予約）ラブライブ
@@ -1339,7 +1395,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6491
 END:VEVENT
 BEGIN:VEVENT
 UID:d49c8966fff98cf3e0604396@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270122T170000
 DTEND;TZID=Asia/Tokyo:20270122T190000
 SUMMARY:ラブライブ！蓮ノ空女学院スクールアイドルクラ
@@ -1357,7 +1413,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:58c28c26be997562ab0cc620@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270123T170000
 DTEND;TZID=Asia/Tokyo:20270123T190000
 SUMMARY:ラブライブ！蓮ノ空女学院スクールアイドルクラ
@@ -1375,7 +1431,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:38716871826f65358ad5f23e@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270124T153000
 DTEND;TZID=Asia/Tokyo:20270124T173000
 SUMMARY:ラブライブ！蓮ノ空女学院スクールアイドルクラ
@@ -1393,7 +1449,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=L
 END:VEVENT
 BEGIN:VEVENT
 UID:77ed8a47b8e8351c48315efe@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270124T223000
 DTEND;TZID=Asia/Tokyo:20270124T233000
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1412,7 +1468,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:a834a7cd3965b5214d0cf039@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ ニューシン
@@ -1426,7 +1482,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/music/
 END:VEVENT
 BEGIN:VEVENT
 UID:350ec1a49398ea3f2452ed7d@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:〆予約締切 ラブライブ！蓮ノ空女学院スクールア
@@ -1444,7 +1500,7 @@ URL:https://x.com/hasunosora_SIC/status/2136396532849197483
 END:VEVENT
 BEGIN:VEVENT
 UID:eef5299f6f38cbaaba311698@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270301
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ×豊島園 庭
@@ -1459,7 +1515,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6963
 END:VEVENT
 BEGIN:VEVENT
 UID:f9ea68b7ab053e4addaa5b87@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ ニューシン
@@ -1478,7 +1534,7 @@ URL:https://www.lovelive-anime.jp/news/01_6961.html
 END:VEVENT
 BEGIN:VEVENT
 UID:e80b224d4f7bf9d255a5347c@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:〆申込締切（最速先行抽選）ラブライブ！蓮ノ空
@@ -1499,7 +1555,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=1
 END:VEVENT
 BEGIN:VEVENT
 UID:ab1fc0d8b4f94c708b4135a4@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:〆申込締切（最速先行抽選）ラブライブ！蓮ノ空
@@ -1520,7 +1576,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=1
 END:VEVENT
 BEGIN:VEVENT
 UID:5ca76f5b5391fe4baa9e0e09@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270131T223000
 DTEND;TZID=Asia/Tokyo:20270131T233000
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1539,7 +1595,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:10039bdb5ad759c7ea610b79@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:～いこうよ！石川～「ラブライブ！蓮ノ空女学院
@@ -1558,7 +1614,7 @@ URL:https://x.com/hasunosora_SIC/status/2136349975672246613
 END:VEVENT
 BEGIN:VEVENT
 UID:07dcee44a018f4172ae3f69a@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270207T223000
 DTEND;TZID=Asia/Tokyo:20270207T233000
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1577,7 +1633,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:b0d0ff5c5ecf007b48e59cf2@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270301
 SUMMARY:ディッパーダン×ラブライブ！蓮ノ空女学院スク
@@ -1592,7 +1648,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6964
 END:VEVENT
 BEGIN:VEVENT
 UID:57d43c1579f6b3e5044ad44d@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ ニューシン
@@ -1606,7 +1662,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/music/
 END:VEVENT
 BEGIN:VEVENT
 UID:b3c3fb99fafdd9c9ce941212@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270213T170000
 DTEND;TZID=Asia/Tokyo:20270213T190000
 SUMMARY:LoveLive! Series 15th Anniversary ラブライブ！フェス Encor
@@ -1624,7 +1680,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:9d2ee1d8015c40275174044e@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270214T170000
 DTEND;TZID=Asia/Tokyo:20270214T190000
 SUMMARY:LoveLive! Series 15th Anniversary ラブライブ！フェス Encor
@@ -1643,7 +1699,7 @@ URL:https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovel
 END:VEVENT
 BEGIN:VEVENT
 UID:a4e81cdb7b0c745a2f747449@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270214T223000
 DTEND;TZID=Asia/Tokyo:20270214T233000
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1662,7 +1718,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:a4a3b85c356784603f2a2f4f@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270221T223000
 DTEND;TZID=Asia/Tokyo:20270221T233000
 SUMMARY:TVアニメ『ラブライブ！蓮ノ空女学院スクールア
@@ -1681,7 +1737,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/onair/
 END:VEVENT
 BEGIN:VEVENT
 UID:4d3cea3cc40d09095faf8c1f@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270225
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ ニューシン
@@ -1695,7 +1751,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/music/
 END:VEVENT
 BEGIN:VEVENT
 UID:5e3727f186ee0d503db1e17a@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:『With×MEETS ほぼ30分でわかる！蓮ノ空女学院スク
@@ -1712,7 +1768,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6965
 END:VEVENT
 BEGIN:VEVENT
 UID:179add1fb5def0f6619ac5a5@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ ニューシン
@@ -1729,7 +1785,7 @@ URL:https://www.lovelive-anime.jp/news/01_6961.html
 END:VEVENT
 BEGIN:VEVENT
 UID:328e9afca6ab5d1a078bd5dd@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:『今日からあなたも好き好きクラブ！蓮ノ空特別
@@ -1746,7 +1802,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6965
 END:VEVENT
 BEGIN:VEVENT
 UID:56e0b71fc9cec2ee63c82837@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:『今日からあなたも好き好きクラブ！蓮ノ空ライ
@@ -1762,7 +1818,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6965
 END:VEVENT
 BEGIN:VEVENT
 UID:cb46ef85ab907d8ace2f2b36@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:蓮ノ空女学院スクールアイドルクラブ ニューシン
@@ -1779,7 +1835,7 @@ URL:https://www.lovelive-anime.jp/news/01_6961.html
 END:VEVENT
 BEGIN:VEVENT
 UID:1da42bf1feaa54fb15e74746@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:『今日からあなたも好き好きクラブ！蓮ノ空ライ
@@ -1795,7 +1851,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6965
 END:VEVENT
 BEGIN:VEVENT
 UID:7df7b395429427dba8555a9d@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
 SUMMARY:ラブライブ！蓮ノ空女学院スクールアイドルクラ
@@ -1810,7 +1866,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6491
 END:VEVENT
 BEGIN:VEVENT
 UID:b00ffa3f28b99e60f752ac89@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:『今日からあなたも好き好きクラブ！蓮ノ空ライ
@@ -1826,7 +1882,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6965
 END:VEVENT
 BEGIN:VEVENT
 UID:ad449ce98994f7b435d73df3@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270403T143000
 DTEND;TZID=Asia/Tokyo:20270403T163000
 SUMMARY:ラブライブ！蓮ノ空女学院スクールアイドルクラ
@@ -1845,7 +1901,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=1
 END:VEVENT
 BEGIN:VEVENT
 UID:70184c913cf322f5b981cfac@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;TZID=Asia/Tokyo:20270403T180000
 DTEND;TZID=Asia/Tokyo:20270403T200000
 SUMMARY:ラブライブ！蓮ノ空女学院スクールアイドルクラ
@@ -1864,7 +1920,7 @@ URL:https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=1
 END:VEVENT
 BEGIN:VEVENT
 UID:21db9661b910b0b79caad0c7@hasu-infoboard.nyanpre.github.io
-DTSTAMP:20261228T110532Z
+DTSTAMP:20261228T235925Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:ツエーゲン金沢×ラブライブ！蓮ノ空女学院スク
