@@ -109,12 +109,12 @@
     "event_date": "2026-12-25",
     "event_end": "2026-12-31",
     "time": "",
-    "venue": "りんかい線 国際展示場駅",
+    "venue": "りんかい線 国際展示場駅／ゆりかもめ車内（ドア横）",
     "apply_start": null,
     "apply_deadline": null,
     "status": "不明",
     "url": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6933",
-    "body": "2026年12月25日〜12月31日、りんかい線 国際展示場駅にコラボイラストを使用した交通広告を掲出。TVアニメ放送開始と虹ヶ咲映画『完結編 最終章』劇場公開を記念したもの。"
+    "body": "2026年12月25日〜12月31日、りんかい線 国際展示場駅にコラボイラストを使用した交通広告を掲出。TVアニメ放送開始と虹ヶ咲映画『完結編 最終章』劇場公開を記念したもの。12月29日付公式NEWSで、お台場エリア広告としてゆりかもめドア横（〜12月31日）と国際展示場駅構内フラッグ・ビッグシート（〜12月31日）も案内。詳細：https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6999"
   },
   {
     "name": "「LoveLive!Days 2027年2月号」発売（蓮ノ空大特集）",
@@ -203,7 +203,7 @@
     "venue": "東京ビッグサイト西4ホール企業ブース1351",
     "apply_start": null,
     "apply_deadline": null,
-    "status": "発売前",
+    "status": "発売済",
     "url": "https://x.com/hasunosora_SIC/status/2136386718257598797",
     "body": "千種みのり描き下ろしマンガ『da capo』入り無料配布セット＆キャンペーン詳細を公開。無料配布は数量限定・混雑解消後に開始。C109、2026年12月29日〜31日、東京ビッグサイト西4ホール企業ブース1351。"
   },
@@ -568,7 +568,7 @@
     "name": "～いこうよ！石川～「ラブライブ！蓮ノ空女学院スクールアイドルクラブ」オフィシャルタイアップショップ金沢ゲーマーズ出張所（名古屋・仙台）",
     "category": "コラボ",
     "event_date": "2027-02-06",
-    "event_end": "2027-01-31",
+    "event_end": "2027-02-14",
     "time": "",
     "venue": "ゲーマーズ名古屋店・仙台店 スクールアイドルスペース",
     "apply_start": null,
@@ -842,7 +842,7 @@
     "venue": "横浜BUNTAI",
     "apply_start": "2026-12-30",
     "apply_deadline": "2027-01-31",
-    "status": "申込前",
+    "status": "受付中",
     "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=106OPL",
     "body": "2027年4月3日夜公演、横浜BUNTAI。17:00開場/18:00開演。最速先行抽選は106期デビューシングル封入申込券で2026年12月30日12:00〜2027年1月31日23:59。",
     "phases": [
@@ -863,7 +863,7 @@
     "venue": "横浜BUNTAI",
     "apply_start": "2026-12-30",
     "apply_deadline": "2027-01-31",
-    "status": "申込前",
+    "status": "受付中",
     "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=106OPL",
     "body": "2027年4月3日昼公演、横浜BUNTAI。13:30開場/14:30開演。最速先行抽選は106期デビューシングル封入申込券で2026年12月30日12:00〜2027年1月31日23:59。",
     "phases": [
