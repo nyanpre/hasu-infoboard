@@ -216,7 +216,7 @@
     "venue": "",
     "apply_start": null,
     "apply_deadline": null,
-    "status": "発売前",
+    "status": "発売済",
     "url": "https://www.lovelive-anime.jp/hasunosora/music/cd/?p=01_6707",
     "body": "2026年12月30日発売。初回生産特典：106th OPENING LIVE EVENT ～Bloom the Smile～ チケット最速先行抽選申込券（応募期間2026年12月30日12:00〜2027年1月31日23:59）。"
   },
@@ -385,7 +385,7 @@
     "venue": "日本武道館",
     "apply_start": "2026-12-19",
     "apply_deadline": "2027-01-03",
-    "status": "受付中",
+    "status": "受付中(締切3日以内)",
     "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=LLDream106",
     "body": "2027年1月22日16:00開場/17:00開演、日本武道館。一般発売2次抽選は2026年12月19日〜2027年1月3日。",
     "phases": [
@@ -418,7 +418,7 @@
     "venue": "日本武道館",
     "apply_start": "2026-12-19",
     "apply_deadline": "2027-01-03",
-    "status": "受付中",
+    "status": "受付中(締切3日以内)",
     "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=LLDream103",
     "body": "Day.1 2027年1月23日16:00開場/17:00開演、日本武道館。一般発売2次抽選は2026年12月19日〜2027年1月3日。",
     "phases": [
@@ -476,7 +476,7 @@
     "venue": "日本武道館",
     "apply_start": "2026-12-19",
     "apply_deadline": "2027-01-03",
-    "status": "受付中",
+    "status": "受付中(締切3日以内)",
     "url": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=LLDream103",
     "body": "Day.2 2027年1月24日14:30開場/15:30開演、日本武道館。花宮初奈はDay.2のみ出演。一般発売2次抽選は2026年12月19日〜2027年1月3日。",
     "phases": [
@@ -625,7 +625,7 @@
     "venue": "東京ドーム",
     "apply_start": "2026-12-21",
     "apply_deadline": "2027-01-03",
-    "status": "受付中",
+    "status": "受付中(締切3日以内)",
     "url": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
     "body": "Day.1 2027年2月13日、東京ドーム（15:00開場/17:00開演）。蓮ノ空女学院スクールアイドルクラブ出演。",
     "phases": [
@@ -658,7 +658,7 @@
     "venue": "東京ドーム",
     "apply_start": "2026-12-21",
     "apply_deadline": "2027-01-03",
-    "status": "受付中",
+    "status": "受付中(締切3日以内)",
     "url": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
     "body": "Day.2 2027年2月14日、東京ドーム（15:00開場/17:00開演）。蓮ノ空女学院スクールアイドルクラブ出演（花宮初奈・佐々木琴子・月音こなはDay.2のみ）。",
     "phases": [
